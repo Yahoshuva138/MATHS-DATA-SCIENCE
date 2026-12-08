@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex11-matrix-shape\\out\\video.mp4",
+  "duration": 99,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.3,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.981,
+    "transcript": "Welcome to part one. In modern recommendation systems, like Netflix or Spotify, user interactions are modeled as a massive ratings matrix R. Here, each row represents a user, each column represents a movie, and entries are ratings from one to five stars, with zero meaning unrated. In NumPy, the dimensions of any array are inspected using the shape attribute. The shape attribute returns a Python tuple containing the length along each axis. Axis 0 gives the number of rows representing the users in our cohort. Axis 1 gives the number of columns representing the catalog of movies. Exercise 1.1 asks us to read the number of users and movies directly from R. In Python, we write in users, nmovies equals r.shape. NumPy unpacks the tuple 13, 10. We have exactly 13 users and 10 movies in our ratings table. Why is Matrix shape so fundamental in machine learning? With 13 users and 10 movies, our Matrix has 130 total entries. In collaborative filtering, shape defines the dimensions for latent feature matrices in Matrix factorization and neural embedding tables. Remember these core principles. In data science, rows are samples or users, and columns are features or items. And our dot shape gives N, M, unlocking the structural dimensions of any day or set.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "shape_concept",
+        "matchRate": 1
+      },
+      {
+        "id": "solution",
+        "matchRate": 0.957
+      },
+      {
+        "id": "data_science",
+        "matchRate": 1
+      },
+      {
+        "id": "summary",
+        "matchRate": 0.938
+      }
+    ]
+  },
+  "issues": []
+}

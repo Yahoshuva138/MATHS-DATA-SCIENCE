@@ -1,0 +1,125 @@
+1
+00:00:00,350 --> 00:00:03,180
+In machine learning and
+natural language processing,
+
+2
+00:00:03,610 --> 00:00:08,140
+vector normalisation is essential
+before computing cosine similarities.
+
+3
+00:00:08,815 --> 00:00:11,245
+Starting with our three by three matrix A,
+
+4
+00:00:11,615 --> 00:00:17,135
+our goal in Exercise 0.2 is to
+scale every row vector so its L2
+
+5
+00:00:17,135 --> 00:00:19,025
+length becomes exactly one.
+
+6
+00:00:20,017 --> 00:00:24,767
+To find the length of each row,
+we compute the L2 norm along axis 1.
+
+7
+00:00:25,082 --> 00:00:28,392
+Axis 1 operates
+horizontally across columns,
+
+8
+00:00:28,642 --> 00:00:32,252
+calculating the square root of
+squared entries for each row.
+
+9
+00:00:32,507 --> 00:00:34,877
+Row 1 has norm 3.74,
+
+10
+00:00:35,687 --> 00:00:37,917
+row 2 has norm 8.77,
+
+11
+00:00:38,447 --> 00:00:41,277
+and row 3 has norm 13.93.
+
+12
+00:00:42,517 --> 00:00:45,287
+Why is the keepdims
+parameter crucial in NumPy?
+
+13
+00:00:45,602 --> 00:00:48,572
+Without keepdims,
+the norm vector has shape (3,).
+
+14
+00:00:48,837 --> 00:00:51,967
+When dividing a three by
+three matrix by a shape (3,)
+
+15
+00:00:52,617 --> 00:00:56,327
+array, NumPy broadcasts along
+columns instead of rows,
+
+16
+00:00:56,677 --> 00:00:58,147
+destroying our calculation!
+
+17
+00:00:58,662 --> 00:01:03,282
+Setting keepdims equal to true
+preserves the shape as 3x1,
+
+18
+00:01:03,282 --> 00:01:06,612
+ensuring each row is
+divided by its own norm.
+
+19
+00:01:07,650 --> 00:01:09,560
+Here is the clean one-line solution.
+
+20
+00:01:10,030 --> 00:01:12,320
+We write A unit equals A divided by
+
+21
+00:01:12,450 --> 00:01:16,900
+np.linalg.norm(A, axis=1, keepdims=True).
+
+22
+00:01:17,165 --> 00:01:20,912
+Each row vector now has an
+L2 length of exactly 1.0,
+
+23
+00:01:20,912 --> 00:01:24,595
+perfectly verified by
+checking the row norms.
+
+24
+00:01:25,717 --> 00:01:27,447
+Remember these core takeaways.
+
+25
+00:01:27,747 --> 00:01:31,357
+Axis 1 computes across columns,
+giving row statistics.
+
+26
+00:01:31,922 --> 00:01:34,162
+And keepdims preserves
+trailing dimensions,
+
+27
+00:01:34,162 --> 00:01:39,552
+allowing vertical column vectors to
+broadcast properly across matrix rows.
+

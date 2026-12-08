@@ -1,0 +1,5 @@
+0:00 Co-Viewing Analysis in RecSys
+0:20 Compound Boolean Filtering with &
+0:45 Extracting Indices with np.where
+1:08 Revealing Latent Taste Clusters
+1:32 Key Takeaways

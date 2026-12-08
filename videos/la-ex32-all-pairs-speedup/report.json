@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex32-all-pairs-speedup\\out\\video.mp4",
+  "duration": 125.67,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.7,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.984,
+    "transcript": "When scaling collaborative filtering algorithms, comparing every user against every other user is a classic performance bottleneck. In Exercise 3.2, we compute the 400 by 400 all pairs cosine table across 400 users, comparing a naive double loop against a vectorized matrix product that achieves over a 3,000 times speed up. Let us understand why double loops are so painfully slow. With 400 users, an all-pairs table requires 400 x 400, or 160,000 pairwise calculations. In a naive double loop, calling cosine repeatedly recalculates vector norms 320,000 times, dragging execution time down to 7 full seconds. Exercise 3.2 replaces this redundancy with our normalized then-at formulation. First, we normalize all 400 user rows along axis 1 exactly once. M norm equals M divided by numpy.linau.norm of M. Axis 1, keep DIMS true. Then, a single matrix multiplication computes all 160,000 cosines at once. Return M norm at M norm transpose. The benchmark results are staggering. The Matrix product finishes in just two milliseconds, over 3,000 times faster. But what if you had one million users? A one million by one million table demands eight terabytes of R.A.M. Memory runs out first, which is why real-world tech companies use approximate nearest neighbor search like face. Remember these fundamental scalability insights. Pre-normalizing rows and multiplying M-norm at M-norm. Transpose calculates all pairs similarities in milliseconds. And always evaluate quadratic memory growth when scaling models to millions of users.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "naive_loop_waste",
+        "matchRate": 0.981
+      },
+      {
+        "id": "matrix_solution",
+        "matchRate": 0.984
+      },
+      {
+        "id": "benchmark_and_memory",
+        "matchRate": 0.964
+      },
+      {
+        "id": "summary",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex25-recommender-system\\out\\video.mp4",
+  "duration": 99.73,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.2,
+    "truePeak": -1.5
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.995,
+    "transcript": "How does Netflix predict which movie you should watch next? In exercise 2.5, we assemble everything we have built in part 1 and part 2 to construct an end-to-end collaborative filtering recommendation engine. To predict ratings for user U, we weight every other user's scores by their cosign similarity to U, stored in Vector W with W of U set to 0. The predicted score for Movie M is a weighted average of active reviewers, computed in NumPy as W at R, divided by W at R greater than 0. A recommendation engine should never recommend a movie you already watched. To enforce this, we apply a negative infinity mask. Scores where r of u is greater than zero equals minus infinity. When we call arg sort of minus scores up to k, all previously watched movies are discarded, leaving only fresh recommendations. Let us test our recommender on User 3. User 3 is an Avid sci-fi fan who loved inception and interstellar, but never rated the Matrix. Our algorithm evaluates their peer weights and recommends. The Matrix is top choice, followed by Toy Story. Remember these collaborative filtering principles. Vector Matrix products compute personalized weighted averages across millions of items in microseconds and negative infinity masking guarantees that users only receive novel, unrated recommendations.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "weighted_formula",
+        "matchRate": 1
+      },
+      {
+        "id": "already_rated_mask",
+        "matchRate": 1
+      },
+      {
+        "id": "user3_prediction",
+        "matchRate": 0.976
+      },
+      {
+        "id": "summary",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

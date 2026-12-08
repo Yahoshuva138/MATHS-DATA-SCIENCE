@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.040
+Instead of writing nested loops
+to compare every pair of movies,
+
+00:00:04.530 --> 00:00:09.800
+can we compute all 100 cosine
+similarities in a single matrix operation?
+
+00:00:10.150 --> 00:00:13.740
+In Exercise 2.3, we construct S movies:
+
+00:00:14.370 --> 00:00:20.220
+the 10 by 10 movie-movie cosine similarity
+matrix, using pure matrix multiplication.
+
+00:00:21.550 --> 00:00:25.280
+The first question asks:
+which axis do we normalise along?
+
+00:00:25.685 --> 00:00:28.455
+Movies are represented
+by the columns of R.
+
+00:00:28.740 --> 00:00:31.130
+To make each movie an L2 unit vector,
+
+00:00:31.580 --> 00:00:34.770
+we must compute norms
+vertically along axis 0.
+
+00:00:35.105 --> 00:00:37.235
+R norm equals R divided by
+
+00:00:37.325 --> 00:00:41.975
+np.linalg.norm(R, axis=0, keepdims=True).
+
+00:00:42.983 --> 00:00:47.373
+The second question asks: does the
+transpose go on the left or the right?
+
+00:00:47.628 --> 00:00:50.778
+R norm has shape 13 users by 10 movies.
+
+00:00:51.188 --> 00:00:53.298
+We want a 10 by 10 movie table.
+
+00:00:53.618 --> 00:00:55.228
+By matrix dimension rules,
+
+00:00:55.698 --> 00:01:01.048
+a 10x13 matrix times a
+13x10 matrix yields 10x10.
+
+00:01:01.308 --> 00:01:06.338
+Therefore, the transpose MUST go on
+the left: R norm transpose at R norm!
+
+00:01:07.317 --> 00:01:10.067
+Look at the mathematical
+elegance of the result!
+
+00:01:10.402 --> 00:01:12.869
+The main diagonal is exactly 1.0,
+
+00:01:12.869 --> 00:01:16.492
+because every movie has
+cosine 1 with itself.
+
+00:01:16.862 --> 00:01:20.892
+The matrix is perfectly symmetric:
+S equals S transpose.
+
+00:01:21.227 --> 00:01:25.137
+Inception and Interstellar score 0.957,
+
+00:01:25.627 --> 00:01:30.517
+and three clear genre blocks emerge
+naturally without any human genre labels!
+
+00:01:31.650 --> 00:01:33.740
+Remember these vectorization rules.
+
+00:01:34.060 --> 00:01:39.150
+To compare columns, normalise along
+axis 0 and put the transpose on the left:
+
+00:01:39.620 --> 00:01:41.130
+X transpose at X.
+
+00:01:41.505 --> 00:01:46.725
+And this Gram matrix formulation computes
+all-pairs cosine similarity at lightning
+
+00:01:46.725 --> 00:01:47.415
+speed.
+

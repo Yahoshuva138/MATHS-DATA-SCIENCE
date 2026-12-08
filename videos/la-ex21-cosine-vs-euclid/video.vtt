@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.380
+When comparing high-dimensional
+vectors in machine learning,
+
+00:00:03.790 --> 00:00:05.440
+how do we quantify similarity?
+
+00:00:05.865 --> 00:00:08.795
+Cosine similarity measures
+angular alignment,
+
+00:00:09.065 --> 00:00:11.135
+comparing relative taste patterns.
+
+00:00:11.575 --> 00:00:14.765
+Euclidean distance measures
+spatial separation,
+
+00:00:15.155 --> 00:00:17.725
+comparing absolute magnitude and position.
+
+00:00:18.883 --> 00:00:21.573
+Let us revisit their
+mathematical formulas.
+
+00:00:21.913 --> 00:00:23.303
+For vectors a and b,
+
+00:00:23.693 --> 00:00:27.143
+cosine theta equals the
+dot product of a and b,
+
+00:00:27.293 --> 00:00:29.943
+divided by the product of their L2 norms.
+
+00:00:30.358 --> 00:00:35.043
+This yields a normalized score
+between minus 1 and positive 1.
+
+00:00:35.093 --> 00:00:35.863
+In contrast,
+
+00:00:36.233 --> 00:00:40.383
+Euclidean distance d equals
+the L2 norm of a minus b,
+
+00:00:40.613 --> 00:00:42.743
+ranging from zero to infinity.
+
+00:00:44.337 --> 00:00:49.857
+Exercise 2.1 asks us to implement both
+functions using only the at operator
+
+00:00:49.857 --> 00:00:52.667
+and np.linalg.norm.
+
+00:00:52.977 --> 00:00:53.587
+In Python,
+
+00:00:53.897 --> 00:00:57.497
+cosine of a and b
+returns a at b divided by
+
+00:00:57.497 --> 00:01:00.287
+norm(a) times norm(b).
+
+00:01:00.557 --> 00:01:02.527
+And euclid of a and b returns
+
+00:01:03.197 --> 00:01:05.907
+np.linalg.norm(a - b).
+
+00:01:06.182 --> 00:01:09.832
+The check function verifies
+both against unit test vectors.
+
+00:01:10.950 --> 00:01:15.000
+Why is this distinction so
+profound in recommendation systems?
+
+00:01:15.385 --> 00:01:16.615
+Consider User 12:
+
+00:01:17.125 --> 00:01:18.435
+User 0's harsh twin.
+
+00:01:18.725 --> 00:01:21.055
+Both love sci-fi and dislike romance,
+
+00:01:21.625 --> 00:01:23.715
+but User 12 gives lower scores.
+
+00:01:24.140 --> 00:01:28.240
+Cosine similarity sees their shared
+taste pattern at an incredible
+
+00:01:28.240 --> 00:01:30.170
+0.978!
+
+00:01:30.685 --> 00:01:35.435
+But Euclidean distance flags them as
+distant purely due to rating scale!
+
+00:01:36.450 --> 00:01:38.480
+Remember these fundamental guidelines.
+
+00:01:39.050 --> 00:01:44.040
+Use cosine similarity when directional
+taste and relative features matter.
+
+00:01:44.285 --> 00:01:48.965
+And use Euclidean distance when absolute
+magnitude and physical scale are
+
+00:01:48.965 --> 00:01:49.635
+essential.
+

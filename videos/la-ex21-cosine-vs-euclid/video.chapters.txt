@@ -1,0 +1,5 @@
+0:00 Direction vs Distance
+0:18 Mathematical Formulations
+0:43 Vectorized NumPy Solution
+1:10 The Harsh Twin Experiment
+1:36 Key Takeaways

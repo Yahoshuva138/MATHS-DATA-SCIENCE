@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.960
+What happens geometrically when a
+linear transformation reduces dimension?
+
+00:00:05.475 --> 00:00:10.615
+In Exercise 4.2,
+we construct the projection matrix P diag,
+
+00:00:10.615 --> 00:00:14.755
+which projects every point in the
+two-dimensional plane onto the diagonal
+
+00:00:14.755 --> 00:00:16.805
+line y equals x.
+
+00:00:17.950 --> 00:00:20.340
+To project onto any
+line through the origin,
+
+00:00:20.850 --> 00:00:23.380
+we first find its unit direction vector u.
+
+00:00:23.660 --> 00:00:26.090
+For the diagonal line y equals x,
+
+00:00:26.720 --> 00:00:30.230
+vector u is (1,
+1) divided by the square root of 2.
+
+00:00:30.490 --> 00:00:33.800
+The projection matrix P is
+given by the outer product:
+
+00:00:34.170 --> 00:00:35.920
+u times u transpose!
+
+00:00:36.260 --> 00:00:38.970
+Using np.outer(u, u),
+
+00:00:38.980 --> 00:00:43.690
+we get a two by two matrix
+with all entries equal to 0.5.
+
+00:00:44.717 --> 00:00:49.607
+Projection matrices obey a signature
+algebraic law called idempotence:
+
+00:00:49.957 --> 00:00:51.487
+P squared equals P!
+
+00:00:51.822 --> 00:00:52.432
+Why?
+
+00:00:52.732 --> 00:00:56.522
+Because once a vector is projected
+onto the line y equals x,
+
+00:00:56.912 --> 00:00:59.582
+projecting it a second
+time changes nothing.
+
+00:00:59.867 --> 00:01:00.897
+Mathematically,
+
+00:01:00.927 --> 00:01:06.547
+u times u transpose u times u transpose
+collapses to u times 1 times u
+
+00:01:06.547 --> 00:01:08.897
+transpose, which is simply P!
+
+00:01:09.950 --> 00:01:12.020
+Look at the determinant of this matrix!
+
+00:01:12.435 --> 00:01:17.868
+0.5 times 0.5 minus 0.5 times
+
+00:01:17.868 --> 00:01:19.825
+0.5 equals zero.
+
+00:01:20.150 --> 00:01:21.160
+Geometrically,
+
+00:01:21.390 --> 00:01:26.120
+the entire two-dimensional plane collapses
+into a flat one-dimensional line.
+
+00:01:26.370 --> 00:01:28.680
+The area of our F-shape becomes zero,
+
+00:01:28.890 --> 00:01:31.760
+proving that information
+is permanently destroyed:
+
+00:01:32.450 --> 00:01:34.820
+a zero determinant can never be undone!
+
+00:01:36.017 --> 00:01:38.967
+Remember these fundamental
+projection theorems.
+
+00:01:39.147 --> 00:01:44.717
+The projection matrix onto unit vector u
+is the outer product u times u transpose.
+
+00:01:45.067 --> 00:01:49.377
+And all projection matrices are
+idempotent with P squared equals P,
+
+00:01:49.487 --> 00:01:52.777
+and have determinant zero
+due to dimension collapse.
+

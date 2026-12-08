@@ -1,0 +1,138 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.120
+Can you look at a transformed grid
+and instantly read the matrix?
+
+00:00:04.570 --> 00:00:05.200
+Yes!
+
+00:00:05.535 --> 00:00:09.285
+You do not need systems of
+equations or complex algebra.
+
+00:00:09.625 --> 00:00:14.185
+A linear transformation is completely
+determined by where it sends the standard
+
+00:00:14.185 --> 00:00:17.410
+basis vectors e 1 and e 2.
+
+00:00:17.460 --> 00:00:21.130
+In Exercise 4.5, our capstone challenge,
+
+00:00:21.560 --> 00:00:26.040
+we read a target matrix directly off
+a picture and predict its area scaling
+
+00:00:26.040 --> 00:00:29.130
+factor before running
+a single line of code!
+
+00:00:30.217 --> 00:00:33.667
+Why is reading a matrix off
+a picture so straightforward?
+
+00:00:34.002 --> 00:00:39.622
+Recall what happens when any 2 by 2
+matrix multiplies the unit basis vector
+
+00:00:39.622 --> 00:00:42.032
+e 1: it extracts the first column!
+
+00:00:42.397 --> 00:00:45.787
+Multiplying by e 2
+extracts the second column!
+
+00:00:46.117 --> 00:00:51.327
+In our picture, e 1 lands at (2,
+1), and e 2 lands at (-1, 1).
+
+00:00:51.612 --> 00:00:56.362
+Placing these two vectors side-by-side
+as columns gives M target equals [[2,
+
+00:00:56.852 --> 00:00:58.722
+-1], [1, 1]]!
+
+00:00:59.750 --> 00:01:04.460
+The exercise asks us: predict the
+area ratio before running anything!
+
+00:01:04.660 --> 00:01:09.610
+In 2D, the determinant of a 2
+by 2 matrix equals ad minus bc.
+
+00:01:10.150 --> 00:01:15.190
+Here, 2 times 1 minus (-1
+times 1) equals 2 plus 1,
+
+00:01:15.190 --> 00:01:17.180
+which equals exactly 3!
+
+00:01:17.395 --> 00:01:22.395
+This means every single shape transformed
+by M target will expand its area
+
+00:01:22.395 --> 00:01:26.045
+threefold, while preserving
+counter-clockwise orientation!
+
+00:01:27.450 --> 00:01:30.320
+Let us implement and verify this in NumPy.
+
+00:01:30.705 --> 00:01:34.315
+Using np.column_stack, we stack vector [2,
+
+00:01:34.445 --> 00:01:37.920
+1] and vector [-1, 1] side-by-side.
+
+00:01:37.970 --> 00:01:38.600
+We compute
+
+00:01:38.990 --> 00:01:41.480
+np.linalg.det(M_target):
+
+00:01:42.070 --> 00:01:44.300
+it equals exactly 3.0!
+
+00:01:44.560 --> 00:01:50.020
+Running show(M target) visualizes
+the transformed F-shape expanded to 3
+
+00:01:50.020 --> 00:01:51.950
+times its original area.
+
+00:01:52.250 --> 00:01:53.430
+Check passed!
+
+00:01:54.217 --> 00:01:55.387
+Congratulations!
+
+00:01:55.782 --> 00:02:00.512
+You have completed all foundational
+exercises across the entire course!
+
+00:02:00.777 --> 00:02:03.527
+From data matrices and
+vector normalization,
+
+00:02:03.937 --> 00:02:07.797
+through movie recommender
+engines and 3,000x speedups,
+
+00:02:07.797 --> 00:02:11.587
+to geometric transformations
+and determinants:
+
+00:02:12.077 --> 00:02:15.827
+you now see linear algebra not
+as dry symbol manipulation,
+
+00:02:16.577 --> 00:02:21.057
+but as the unified geometric language
+of modern data science and artificial
+
+00:02:21.057 --> 00:02:22.107
+intelligence!
+

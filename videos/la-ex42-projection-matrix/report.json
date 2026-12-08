@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex42-projection-matrix\\out\\video.mp4",
+  "duration": 115.83,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.1,
+    "truePeak": -1.3
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.996,
+    "transcript": "What happens geometrically, when a linear transformation reduces dimension? In exercise 4.2, we construct the projection matrix P-diag, which projects every point in the two-dimensional plane onto the diagonal line y equals x. To project onto any line through the origin, we first find its unit direction vector u. For the diagonal line y equals x, vector u is 1, 1 divided by the square root of 2. The projection matrix p is given by the outer product, u times u transpose, using numpy dot outer of u and u. We get a 2 by 2 matrix with all entries equal to 0.5. Projection matrices obey a signature algebraic law called idempotence. P squared equals P. Why? Because once a vector is projected onto the line y equals x, projecting it a second time changes nothing. Mathematically, u times u transpose u times u transpose collapses to u times 1 times u transpose, which is simply P. Look at the determinant of this matrix. 0.5 times 0.5 minus 0.5 times 0.5 equals 0. Geometrically, the entire two-dimensional plane collapses into a flat one-dimensional line. The area of our F shape becomes 0, proving that information is permanently destroyed. A 0 determinant can never be undone. Remember these fundamental projection theorems. The projection matrix onto unit vector u is the outer product u times u transpose. And all projection matrices are idempotent with p squared equals p and have determinant zero due to dimension collapse.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "outer_product",
+        "matchRate": 0.986
+      },
+      {
+        "id": "idempotence",
+        "matchRate": 1
+      },
+      {
+        "id": "zero_det",
+        "matchRate": 1
+      },
+      {
+        "id": "summary",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

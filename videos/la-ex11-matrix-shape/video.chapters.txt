@@ -1,0 +1,5 @@
+0:00 The MovieLens Ratings Matrix
+0:21 Understanding Array Shape
+0:43 Unpacking the Dimensions
+1:02 Why Shape Matters in ML
+1:21 Key Takeaways

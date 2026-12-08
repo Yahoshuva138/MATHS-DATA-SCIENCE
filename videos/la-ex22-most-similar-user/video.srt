@@ -1,0 +1,121 @@
+1
+00:00:00,350 --> 00:00:02,420
+In user-user collaborative filtering,
+
+2
+00:00:02,890 --> 00:00:07,750
+the core building block is finding which
+user in our database has the closest taste
+
+3
+00:00:07,750 --> 00:00:09,270
+to user u.
+
+4
+00:00:09,320 --> 00:00:15,210
+In Exercise 2.2, our objective is to
+write most similar user of u and metric,
+
+5
+00:00:15,600 --> 00:00:19,370
+supporting both cosine similarity
+and Euclidean distance.
+
+6
+00:00:20,583 --> 00:00:23,193
+The first critical rule is self-exclusion.
+
+7
+00:00:23,568 --> 00:00:25,918
+If you compare user u against all users,
+
+8
+00:00:26,508 --> 00:00:30,158
+user u has distance zero and
+cosine 1 with themselves!
+
+9
+00:00:30,708 --> 00:00:33,878
+To avoid recommending a user
+to their own mirror image,
+
+10
+00:00:34,388 --> 00:00:39,518
+we explicitly loop only over candidate
+users v where v does not equal u.
+
+11
+00:00:40,517 --> 00:00:45,127
+Next, notice how metric directionality
+flips our optimization goal.
+
+12
+00:00:45,392 --> 00:00:46,642
+For cosine similarity,
+
+13
+00:00:47,172 --> 00:00:49,862
+higher scores mean tighter
+directional alignment,
+
+14
+00:00:50,472 --> 00:00:53,922
+so we select the maximum using np.argmax.
+
+15
+00:00:54,327 --> 00:00:58,697
+For Euclidean distance, smaller
+values mean closer physical proximity,
+
+16
+00:00:59,487 --> 00:01:02,797
+so we select the minimum using np.argmin.
+
+17
+00:01:03,817 --> 00:01:06,247
+Look at what happens
+when we run our function!
+
+18
+00:01:06,557 --> 00:01:09,647
+For User 0, cosine selects User 12,
+
+19
+00:01:10,057 --> 00:01:12,767
+their harsh twin with
+identical taste direction.
+
+20
+00:01:13,132 --> 00:01:17,502
+But Euclidean distance picks User 1,
+who rates with matching high scale!
+
+21
+00:01:17,747 --> 00:01:21,657
+For User 4, both metrics
+unanimously pick User 5,
+
+22
+00:01:21,927 --> 00:01:24,237
+confirming their shared
+romance preferences.
+
+23
+00:01:25,550 --> 00:01:28,160
+Remember these core
+recommendations principles.
+
+24
+00:01:28,590 --> 00:01:33,180
+Always exclude the query item itself
+to prevent trivial self-matches.
+
+25
+00:01:33,475 --> 00:01:38,155
+And pair cosine similarity with argmax,
+and Euclidean distance with argmin,
+
+26
+00:01:38,155 --> 00:01:40,705
+to retrieve proper nearest neighbors.
+

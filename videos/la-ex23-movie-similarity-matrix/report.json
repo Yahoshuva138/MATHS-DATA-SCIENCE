@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex23-movie-similarity-matrix\\out\\video.mp4",
+  "duration": 110.37,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.8,
+    "truePeak": -1.2
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.981,
+    "transcript": "Instead of writing nested loops to compare every pair of movies, can we compute all 100 cosine similarities in a single matrix operation? In exercise 2.3, we construct S-movies, the 10 by 10 movie movie cosine similarity matrix, using pure matrix multiplication. The first question asks, which axis do we normalize along? Move is are represented by the columns of R. To make each movie an L2 unit vector, we must compute norms vertically along axis 0. Our norm equals R divided by numpy dot linelg dot norm of R. Axis 0, keep dems true. The second question asks, \"Does the transpose go on the left or the right?\" Our norm has shaped 13 users by 10 movers. We want a 10 by 10 movie table. By matrix dimension rules, a 10 by 13 matrix times a 13 by 10 matrix yields 10 by 10. Therefore, the transpose must go on the left. Our norm transpose at our norm. Look at the mathematical elegance of the result. The main diagonal is exactly 1.0, because every movie has cosine 1 with itself. The matrix is perfectly symmetric. S equals S transpose. Inception and interstellar score 0.957, and three clear genre blocks emerge naturally without any human genre labels. Remember these vectorization rules. To compare columns, normalize along axis zero and put the transpose on the left. X transpose at X. And this Gram matrix formulation computes all pairs cosine similarity at lightning speed.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "axis_decision",
+        "matchRate": 0.962
+      },
+      {
+        "id": "transpose_position",
+        "matchRate": 0.953
+      },
+      {
+        "id": "properties_and_genres",
+        "matchRate": 1
+      },
+      {
+        "id": "summary",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

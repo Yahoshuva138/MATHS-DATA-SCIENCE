@@ -1,0 +1,5 @@
+0:00 Collapsing Dimensions onto y=x
+0:17 The Outer Product Formulation
+0:44 Why P Squared Equals P
+1:09 Determinant Zero & Irreversibility
+1:35 Key Takeaways

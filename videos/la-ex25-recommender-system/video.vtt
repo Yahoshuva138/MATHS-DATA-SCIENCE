@@ -1,0 +1,93 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.560
+How does Netflix predict which
+movie you should watch next?
+
+00:00:03.870 --> 00:00:05.960
+In Exercise 2.5,
+
+00:00:06.150 --> 00:00:11.130
+we assemble everything we have built
+in Part 1 and Part 2 to construct an
+
+00:00:11.130 --> 00:00:14.780
+end-to-end collaborative
+filtering recommendation engine.
+
+00:00:15.750 --> 00:00:17.680
+To predict ratings for user u,
+
+00:00:17.810 --> 00:00:22.200
+we weight every other user's scores
+by their cosine similarity to u,
+
+00:00:22.310 --> 00:00:26.140
+stored in vector w with
+w of u set to zero.
+
+00:00:26.445 --> 00:00:30.875
+The predicted score for movie m is a
+weighted average of active reviewers:
+
+00:00:31.125 --> 00:00:34.195
+computed in NumPy as w at R,
+
+00:00:34.425 --> 00:00:37.415
+divided by w at R greater than zero!
+
+00:00:38.450 --> 00:00:42.940
+A recommendation engine should never
+recommend a movie you already watched!
+
+00:00:43.215 --> 00:00:46.665
+To enforce this,
+we apply a negative infinity mask:
+
+00:00:47.235 --> 00:00:51.545
+scores where R of u is greater
+than zero equals minus infinity.
+
+00:00:51.925 --> 00:00:57.595
+When we call np.argsort(-scores)[:k], all
+previously watched movies are discarded,
+
+00:00:58.085 --> 00:01:00.075
+leaving only fresh recommendations.
+
+00:01:01.350 --> 00:01:03.920
+Let us test our recommender on User 3.
+
+00:01:04.145 --> 00:01:08.755
+User 3 is an avid sci-fi fan who
+loved Inception and Interstellar,
+
+00:01:09.325 --> 00:01:10.815
+but never rated The Matrix.
+
+00:01:11.280 --> 00:01:14.490
+Our algorithm evaluates their
+peer weights and recommends:
+
+00:01:15.080 --> 00:01:18.410
+The Matrix as top choice,
+followed by Toy Story!
+
+00:01:19.483 --> 00:01:22.093
+Remember these collaborative
+filtering principles.
+
+00:01:23.158 --> 00:01:27.078
+Vector-matrix products compute
+personalized weighted averages across
+
+00:01:27.078 --> 00:01:29.548
+millions of items in microseconds.
+
+00:01:29.933 --> 00:01:35.043
+And negative infinity masking guarantees
+that users only receive novel,
+
+00:01:35.173 --> 00:01:36.723
+unrated recommendations.
+

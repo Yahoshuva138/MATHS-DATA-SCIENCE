@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:01.420
+In linear algebra,
+
+00:00:02.130 --> 00:00:04.960
+matrix multiplication is
+not just a calculation.
+
+00:00:05.550 --> 00:00:07.280
+It represents function composition:
+
+00:00:07.930 --> 00:00:10.300
+A B of x equals A of B of x.
+
+00:00:10.565 --> 00:00:13.895
+Crucially, matrix transformations
+read from right to left:
+
+00:00:14.465 --> 00:00:16.815
+first apply B, and then apply A.
+
+00:00:17.817 --> 00:00:20.367
+Let us see this in action
+on the two D plane.
+
+00:00:20.687 --> 00:00:25.557
+Matrix B rotates every vector
+by 90° counter-clockwise.
+
+00:00:25.772 --> 00:00:29.442
+Matrix A applies a
+horizontal shear by factor 1.
+
+00:00:29.702 --> 00:00:32.752
+Our starting vector x
+is at coordinates 1, 2.
+
+00:00:33.817 --> 00:00:35.727
+First, let us apply B to x.
+
+00:00:36.097 --> 00:00:40.667
+Rotating 1, 2 gives the
+intermediate vector negative 2, 1.
+
+00:00:40.997 --> 00:00:44.887
+Next, we apply the shear matrix
+A to this intermediate vector.
+
+00:00:45.192 --> 00:00:47.722
+The shear shifts it to negative 1, 1.
+
+00:00:48.750 --> 00:00:51.160
+Now, what if we multiply A and B first?
+
+00:00:51.540 --> 00:00:55.770
+Computing A times B gives a single
+combined transformation matrix.
+
+00:00:56.220 --> 00:01:02.170
+Multiplying this matrix directly by x
+lands at negative 1, 1 in one single step.
+
+00:01:02.430 --> 00:01:04.800
+Both paths lead to the exact same point.
+
+00:01:05.817 --> 00:01:07.467
+Remember the central lesson.
+
+00:01:09.002 --> 00:01:12.672
+Matrix multiplication combines
+successive geometric transformations.
+
+00:01:13.047 --> 00:01:17.217
+Because order matters,
+A times B is not the same as B times A.
+

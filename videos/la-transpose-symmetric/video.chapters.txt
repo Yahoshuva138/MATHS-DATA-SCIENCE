@@ -1,0 +1,5 @@
+0:00 Flipping Rows and Columns
+0:20 Step-by-Step Transpose (3x2 to 2x3)
+0:44 Key Transpose Properties
+1:06 Symmetric Matrices: S^T = S
+1:32 The Covariance Matrix in Data Science

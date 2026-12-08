@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:05.120
+Most people learn matrix multiplication
+as row-by-column dot products.
+
+00:00:05.495 --> 00:00:09.625
+But linear algebra has four powerful
+ways to view multiplication.
+
+00:00:10.250 --> 00:00:13.100
+Today, let us explore View 3:
+the row picture.
+
+00:00:14.283 --> 00:00:15.633
+Here is the core rule.
+
+00:00:15.883 --> 00:00:20.513
+Every row in the product AB is a
+linear combination of the rows of B.
+
+00:00:20.808 --> 00:00:22.778
+Matrix B has three row vectors:
+
+00:00:23.288 --> 00:00:25.698
+2 1, 0 1, and 1 0.
+
+00:00:25.968 --> 00:00:29.418
+These row vectors act as our
+fundamental building blocks.
+
+00:00:30.550 --> 00:00:34.400
+To find the first row of the product,
+we look at the first row of A.
+
+00:00:34.605 --> 00:00:37.915
+Its entries 1, 2,
+and 0 become our scalar weights.
+
+00:00:38.335 --> 00:00:43.745
+We take 1 times row 1,
+plus 2 times row 2, plus 0 times row 3.
+
+00:00:43.990 --> 00:00:47.100
+Adding them together
+gives the row vector 2, 3.
+
+00:00:48.497 --> 00:00:49.887
+If matrix A has more rows,
+
+00:00:50.357 --> 00:00:55.027
+each one takes a different linear
+combination of the exact same rows of B.
+
+00:00:55.297 --> 00:00:59.327
+That means every row of the product
+lives in the row space of B.
+
+00:00:59.627 --> 00:01:04.697
+In NumPy, computing row 1 is
+simply row 0 of A times matrix B.
+
+00:01:05.683 --> 00:01:07.733
+Remember the two roles in View 3.
+
+00:01:07.973 --> 00:01:10.863
+The rows of the left matrix
+provide the scalar weights.
+
+00:01:11.258 --> 00:01:14.048
+The rows of the right matrix
+provide the row vectors.
+
+00:01:15.598 --> 00:01:18.428
+Matrix multiplication is
+linear combinations in action.
+

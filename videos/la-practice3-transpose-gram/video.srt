@@ -1,0 +1,173 @@
+1
+00:00:00,350 --> 00:00:04,640
+Welcome to Practice 3 on matrix
+transpose and Gram matrices.
+
+2
+00:00:05,000 --> 00:00:08,350
+In this lesson,
+we solve three progressive challenges:
+
+3
+00:00:09,180 --> 00:00:11,330
+Level 1 tests dimension rules,
+
+4
+00:00:11,640 --> 00:00:14,730
+Level 2 computes an
+exact product transpose,
+
+5
+00:00:15,060 --> 00:00:20,240
+and Level 3 computes the Gram matrix of a
+dataset and reveals what its numbers mean
+
+6
+00:00:20,240 --> 00:00:21,490
+in data science.
+
+7
+00:00:22,617 --> 00:00:27,347
+In Level 1, matrix A is
+2x3 and matrix B is 3x4.
+
+8
+00:00:27,637 --> 00:00:32,487
+Multiplying AB contracts the inner 3s,
+yielding a 2x4 matrix.
+
+9
+00:00:32,942 --> 00:00:35,632
+Taking the transpose
+flips rows into columns,
+
+10
+00:00:36,002 --> 00:00:37,852
+giving a shape of 4x2.
+
+11
+00:00:38,092 --> 00:00:40,562
+Now, is A^T B^T defined?
+
+12
+00:00:41,132 --> 00:00:41,702
+No!
+
+13
+00:00:42,027 --> 00:00:46,217
+A^T is 3x2 and B^T is 4x3,
+
+14
+00:00:46,607 --> 00:00:48,997
+so the inner dimensions of 2 and 4 clash.
+
+15
+00:00:49,437 --> 00:00:53,967
+But notice that reversing the
+order to B^T A^T works perfectly,
+
+16
+00:00:54,637 --> 00:00:56,547
+matching our 4x2 result!
+
+17
+00:00:57,650 --> 00:01:01,860
+For Level 2,
+we are given two 2x2 matrices, A and B.
+
+18
+00:01:02,135 --> 00:01:04,145
+First, we compute the forward product:
+
+19
+00:01:04,615 --> 00:01:08,765
+AB equals the matrix with rows [2,
+3] and [4, 7].
+
+20
+00:01:09,030 --> 00:01:10,780
+Next, we take the transpose:
+
+21
+00:01:11,370 --> 00:01:15,840
+flipping rows into columns swaps
+the off-diagonal elements 3 and 4,
+
+22
+00:01:15,990 --> 00:01:20,080
+producing rows [2, 4] and [3, 7].
+
+23
+00:01:20,355 --> 00:01:26,245
+This matches B^T A^T exactly,
+proving the socks and shoes reversal rule.
+
+24
+00:01:27,283 --> 00:01:30,333
+In Level 3, dataset X
+has three sample rows:
+
+25
+00:01:31,003 --> 00:01:33,793
+(1, 2), (3, 0), and (0, 1).
+
+26
+00:01:34,053 --> 00:01:38,863
+Stacking these gives a 3x2 matrix of
+three samples across two features.
+
+27
+00:01:39,218 --> 00:01:42,388
+Transposing X flips it into a 2x3 matrix.
+
+28
+00:01:42,838 --> 00:01:47,028
+Multiplying X^T X cancels
+out the sample count,
+
+29
+00:01:47,278 --> 00:01:51,858
+producing a compact 2x2 Gram matrix
+with 10 and 5 on the diagonal,
+
+30
+00:01:51,858 --> 00:01:55,008
+and 2 on both off-diagonals.
+
+31
+00:01:55,950 --> 00:01:59,640
+What do these Gram matrix numbers
+actually tell a data scientist?
+
+32
+00:02:00,120 --> 00:02:02,440
+The diagonal entries, 10 and 5,
+
+33
+00:02:02,440 --> 00:02:07,980
+measure the squared L2 lengths of feature
+columns—representing each feature's total
+
+34
+00:02:07,980 --> 00:02:09,430
+variance and energy.
+
+35
+00:02:09,700 --> 00:02:15,090
+The off-diagonal entries, 2 and 2, measure
+the dot product between the two features,
+
+36
+00:02:15,580 --> 00:02:17,950
+quantifying their
+alignment and correlation.
+
+37
+00:02:18,520 --> 00:02:20,670
+Because dot products are commutative,
+
+38
+00:02:21,020 --> 00:02:25,530
+the Gram matrix is always guaranteed
+to be square and perfectly symmetric!
+

@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-when-ab-eq-ba\\out\\video.mp4",
+  "duration": 126.67,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.3,
+    "truePeak": -1.3
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.985,
+    "transcript": "Most matrices care deeply about order. Matrix multiplication is generally non-commutative, but five special families play by regular multiplication rules, where a B equals Ba. When operations act along independent axes or share invariant directions, order no longer matters. First, diagonal matrices. Because diagonal matrices only stretch along the standard axes without shearing or rotating space. Stretching width by 2, then height by 3 gives the exact same rectangle as stretching height by 3, then width by 2. Diagonal multiplication simply multiplies diagonal entries element-wise. D1 times D2 equals D2 times D1. Second, two-dimensional rotations. In flat 2D space, rotations simply add angles, rotating a vector by 30 degrees than 45 degrees lands at 75 degrees. Identical to rotating 45 degrees than 30 degrees. While three-dimensional rotations do not commute, pure two-dimensional rotations always commute. Three more families follow the same symmetry. The identity matrix and scalar multiples scale every direction equally. A times i equals i times a. A matrix and its inverse always commute to yield the identity. A times of inverse equals a inverse times a. And powers of the same matrix always commute. A squared times a cubed equals a to the fifth regardless of order. Here is the master mathematical secret. Two matrices commute if and only if they are simultaneously diagonalizable. That means they share the exact same iGen vectors. In machine learning, quantum mechanics, and principal component analysis, commuting operators mean features can be decoupled and compressed along the exact same principal axes.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "diagonals",
+        "matchRate": 1
+      },
+      {
+        "id": "rotations",
+        "matchRate": 0.93
+      },
+      {
+        "id": "identity_inverses_powers",
+        "matchRate": 0.985
+      },
+      {
+        "id": "data_science_hook",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

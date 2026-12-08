@@ -1,0 +1,42 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:01.940
+Here is data matrix X:
+
+00:00:02.610 --> 00:00:06.540
+three samples across two features,
+highlighted in blue and orange.
+
+00:00:07.583 --> 00:00:10.253
+First, transpose X into X-transpose.
+
+00:00:10.628 --> 00:00:14.358
+The two vertical feature columns
+flip into horizontal rows,
+
+00:00:14.688 --> 00:00:18.098
+shifting dimensions from
+three by two to two by three.
+
+00:00:19.083 --> 00:00:21.473
+Now multiply X-transpose by X.
+
+00:00:21.803 --> 00:00:25.073
+The inner dimension of
+three matches and drops out,
+
+00:00:25.203 --> 00:00:29.553
+giving a ten in cell (1,1) from the
+dot product of feature one with itself.
+
+00:00:30.717 --> 00:00:33.487
+Completing all products
+yields the Gram matrix.
+
+00:00:33.947 --> 00:00:36.087
+The diagonal holds each feature's energy,
+
+00:00:36.087 --> 00:00:39.497
+while matching off-diagonals
+guarantee symmetry.
+

@@ -1,0 +1,58 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex44-order-matters\\out\\video.mp4",
+  "duration": 169.37,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.1,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.889,
+    "transcript": "Does the sequence of operations matter? When we multiply matrices, we are not multiplying numbers. We are composing geometric actions. In exercise 4.4, we combine a horizontal shear with a 30-degree rotation to discover why order matters in geometry, yet determinants stay linked. Let us define our two primary tools. Matrix A is a horizontal shear with K equals 1. Matrix 1, 1, 0, 1. It shifts points horizontally proportional to their height. Matrix B is a counterclockwise rotation by 30 degrees. Cost 30, sin 30, sin 30, cost 30. Crucially, both matrices preserve area. Determinant of equals 1.0, and determinant of B equals 1.0. Now let us compose them in both directions. matrix is 0.866, 0.366, 0.500, 1.366. Look closely at the numbers and the visual shapes. AB does not equal BA. In physical space, rotating then shearing yields a totally different shape than shearing then rotating. Yet amidst this difference lies a profound equality. By the determinant product rule, the determinant of A, B equals debt a times debt B, which equals 1.0. Similarly, the determinant of B, A equals debt B times debt A, which also equals 1.0. Because scalar multiplication is commutative, both transformations scale area by the exact same factor. 1.0. Shapes differ, but areas match. Let us look at the code for exercise 4.4. We compute a, b equals at b, and b, a equals b at a. We test with numpy.all close of a b and b, a. It returns false. But when we check their determinants with numpy.linau.dat, both equal 1.0. All automated checks pass. Here are the essential lessons from Exercise 4.4. Matrix multiplication represents composition of transformations, which is inherently non-commutative. Determinants multiply as ordinary numbers. Debt of AB always equals debt of BA, guaranteeing identical area scaling.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 0.978
+      },
+      {
+        "id": "shear_and_rotation",
+        "matchRate": 0.985
+      },
+      {
+        "id": "order_comparison",
+        "matchRate": 0.584
+      },
+      {
+        "id": "equal_areas",
+        "matchRate": 1
+      },
+      {
+        "id": "solution_code",
+        "matchRate": 0.902
+      },
+      {
+        "id": "summary",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": [
+    {
+      "level": "warn",
+      "message": "scene \"order_comparison\": only 58% of the narration was understood in the final mix; it heard \"Now let us compose them in both directions. matrix is 0.866, 0.366, 0.500, 1.366. Look closely at the numbers and the vi\""
+    }
+  ]
+}

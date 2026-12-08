@@ -1,0 +1,5 @@
+0:00 The @ Operator in Python
+0:24 Row View: Dot Product per Entry
+0:49 Column View: Blending Columns
+1:18 NumPy Solution & Shape Rules
+1:37 Key Takeaways

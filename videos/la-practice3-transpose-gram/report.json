@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-practice3-transpose-gram\\out\\video.mp4",
+  "duration": 148.4,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.2,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.997,
+    "transcript": "Welcome to practice three on matrix transpose and gram matrices. In this lesson, we solve three progressive challenges. Level one tests dimension rules, level two computes an exact product transpose, and level three computes the gram matrix of a data set and reveals what its numbers mean in data science. In level 1, matrix it is 2 by 3, and matrix B is 3 by 4. Multiplying a B contracts the inner threes, yielding a 2 by 4 matrix. Taking the transpose flips rows into columns, giving a shape of 4 by 2. Now is a transpose B transpose defined. No, a transpose is 3 by 2, and B transpose is 4 by 3. So the inner dimensions of 2 and 4 clash. But notice that reversing the order to be transpose, a transpose works perfectly. Matching our 4 by 2 result. For level two, we are given two two by two matrices, and B. First, we compute the forward product. A B equals the matrix with rows two, three and four, seven. Next, we take the transpose. Flipping rows into columns swaps the off diagonal elements three and four, producing the matrix with rows two, four and three, seven. This matches B transpose a transpose exactly, proving the socks and shoes reversal rule. In level three, dataset X has three sample rows. 1, 2, 3, 0, and 0, 1. Stacking B's gives a 3 by 2 matrix of three samples across two features. Transposing X flips it into a 2 by 3 matrix, multiplying X transpose times X cancels out the sample count, producing a compact 2 by 2 gram matrix with 10 and 5 on the diagonal and 2 on both off diagonals. What do these Gram matrix numbers actually tell a data scientist? The diagonal entries, 10 and 5 measure the squared L2 lengths of feature columns, representing each feature's total variance and energy. The off-diagonal entries, 2 and 2 measure the dot product between the two features, quantifying their alignment and correlation. Because dot products are commutative, the Gram matrix is always guaranteed to be square and perfectly symmetric.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "level1_dimensions",
+        "matchRate": 0.989
+      },
+      {
+        "id": "level2_standard",
+        "matchRate": 1
+      },
+      {
+        "id": "level3_gram_calculation",
+        "matchRate": 1
+      },
+      {
+        "id": "level3_data_science_meaning",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

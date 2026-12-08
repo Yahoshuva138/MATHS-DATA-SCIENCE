@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-inverse-undoing-machine\\out\\video.mp4",
+  "duration": 149.17,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.6,
+    "truePeak": -1.3
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.982,
+    "transcript": "Think of a square matrix as a machine, when you feed it a vector or shape. It stretches, shears, and transforms space. But what if you need to reverse that process and restore the original input? That is the matrix inverse. An inverse is the ultimate undo button, satisfying an inverse times equals the identity matrix. Geometrically, imagine a unit square on our coordinate grid, applying matrix of stretches and tilts this square into a slanted blue parallelogram, sending our basis vectors to new coordinates, applying a inverse to this transformed shape, reverses the exact tilt and stretch, bringing the parallelogram right back to the original unit square, the composite machine and verse times a leave space untouched. How do we calculate the inverse of a 2 by 2 matrix? We follow two simple steps. First, compute the determinant, a times d minus b times c. If this determinant equals 0, space was squashed completely flat into a line, and no inverse can possibly exist. Second, swap the main diagonal entries of a d, negate the off-diagonal entries b and c, and divide every entry by the determinant. Let us invert the matrix with rows 1, 2, and 3, 4. Its determinant is 1 times 4 minus 2 times 3, which equals negative 2. Swapping the main diagonal gives 4 and 1, and flipping signs on the off-diagonals gives negative 2 and negative 3, dividing by negative 2 yields the inverse. Rose minus 2, 1 and 1.5 minus 0.5, multiplying a by a inverse produces the 2 by 2 identity matrix, confirming our answer. Where do matrix inverses matter in data science? In linear regression, the normal equation solves optimal weights using the inverse of the gram matrix. X transpose times X. If features are colony, the determinant drops to zero, requiring ridge regression to add lambda times the identity and restore invertibility. And in modern generative AI, normalizing flows use invertible neural network layers with tractable Jacobian determinants for exact, lossless data generation.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 0.965
+      },
+      {
+        "id": "geometric_intuition",
+        "matchRate": 0.968
+      },
+      {
+        "id": "algebraic_formula",
+        "matchRate": 0.986
+      },
+      {
+        "id": "numerical_example",
+        "matchRate": 1
+      },
+      {
+        "id": "data_science_applications",
+        "matchRate": 0.986
+      }
+    ]
+  },
+  "issues": []
+}

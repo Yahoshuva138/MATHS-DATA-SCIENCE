@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-rules-zero-trap\\out\\video.mp4",
+  "duration": 123.43,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.2,
+    "truePeak": -1.3
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.962,
+    "transcript": "Matrices obey almost every familiar rule of algebra. You can regroup parentheses freely with associativity, distribute across addition, and multiply by the identity matrix without changing a thing. But watch out. Commutativity fails and transposing a product flips the order. Consider Rule 3. The transpose of a product reverses order. The transpose of a B equals B transpose times a transpose. With matrices and B, multiplying first and transposing yields two, four on top, and three, seven on the bottom. Reversing the transposes, B transpose times a transpose yields the exact same matrix. Just like taking off shoes then socks, transposing unpacks from outside in. Now, for the biggest shock on the slide, the zero-product trap. With scalar numbers, if a times B equals zero, one of them must be zero. But with matrices, a times B can equal zero even when neither matrix is zero. Watch matrix A and matrix B. Every row-column dot product cancels to 1 minus 1, creating an all-zero matrix. Why does this annihilation happen? Geometrically, matrix a collapses two-dimensional space onto the line y equals x. Crushing the perpendicular line y equals negative x straight to zero. The columns of matrix be live entirely inside this perpendicular direction. The null space of a. When an axon B, everything vanishes. These two rules power modern machine learning. In deep neural networks, backpropagation transposes weight matrices to flow aerogradiance backward from output to input. And the zero-product trap explains dead neurons and rank collapse. When feature activations enter a layer's null space, downstream information is completely erased.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "transpose_rule",
+        "matchRate": 0.985
+      },
+      {
+        "id": "zero_trap",
+        "matchRate": 0.967
+      },
+      {
+        "id": "geometry_nullspace",
+        "matchRate": 0.92
+      },
+      {
+        "id": "data_science_hook",
+        "matchRate": 0.936
+      }
+    ]
+  },
+  "issues": []
+}

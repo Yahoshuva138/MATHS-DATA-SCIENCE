@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex31-vectorised-scoring\\out\\video.mp4",
+  "duration": 105.67,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.7,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.987,
+    "transcript": "In real-world data science, scalability separates toy scripts from production systems. Suppose a new user joins, and we want to score 5,000 existing users across 200 movers to predict recommendations. In Exercise 3.1, our mission is to eliminate slow Python loops and implement vectorized scoring using the ad operator. There are three ways to solve this in Python. Approach a uses nested for loops iterating over pure Python lists. Approach B uses a single loop, calling dot product row by row, and approach C uses pure vectorized numpy, treating the problem as a single matrix vector multiplication. Exercise 3.1 challenges us to write the vectorized version in one clean line. We simply write \"return our big at Q\", \"dimension check\", a 5,000 by 200 matrix multiplied by a length 200 query vector produces a length 5,000 score vector instantly, matching the loop output exactly. Now look at the performance benchmarks. Pure Python loops crawl along at roughly 170 milliseconds, but our vectorized at operator finishes in under two milliseconds. Why such a massive speed up? Because NumPy bypasses Python's interpreter overhead. Executing compiled C and blast routines directly on your CPU's hardware registers. Remember these performance rules. Never write Python loops to compute batch.products and let modern linear algebra libraries leverage your hardware through the ad operator.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 0.981
+      },
+      {
+        "id": "three_approaches",
+        "matchRate": 1
+      },
+      {
+        "id": "implementation",
+        "matchRate": 0.981
+      },
+      {
+        "id": "benchmark",
+        "matchRate": 1
+      },
+      {
+        "id": "summary",
+        "matchRate": 0.962
+      }
+    ]
+  },
+  "issues": []
+}

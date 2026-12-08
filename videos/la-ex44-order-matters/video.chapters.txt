@@ -1,0 +1,6 @@
+0:00 Matrix Multiplication is Composition
+0:21 Shear and Rotation Matrices
+0:52 AB vs BA: Why Order Matters
+1:33 The Determinant Invariant
+2:03 NumPy Implementation
+2:25 Key Takeaways

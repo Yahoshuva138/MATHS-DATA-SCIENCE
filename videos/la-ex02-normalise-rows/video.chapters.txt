@@ -1,0 +1,5 @@
+0:00 Why Normalise Rows?
+0:19 Computing Row Norms with Axis 1
+0:42 Why keepdims=True is Essential
+1:07 The One-Line Solution
+1:25 Key Takeaways

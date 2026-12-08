@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex21-cosine-vs-euclid\\out\\video.mp4",
+  "duration": 112.67,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.2,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.969,
+    "transcript": "When comparing high-dimensional vectors in machine learning, how do we quantify similarity? Cosign similarity measures, angular alignment, comparing relative taste patterns, Euclidean distance measures spatial separation, comparing absolute magnitude and position. Let us revisit their mathematical formulas. For vectors and b, cosines theta equals the dot product, Ava and b, divided by the product of their L2 norms. This yields a normalized score between minus 1 and positive 1. In contrast, Euclidean distance d equals the L2 norm of a minus b, ranging from 0 to infinity. Exercise 2.1 asks us to implement both functions using only the ad operator and numpy.linnaug.norm. In Python, cosine of a and b returns, at b divided by the product of norm of a and norm of b. And Euclid of a and b returns numpy.linnaug.norm of a minus b. The check function verifies both against unit test vectors. Why is this distinction so profound in recommendation systems? Consider User 12. User's zero harsh twin. Both love sci-fi and dislike romance, but User 12 gives lower scores. Cosign similarity sees their shared taste pattern at an incredible 0.978. But Euclidean distance flags them as distant purely due to rating scale. Remember these fundamental guidelines. Use cosine similarity when directional taste and relative features matter. And use Euclidean distance when absolute magnitude and physical scale are essential.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "math_formulas",
+        "matchRate": 0.949
+      },
+      {
+        "id": "implementation",
+        "matchRate": 0.942
+      },
+      {
+        "id": "harsh_twin",
+        "matchRate": 0.982
+      },
+      {
+        "id": "summary",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

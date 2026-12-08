@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.320
+In data science and machine learning,
+
+00:00:02.690 --> 00:00:07.020
+we often centre columns before
+running algorithms like PCA.
+
+00:00:07.230 --> 00:00:11.020
+In this exercise,
+we start with a three by three matrix A.
+
+00:00:11.265 --> 00:00:14.915
+Our goal is to shift each
+column so its mean becomes 0.
+
+00:00:16.017 --> 00:00:20.087
+To find column means in NumPy,
+we compute along axis 0.
+
+00:00:20.397 --> 00:00:24.727
+Axis 0 collapses the rows downward
+into a single row of means.
+
+00:00:25.132 --> 00:00:28.222
+For our matrix,
+the means of the three columns are 4,
+
+00:00:28.792 --> 00:00:29.582
+5, and 6.
+
+00:00:30.683 --> 00:00:35.333
+How does NumPy subtract a shape 3
+vector from a three by three matrix?
+
+00:00:35.743 --> 00:00:36.753
+Through broadcasting.
+
+00:00:37.333 --> 00:00:40.503
+NumPy stretches the mean
+vector across every row.
+
+00:00:40.758 --> 00:00:45.108
+It subtracts each column mean element
+by element, with no loops needed.
+
+00:00:46.217 --> 00:00:47.787
+Here is the one line solution.
+
+00:00:48.302 --> 00:00:52.512
+We write A centered equals A
+minus A dot mean along axis 0.
+
+00:00:52.852 --> 00:00:57.702
+Each column is shifted,
+giving negative 3, 0, and positive 3.
+
+00:00:57.947 --> 00:01:01.717
+Checking the new column means
+confirms they all equal 0.
+
+00:01:02.783 --> 00:01:04.333
+Remember two key ideas.
+
+00:01:04.668 --> 00:01:07.858
+Axis 0 works down the columns,
+collapsing rows.
+
+00:01:08.298 --> 00:01:13.798
+And NumPy broadcasting lets us subtract
+vectors from matrices without writing any
+
+00:01:13.798 --> 00:01:14.308
+loops.
+

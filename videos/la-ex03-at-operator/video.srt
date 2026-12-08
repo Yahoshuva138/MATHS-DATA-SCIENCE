@@ -1,0 +1,138 @@
+1
+00:00:00,350 --> 00:00:03,140
+In Python 3.5 and NumPy,
+
+2
+00:00:03,550 --> 00:00:07,220
+the at symbol is the official
+operator for matrix multiplication.
+
+3
+00:00:07,875 --> 00:00:12,965
+Here is our three by three matrix A
+and input vector x with entries 1, 0,
+
+4
+00:00:12,995 --> 00:00:14,105
+and minus 1.
+
+5
+00:00:14,340 --> 00:00:18,640
+Our goal in Exercise 0.3
+is to compute A at x,
+
+6
+00:00:18,640 --> 00:00:23,550
+and uncover what each entry of the
+resulting vector truly represents.
+
+7
+00:00:24,717 --> 00:00:27,947
+The classical way to compute
+A at x is the row view.
+
+8
+00:00:28,212 --> 00:00:32,342
+Each entry of the output is the
+dot product of a row of A with x.
+
+9
+00:00:32,722 --> 00:00:33,712
+For row 0,
+
+10
+00:00:33,922 --> 00:00:39,532
+1 times 1 plus 2 times 0 plus
+3 times minus 1 equals minus 2.
+
+11
+00:00:39,777 --> 00:00:42,827
+For row 1, 4 minus 6 equals minus 2.
+
+12
+00:00:43,107 --> 00:00:46,677
+And for row 2, 7 minus 9 equals minus 2.
+
+13
+00:00:46,967 --> 00:00:49,217
+All three entries equal minus 2.
+
+14
+00:00:50,250 --> 00:00:53,020
+There is a second,
+even deeper interpretation:
+
+15
+00:00:53,550 --> 00:00:55,360
+the column combination view!
+
+16
+00:00:55,630 --> 00:00:59,980
+A at x blends the columns of A
+using the entries of x as weights.
+
+17
+00:01:00,340 --> 00:01:04,320
+We take 1 times column 0,
+plus 0 times column 1,
+
+18
+00:01:04,320 --> 00:01:06,910
+plus minus 1 times column 2.
+
+19
+00:01:07,135 --> 00:01:12,005
+Because every entry in column 2
+is exactly 2 larger than column 0,
+
+20
+00:01:12,395 --> 00:01:17,545
+column 0 minus column 2 produces
+minus 2 in every single row!
+
+21
+00:01:18,617 --> 00:01:21,467
+Writing this in NumPy
+is delightfully clean.
+
+22
+00:01:21,812 --> 00:01:24,022
+We simply write Ax equals A at x.
+
+23
+00:01:24,392 --> 00:01:25,542
+Notice the shapes:
+
+24
+00:01:26,112 --> 00:01:30,552
+a three by three matrix multiplied by
+a length three vector produces a length
+
+25
+00:01:30,552 --> 00:01:31,462
+three vector.
+
+26
+00:01:31,787 --> 00:01:37,297
+The check function verifies that Ax
+equals array minus 2, minus 2, minus 2.
+
+27
+00:01:38,283 --> 00:01:40,373
+Remember these fundamental ideas.
+
+28
+00:01:40,723 --> 00:01:45,793
+The at operator computes matrix-vector
+and matrix-matrix products natively.
+
+29
+00:01:45,973 --> 00:01:49,623
+And every matrix-vector product
+has two complementary lenses:
+
+30
+00:01:50,153 --> 00:01:54,283
+dot products across rows,
+or a linear combination of columns.
+

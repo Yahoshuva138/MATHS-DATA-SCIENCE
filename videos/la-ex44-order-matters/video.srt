@@ -1,0 +1,228 @@
+1
+00:00:00,350 --> 00:00:02,560
+Does the sequence of operations matter?
+
+2
+00:00:02,850 --> 00:00:04,420
+When we multiply matrices,
+
+3
+00:00:04,790 --> 00:00:06,600
+we are not multiplying numbers;
+
+4
+00:00:07,070 --> 00:00:09,360
+we are composing geometric actions!
+
+5
+00:00:09,755 --> 00:00:11,945
+In Exercise 4.4,
+
+6
+00:00:12,115 --> 00:00:17,195
+we combine a horizontal shear with a
+thirty-degree rotation to discover why
+
+7
+00:00:17,195 --> 00:00:18,685
+order matters in geometry,
+
+8
+00:00:19,455 --> 00:00:21,165
+yet determinants stay linked.
+
+9
+00:00:22,217 --> 00:00:24,487
+Let us define our two primary tools.
+
+10
+00:00:24,857 --> 00:00:29,967
+Matrix A is a horizontal shear
+with k equals 1: matrix [[1, 1],
+
+11
+00:00:30,237 --> 00:00:31,087
+[0, 1]].
+
+12
+00:00:31,352 --> 00:00:34,362
+It shifts points horizontally
+proportional to their height.
+
+13
+00:00:34,687 --> 00:00:38,277
+Matrix B is a counter-clockwise
+rotation by thirty degrees:
+
+14
+00:00:38,807 --> 00:00:42,497
+[[cos 30, -sin 30], [sin 30, cos 30]].
+
+15
+00:00:42,747 --> 00:00:45,277
+Crucially, both matrices preserve area:
+
+16
+00:00:45,887 --> 00:00:51,777
+determinant of A equals 1.0,
+and determinant of B equals 1.0.
+
+17
+00:00:52,817 --> 00:00:55,267
+Now let us compose them
+in both directions.
+
+18
+00:00:55,632 --> 00:00:59,102
+AB means apply rotation B first,
+then shear A.
+
+19
+00:00:59,342 --> 00:01:01,472
+The matrix is [[1.366,
+
+20
+00:01:02,002 --> 00:01:03,712
+0.366],
+
+21
+00:01:04,102 --> 00:01:05,812
+[0.500,
+
+22
+00:01:06,482 --> 00:01:07,972
+0.866]].
+
+23
+00:01:08,597 --> 00:01:10,327
+BA means apply shear A first,
+
+24
+00:01:10,837 --> 00:01:11,967
+then rotation B.
+
+25
+00:01:12,212 --> 00:01:14,442
+The matrix is [[0.866,
+
+26
+00:01:14,872 --> 00:01:18,802
+0.366], [0.500,
+
+27
+00:01:19,512 --> 00:01:20,922
+1.366]].
+
+28
+00:01:21,557 --> 00:01:24,167
+Look closely at the numbers
+and the visual shapes:
+
+29
+00:01:24,617 --> 00:01:26,267
+AB does not equal BA!
+
+30
+00:01:26,682 --> 00:01:27,852
+In physical space,
+
+31
+00:01:28,042 --> 00:01:32,142
+rotating then shearing yields a totally
+different shape than shearing then
+
+32
+00:01:32,142 --> 00:01:32,692
+rotating!
+
+33
+00:01:33,983 --> 00:01:37,193
+Yet amidst this difference
+lies a profound equality.
+
+34
+00:01:37,528 --> 00:01:39,278
+By the determinant product rule,
+
+35
+00:01:39,448 --> 00:01:45,078
+the determinant of AB equals det
+A times det B, which equals 1.0.
+
+36
+00:01:45,403 --> 00:01:49,783
+Similarly, the determinant of
+BA equals det B times det A,
+
+37
+00:01:49,783 --> 00:01:52,293
+which also equals 1.0!
+
+38
+00:01:52,573 --> 00:01:55,143
+Because scalar multiplication
+is commutative,
+
+39
+00:01:55,393 --> 00:01:59,203
+both transformations scale
+area by the exact same factor:
+
+40
+00:01:59,593 --> 00:02:00,903
+1.0.
+
+41
+00:02:01,188 --> 00:02:03,118
+Shapes differ, but areas match!
+
+42
+00:02:04,250 --> 00:02:07,480
+Let us look at the code for Exercise 4.4.
+
+43
+00:02:07,730 --> 00:02:11,700
+We compute AB equals A @ B,
+and BA equals B @ A.
+
+44
+00:02:11,985 --> 00:02:16,595
+We test with np.allclose(AB, BA):
+it returns False!
+
+45
+00:02:17,040 --> 00:02:20,940
+But when we check their
+determinants with np.linalg.det,
+
+46
+00:02:20,940 --> 00:02:23,230
+both equal 1.0.
+
+47
+00:02:23,515 --> 00:02:25,105
+All automated checks pass!
+
+48
+00:02:26,183 --> 00:02:30,053
+Here are the essential
+lessons from Exercise 4.4.
+
+49
+00:02:31,578 --> 00:02:34,428
+Matrix multiplication represents
+composition of transformations,
+
+50
+00:02:34,998 --> 00:02:37,608
+which is inherently non-commutative.
+
+51
+00:02:37,853 --> 00:02:40,703
+Determinants multiply as ordinary numbers:
+
+52
+00:02:41,193 --> 00:02:46,323
+det of AB always equals det of BA,
+guaranteeing identical area scaling.
+

@@ -1,0 +1,152 @@
+1
+00:00:00,350 --> 00:00:03,000
+When scaling collaborative
+filtering algorithms,
+
+2
+00:00:03,570 --> 00:00:08,500
+comparing every user against every other
+user is a classic performance bottleneck.
+
+3
+00:00:08,880 --> 00:00:10,890
+In Exercise 3.2,
+
+4
+00:00:11,060 --> 00:00:16,800
+we compute the 400 by 400 all-pairs
+cosine table across 400 users,
+
+5
+00:00:16,800 --> 00:00:22,300
+comparing a naive double loop against a
+vectorized matrix product that achieves
+
+6
+00:00:22,300 --> 00:00:24,970
+over a 3,000 times speedup!
+
+7
+00:00:25,950 --> 00:00:29,580
+Let us understand why double
+loops are so painfully slow.
+
+8
+00:00:29,900 --> 00:00:31,210
+With 400 users,
+
+9
+00:00:31,580 --> 00:00:35,010
+an all-pairs table requires 400 times 400,
+
+10
+00:00:35,520 --> 00:00:38,670
+or 160,000 pairwise calculations!
+
+11
+00:00:39,055 --> 00:00:40,545
+In a naive double loop,
+
+12
+00:00:40,655 --> 00:00:46,325
+calling cosine repeatedly recalculates
+vector norms 320,000 times,
+
+13
+00:00:46,755 --> 00:00:50,025
+dragging execution time
+down to seven full seconds!
+
+14
+00:00:51,117 --> 00:00:57,087
+Exercise 3.2 replaces this redundancy
+with our normalise-then-at formulation.
+
+15
+00:00:57,662 --> 00:00:58,252
+First,
+
+16
+00:00:58,302 --> 00:01:02,922
+we normalise all 400 user rows
+along axis 1 exactly once:
+
+17
+00:01:02,922 --> 00:01:05,932
+M norm equals M divided by
+
+18
+00:01:06,082 --> 00:01:10,772
+np.linalg.norm(M, axis=1, keepdims=True).
+
+19
+00:01:11,037 --> 00:01:11,537
+Then,
+
+20
+00:01:11,537 --> 00:01:17,107
+a single matrix multiplication
+computes all 160,000 cosines at once:
+
+21
+00:01:17,957 --> 00:01:20,607
+return M norm at M norm transpose!
+
+22
+00:01:21,717 --> 00:01:23,567
+The benchmark results are staggering!
+
+23
+00:01:23,927 --> 00:01:26,577
+The matrix product finishes
+in just two milliseconds:
+
+24
+00:01:27,247 --> 00:01:29,177
+over 3,000 times faster!
+
+25
+00:01:29,607 --> 00:01:31,617
+But what if you had one million users?
+
+26
+00:01:32,032 --> 00:01:37,047
+A one million by one million table
+demands eight terabytes of RAM!
+
+27
+00:01:37,097 --> 00:01:38,627
+Memory runs out first,
+
+28
+00:01:38,997 --> 00:01:43,717
+which is why real-world tech companies use
+Approximate Nearest Neighbor search like
+
+29
+00:01:43,717 --> 00:01:44,562
+FAISS!
+
+30
+00:01:45,350 --> 00:01:48,100
+Remember these fundamental
+scalability insights.
+
+31
+00:01:48,585 --> 00:01:54,325
+Pre-normalising rows and multiplying
+M norm at M norm transpose calculates
+
+32
+00:01:54,325 --> 00:01:56,715
+all-pairs similarities in milliseconds.
+
+33
+00:01:57,270 --> 00:02:02,130
+And always evaluate quadratic memory
+growth when scaling models to millions of
+
+34
+00:02:02,130 --> 00:02:02,720
+users.
+

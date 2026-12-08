@@ -1,0 +1,127 @@
+1
+00:00:00,350 --> 00:00:04,960
+In collaborative filtering, users have
+vastly different engagement patterns.
+
+2
+00:00:05,365 --> 00:00:06,875
+Some rate dozens of movies,
+
+3
+00:00:07,285 --> 00:00:10,215
+while casual users might
+rate only one or two.
+
+4
+00:00:10,475 --> 00:00:11,768
+In Exercise 1.2,
+
+5
+00:00:11,768 --> 00:00:15,915
+our goal is to count how many
+movies each user has rated,
+
+6
+00:00:15,915 --> 00:00:19,965
+and find the single busiest
+user in our entire cohort.
+
+7
+00:00:21,050 --> 00:00:22,880
+Because zero means unrated,
+
+8
+00:00:23,410 --> 00:00:27,960
+we first test which entries are
+positive by writing R greater than zero.
+
+9
+00:00:28,255 --> 00:00:28,925
+In NumPy,
+
+10
+00:00:29,135 --> 00:00:34,325
+this produces a boolean matrix where
+every rating from 1 to 5 becomes True,
+
+11
+00:00:34,715 --> 00:00:36,925
+and unrated zeros become False.
+
+12
+00:00:37,305 --> 00:00:42,475
+Under the hood, Python treats True
+as numeric 1, and False as numeric 0.
+
+13
+00:00:43,617 --> 00:00:47,127
+To count ratings for each user,
+which axis do we collapse?
+
+14
+00:00:47,547 --> 00:00:51,197
+Each user occupies a
+horizontal row across columns.
+
+15
+00:00:51,602 --> 00:00:55,732
+Summing along axis 1 compresses
+all columns into a single column,
+
+16
+00:00:55,902 --> 00:00:58,112
+producing our ratings per user array:
+
+17
+00:00:58,682 --> 00:01:01,412
+6, 5, 6, 5, 4,
+
+18
+00:01:02,082 --> 00:01:05,332
+5, 5, 5, 5, 4, 10, 2, and 6.
+
+19
+00:01:06,483 --> 00:01:08,333
+Now, who rated the most movies?
+
+20
+00:01:08,723 --> 00:01:12,133
+While np.max gives the
+peak rating count of 10,
+
+21
+00:01:13,003 --> 00:01:17,333
+np.argmax returns the row index
+where this maximum occurs!
+
+22
+00:01:17,758 --> 00:01:19,808
+Busiest equals index 10:
+
+23
+00:01:20,238 --> 00:01:24,448
+our generous user who watched and rated
+every single movie in the catalog!
+
+24
+00:01:25,617 --> 00:01:27,507
+Remember these fundamental tools.
+
+25
+00:01:27,892 --> 00:01:32,572
+Comparing an array to zero creates a
+boolean mask that acts as an indicator
+
+26
+00:01:32,572 --> 00:01:33,302
+matrix.
+
+27
+00:01:33,747 --> 00:01:36,537
+Summing along axis 1 counts row events,
+
+28
+00:01:36,967 --> 00:01:41,377
+and np.argmax pinpoints the
+index of the maximum value.
+

@@ -1,0 +1,4 @@
+0:00 Determinant as Area Scaling Factor
+0:19 First Transformation: Matrix B (Area × 2)
+0:35 Second Transformation: Matrix A (Area × 2 = 4)
+0:52 The Product Rule & AI Normalizing Flows

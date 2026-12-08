@@ -1,0 +1,5 @@
+0:00 The Vectorization Revolution
+0:24 Three Ways to Compute Dot Products
+0:44 The One-Line Solution
+1:07 Benchmarking the Speedup
+1:31 Key Takeaways

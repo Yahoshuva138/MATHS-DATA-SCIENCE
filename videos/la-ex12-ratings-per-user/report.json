@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex12-ratings-per-user\\out\\video.mp4",
+  "duration": 104.2,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.5,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.983,
+    "transcript": "In collaborative filtering, users have vastly different engagement patterns. Some rate dozens of movies, while casual users might rate only one or two. In exercise 1.2, our goal is to count how many movies each user has rated, and find the single busiest user in our entire cohort. Because zero means unrated. We first test which entries are positive by writing r greater than zero. In NumPy, this produces a Boolean matrix where every rating from one to five becomes true, and unrated zeros become false. Under the hood, Python treats true as numeric one, and false as numeric zero. To count ratings for each user, which access do we collapse, each user occupies a horizontal row across columns. Summing along access one compresses all columns into a single column, producing our ratings per user array. 6, 5, 6, 5, 4, 5, 5, 5, 5, 5, 5, 4, 10, 2, and 6. Now, who rated the most movies? While NumPy.max gives the peak rating count of 10, NumPy.argmax returns the row index where this maximum occurs. busiest equals index 10, our generous user who watched and rated every single movie in the catalog. Remember these fundamental tools. Comparing an array to zero creates a Boolean mask that acts as an indicator matrix. Summing along axis one counts row events, and NumPy.argmax pinpoints the index of the maximum value.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "boolean_mask",
+        "matchRate": 1
+      },
+      {
+        "id": "axis_sum",
+        "matchRate": 0.98
+      },
+      {
+        "id": "argmax",
+        "matchRate": 0.956
+      },
+      {
+        "id": "summary",
+        "matchRate": 0.973
+      }
+    ]
+  },
+  "issues": []
+}

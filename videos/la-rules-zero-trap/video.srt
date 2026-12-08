@@ -1,0 +1,147 @@
+1
+00:00:00,350 --> 00:00:04,140
+Matrices obey almost every
+familiar rule of algebra.
+
+2
+00:00:04,460 --> 00:00:09,690
+You can regroup parentheses freely with
+associativity, distribute across addition,
+
+3
+00:00:10,060 --> 00:00:14,110
+and multiply by the identity
+matrix without changing a thing.
+
+4
+00:00:14,385 --> 00:00:15,235
+But watch out:
+
+5
+00:00:15,625 --> 00:00:19,435
+commutativity fails,
+and transposing a product flips the order!
+
+6
+00:00:20,483 --> 00:00:24,673
+Consider Rule 3:
+the transpose of a product reverses order:
+
+7
+00:00:25,143 --> 00:00:29,113
+the transpose of AB equals BT times AT.
+
+8
+00:00:29,448 --> 00:00:34,078
+With matrices A and B, multiplying
+first and transposing yields 2,
+
+9
+00:00:34,228 --> 00:00:37,298
+4 on top, and 3, 7 on the bottom.
+
+10
+00:00:37,558 --> 00:00:41,158
+Reversing the transposes, BT times AT,
+
+11
+00:00:41,158 --> 00:00:43,568
+yields the exact same matrix!
+
+12
+00:00:44,003 --> 00:00:48,753
+Just like taking off shoes then socks,
+transposing unpacks from outside in.
+
+13
+00:00:49,717 --> 00:00:53,527
+Now for the biggest shock on the slide:
+the zero-product trap!
+
+14
+00:00:53,872 --> 00:00:58,662
+With scalar numbers, if a times b
+equals zero, one of them must be zero.
+
+15
+00:00:58,962 --> 00:00:59,932
+But with matrices,
+
+16
+00:01:00,482 --> 00:01:04,452
+A times B can equal zero even
+when neither matrix is zero!
+
+17
+00:01:04,747 --> 00:01:07,057
+Watch matrix A and matrix B:
+
+18
+00:01:07,747 --> 00:01:13,017
+every row-column dot product cancels to
+1 minus 1, creating an all-zero matrix!
+
+19
+00:01:14,183 --> 00:01:16,233
+Why does this annihilation happen?
+
+20
+00:01:16,498 --> 00:01:17,548
+Geometrically,
+
+21
+00:01:17,658 --> 00:01:22,148
+matrix A collapses two-dimensional
+space onto the line y equals x,
+
+22
+00:01:22,398 --> 00:01:27,308
+crushing the perpendicular line y
+equals negative x straight to zero.
+
+23
+00:01:27,608 --> 00:01:32,948
+The columns of matrix B live entirely
+inside this perpendicular direction—the
+
+24
+00:01:32,948 --> 00:01:34,258
+null space of A.
+
+25
+00:01:34,418 --> 00:01:36,848
+When A acts on B, everything vanishes!
+
+26
+00:01:37,950 --> 00:01:40,480
+These two rules power
+modern machine learning.
+
+27
+00:01:40,770 --> 00:01:42,280
+In deep neural networks,
+
+28
+00:01:42,530 --> 00:01:47,570
+backpropagation transposes weight matrices
+to flow error gradients backward from
+
+29
+00:01:47,570 --> 00:01:49,120
+output to input.
+
+30
+00:01:49,390 --> 00:01:53,540
+And the zero-product trap explains
+dead neurons and rank collapse:
+
+31
+00:01:54,250 --> 00:01:57,180
+when feature activations
+enter a layer's null space,
+
+32
+00:01:57,510 --> 00:02:00,360
+downstream information
+is completely erased.
+

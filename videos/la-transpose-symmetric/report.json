@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-transpose-symmetric\\out\\video.mp4",
+  "duration": 119.77,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.3,
+    "truePeak": -1.3
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.992,
+    "transcript": "When dair set shapes do not line up for matrix multiplication, the transpose is how we flip rows into columns. Geometrically, transposing reflects a matrix across its main diagonal, a 3x2 table morphs into a 2x3 matrix, unlocking feature alignment in data science. Take our data matrix X with three rows and two columns. Grab the first row, one, four, and rotate it 90 degrees to become the first column. Next, take the second row, two, five, and set it down as the second column. Finally, row 3, 3, 6 becomes the third column. X transpose is now a 2 by 3 matrix. Transposing comes with two fundamental mathematical rules. Transposing twice brings you right back. X transpose, transposed again, equals X. And for matrix products, order reverses. The transpose of a B equals B transpose times a transpose. Just like undoing operations, right to left order is preserved. Now watch what happens when we transpose a special square matrix, S, across its main diagonal. The diagonal entries, 4 and 9, stay anchored on the mirror axis. Meanwhile, the off-diagonal entries, the matching twos in opposite corners, swap places without changing a single value. Because S transpose equals S, matrix S is perfectly symmetric. Why does this rule machine learning? In data science, data sets are stored as samples by features. Multiplying x transpose times, x produces the feature covariance matrix. Covariance matrices are always symmetric. Because the correlation between height and weight is identical to the correlation between weight and height. In data science, symmetry reflects reality.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "transpose_calc",
+        "matchRate": 0.981
+      },
+      {
+        "id": "properties",
+        "matchRate": 0.977
+      },
+      {
+        "id": "symmetric",
+        "matchRate": 1
+      },
+      {
+        "id": "covariance_hook",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

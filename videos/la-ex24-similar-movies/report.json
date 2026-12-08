@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex24-similar-movies\\out\\video.mp4",
+  "duration": 112.07,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.1,
+    "truePeak": -1.3
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.989,
+    "transcript": "When browsing Netflix or Spotify, recommending titles similar to what a user just watched is the heart of item-to-item collaborative filtering. In Exercise 2.4, our objective is to write similar movies of title, K, and metric, returning the top K most similar titles. We begin by resolving the query title's column index J. To ensure the movie never recommends itself, we use a clever infinity masking trick. For cosine similarity, we set Sims at J to minus infinity. For Euclidean distance, we set Dists at J to positive infinity. This pushes the query movie straight to the back of the sorted line. To retrieve the top K titles, we use NumPy.arg sort. NumPy.arg sort returns the indices that sort an array in ascending order. For distance, smaller is better. So, arg sort of disks up to K directly gives the closest items. For cosine, larger is better, so we simply negate the array. arg sort of minus sims up to K. For Euclidean distance, how do we compare column J against all 10 columns without a loop? We slice with double brackets. R colon comma bracket J bracket. This preserves a 13 by 1 two-dimensional column vector, subtracting it from the 13 by 10 matrix broadcasts across all columns simultaneously. Remember these essential recommendation techniques. Use infinity masking to effortlessly eliminate self-matches before sorting. Negate similarity arrays for descending top-k arc sort and leverage two-dimensional slice broadcasting for instant batch distances.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 0.978
+      },
+      {
+        "id": "lookup_and_masking",
+        "matchRate": 1
+      },
+      {
+        "id": "argsort_logic",
+        "matchRate": 0.966
+      },
+      {
+        "id": "broadcasting_trick",
+        "matchRate": 1
+      },
+      {
+        "id": "summary",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

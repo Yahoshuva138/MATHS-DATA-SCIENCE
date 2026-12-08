@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-why-ab-neq-ba\\out\\video.mp4",
+  "duration": 136.33,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 1.9,
+    "truePeak": -1.3
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 1,
+    "transcript": "In regular arithmetic, multiplication is commutative. Three times four equals four times three. But matrices represent geometric transformations. Matrix multiplication is function composition. A B times X means apply B first, then apply A. Notice the order, right to left, just like real life. Socks, then shoes is never the same as shoes, then socks. Let us test this on an L shape, using Rotation R and Shear S. In path 1, we rotate 90 degrees first, then Shear. Because R happens first, it is written on the right, S times R. First, R rotates the L shape 90 degrees counterclockwise onto its side. Next, S shears it horizontally to the right. Multiplying S times R yields the matrix. 1, minus 1 on top, and 1, 0 on the bottom. Now reverse the sequence on path 2. Shear first, then rotate. Because S acts first, it sits on the right, R times S. First, Matrix S shears the L shape, slanting its vertical bar to the right. Next, Matrix R rotates that entire slanted shape 90 degrees counterclockwise, multiplying R times S gives, 0, minus 1 on top and 1, 1 on the bottom. Compare both outcomes side by side. The final geometric shapes point in completely different directions. And comparing the matrices entry by entry, the diagonal entries do not match at all. SR does not equal RS. In general, a B does not equal BA. In fact, if matrix dimensions do not align, B a might not even exist. This applies everywhere in linear algebra. A reflection F, followed by rotation R, does not equal FR, but do matrices ever commute. Yes, pure two-dimensional rotations always commute. R of theta times R of phi equals R of theta plus phi. In computer graphics and deep neural networks, transformation order dictates the outcome. In linear algebra, order is everything.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "path1_sr",
+        "matchRate": 1
+      },
+      {
+        "id": "path2_rs",
+        "matchRate": 1
+      },
+      {
+        "id": "comparison",
+        "matchRate": 1
+      },
+      {
+        "id": "practice_takeaways",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

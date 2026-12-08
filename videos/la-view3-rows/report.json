@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-view3-rows\\out\\video.mp4",
+  "duration": 81.4,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.2,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.99,
+    "transcript": "Most people learn matrix multiplication as row-by-column dot products, but linear algebra has four powerful ways to view multiplication. Today, let us explore View 3, the row picture. Here is the core rule. Every row in the product to be is a linear combination of the rows of B. Matrix B has three row vectors. Two, one, zero, one, and one, zero. These row vectors act as our fundamental building blocks. To find the first row of the product, we look at the first row of a. Its entries 1, 2, and 0 become our scalar weights. We take 1 times row 1, plus 2 times row 2, plus 0 times row 3. Adding them together gives the row vector 2, 3. If matrix has more rows, each one takes a different linear combination of the exact same rows of B. That means every row of the product lives in the row space of B. In NumPy, computing row 1 is simply rows 0 of a times matrix B. Remember the two roles in View 3. The rows of the left matrix provide the scalar weights. The rows of the right matrix provide the row vectors. Matrix multiplication is linear combinations in action.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "setup",
+        "matchRate": 0.976
+      },
+      {
+        "id": "row1_calc",
+        "matchRate": 1
+      },
+      {
+        "id": "full_matrix",
+        "matchRate": 0.979
+      },
+      {
+        "id": "summary",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

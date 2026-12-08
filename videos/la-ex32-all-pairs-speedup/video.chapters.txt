@@ -1,0 +1,5 @@
+0:00 The 3000x Speedup Challenge
+0:25 Why Double Loops are Inefficient
+0:50 The Normalise-Then-@ Trick
+1:21 Benchmarks & The 1 Million Limit
+1:45 Key Takeaways

@@ -1,0 +1,117 @@
+1
+00:00:00,350 --> 00:00:03,580
+What is the average rating
+of each movie in our catalog?
+
+2
+00:00:03,980 --> 00:00:08,970
+A common beginner mistake is to
+simply call R dot mean along axis 0.
+
+3
+00:00:09,285 --> 00:00:10,855
+But in recommendation systems,
+
+4
+00:00:11,585 --> 00:00:14,355
+zero does not mean a
+terrible zero-star review.
+
+5
+00:00:14,660 --> 00:00:16,090
+Zero means unrated!
+
+6
+00:00:17,183 --> 00:00:20,033
+Let us see why R dot mean
+fails so dramatically.
+
+7
+00:00:20,533 --> 00:00:22,843
+Consider Inception in column 0.
+
+8
+00:00:23,148 --> 00:00:27,618
+Eight users watched it and gave
+generous ratings totaling 28 stars.
+
+9
+00:00:28,033 --> 00:00:31,383
+Calling R dot mean
+divides by all 13 users,
+
+10
+00:00:31,813 --> 00:00:34,623
+giving an abysmal 2.15 stars!
+
+11
+00:00:35,013 --> 00:00:39,323
+The five users who never watched the
+movie drag its score down into the dirt!
+
+12
+00:00:40,417 --> 00:00:42,447
+To compute the true average rating,
+
+13
+00:00:42,777 --> 00:00:47,577
+we must divide the sum of ratings by only
+the count of users who actually watched
+
+14
+00:00:47,577 --> 00:00:48,407
+the movie.
+
+15
+00:00:48,657 --> 00:00:51,607
+The numerator is R dot sum along axis 0.
+
+16
+00:00:51,892 --> 00:00:56,322
+The denominator is R greater
+than zero dot sum along axis 0.
+
+17
+00:00:57,383 --> 00:01:01,373
+In NumPy, vectorization handles
+this in one elegant line.
+
+18
+00:01:01,643 --> 00:01:05,383
+We write avg rating equals
+R dot sum along axis 0,
+
+19
+00:01:05,383 --> 00:01:10,433
+divided by R greater than
+zero dot sum along axis 0.
+
+20
+00:01:10,713 --> 00:01:13,983
+Inception recovers its true 3.5 stars,
+
+21
+00:01:14,313 --> 00:01:20,183
+and Festival Short leaps from
+1.0 to an honest 3.25 stars!
+
+22
+00:01:21,283 --> 00:01:24,173
+Remember these fundamental
+data science lessons.
+
+23
+00:01:24,543 --> 00:01:28,893
+Never confuse missing or unobserved
+data with numerical zeros.
+
+24
+00:01:29,208 --> 00:01:33,948
+And use boolean mask counts in
+denominators to prevent zero-inflation
+
+25
+00:01:33,948 --> 00:01:36,878
+from distorting your
+statistical aggregations.
+

@@ -1,0 +1,114 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.060
+In modern recommender systems,
+
+00:00:02.510 --> 00:00:07.350
+finding which users interacted with
+multiple specific items uncovers natural
+
+00:00:07.350 --> 00:00:08.580
+taste clusters.
+
+00:00:09.015 --> 00:00:10.328
+In Exercise 1.4,
+
+00:00:10.328 --> 00:00:15.935
+our challenge is to identify all
+users who rated both Inception in
+
+00:00:15.935 --> 00:00:19.505
+column 0, and Interstellar in column 2.
+
+00:00:20.483 --> 00:00:26.033
+To check who watched Inception, we slice
+column 0 with R[:, 0] greater than zero.
+
+00:00:26.338 --> 00:00:27.688
+To check who watched Interstellar,
+
+00:00:28.178 --> 00:00:31.408
+we slice column 2 with R[:,
+2] greater than zero.
+
+00:00:31.718 --> 00:00:34.608
+To enforce that both
+conditions hold simultaneously,
+
+00:00:35.538 --> 00:00:38.908
+we join them using the
+elementwise bitwise AND operator,
+
+00:00:39.278 --> 00:00:39.968
+ampersand.
+
+00:00:40.858 --> 00:00:41.158
+In Python,
+
+00:00:41.798 --> 00:00:44.488
+parentheses around each
+condition are strictly mandatory!
+
+00:00:45.817 --> 00:00:49.087
+Combining these conditions
+produces a boolean mask.
+
+00:00:49.502 --> 00:00:54.272
+Users 0, 1, 2, 3, 10,
+and 12 evaluate to True,
+
+00:00:54.522 --> 00:00:56.752
+while all other users evaluate to False.
+
+00:00:57.132 --> 00:01:00.722
+To convert these boolean
+flags into numerical user IDs,
+
+00:01:01.172 --> 00:01:04.842
+we call np.where(mask)[0],
+
+00:01:05.092 --> 00:01:07.962
+which extracts the matching
+row indices directly.
+
+00:01:09.117 --> 00:01:11.707
+Notice how revealing these indices are!
+
+00:01:11.877 --> 00:01:13.827
+Users 0, 1, 2,
+
+00:01:13.977 --> 00:01:18.627
+and 3 are our dedicated sci-fi
+cohort who love both Nolan films.
+
+00:01:19.022 --> 00:01:20.672
+User 10 watched everything,
+
+00:01:21.162 --> 00:01:25.772
+and User 12 shares the exact
+same sci-fi taste as User 0.
+
+00:01:25.977 --> 00:01:31.177
+Pure boolean algebra has uncovered our
+latent taste clusters without training a
+
+00:01:31.177 --> 00:01:32.147
+single model!
+
+00:01:33.150 --> 00:01:35.080
+Remember these essential techniques.
+
+00:01:35.445 --> 00:01:39.945
+Use the ampersand operator with
+parentheses to combine boolean conditions
+
+00:01:39.945 --> 00:01:41.075
+elementwise.
+
+00:01:41.420 --> 00:01:47.140
+And call np.where(mask)[0] to
+convert truth masks into numerical
+
+00:01:47.140 --> 00:01:48.390
+array indices.
+

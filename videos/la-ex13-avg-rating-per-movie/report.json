@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex13-avg-rating-per-movie\\out\\video.mp4",
+  "duration": 99.77,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.4,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.986,
+    "transcript": "What is the average rating of each movie in our catalog? A common beginner mistake is to simply call r.mean along axis zero. But in recommendation systems, zero does not mean a terrible zero star review. Zero means unrated. Let us see why R.mean fails so dramatically. Consider inception in column 0, 8 users watched it and gave generous ratings totaling 28 stars. Calling R.mean divides by all 13 users, giving an abyssmal 2.15 stars. The 5 users who never watched the movie drag its score down into the dirt. To compute the true average rating, we must divide the sum of ratings by only the count of users who actually watch the movie. The numerator is our dot sum along axis zero. The denominator is our greater than zero dot sum along axis zero. In Numpy, vectorization handles this in one elegant line. We write AVG rating equals r.sum along axis zero, divided by r greater than zero.sum along axis zero. Inception recovers its true 3.5 stars, and festival short leaps from 1.0 to an honest 3.25 stars. Remember these fundamental data science lessons. Never confuse missing or unobserved data with numerical zeroes. And use Boolean mask counts in denominators to prevent zero inflation from distorting your statistical aggregations.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 0.975
+      },
+      {
+        "id": "pitfall",
+        "matchRate": 1
+      },
+      {
+        "id": "formula",
+        "matchRate": 0.956
+      },
+      {
+        "id": "solution",
+        "matchRate": 1
+      },
+      {
+        "id": "summary",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

@@ -1,0 +1,176 @@
+1
+00:00:00,350 --> 00:00:02,360
+Think of a square matrix as a machine.
+
+2
+00:00:02,695 --> 00:00:07,645
+When you feed it a vector or shape, it
+stretches, shears, and transforms space.
+
+3
+00:00:08,005 --> 00:00:12,475
+But what if you need to reverse that
+process and restore the original input?
+
+4
+00:00:12,830 --> 00:00:14,420
+That is the matrix inverse:
+
+5
+00:00:15,130 --> 00:00:17,760
+A⁻¹ is the ultimate undo button,
+
+6
+00:00:18,090 --> 00:00:21,780
+satisfying A⁻¹ A = I.
+
+7
+00:00:22,983 --> 00:00:26,673
+Geometrically, imagine a unit
+square on our coordinate grid.
+
+8
+00:00:26,998 --> 00:00:32,328
+Applying matrix A stretches and tilts this
+square into a slanted blue parallelogram,
+
+9
+00:00:32,338 --> 00:00:35,088
+sending our basis vectors
+to new coordinates.
+
+10
+00:00:35,558 --> 00:00:40,798
+Applying A⁻¹ to this transformed shape
+reverses the exact tilt and stretch,
+
+11
+00:00:40,798 --> 00:00:45,068
+bringing the parallelogram right
+back to the original unit square.
+
+12
+00:00:45,373 --> 00:00:48,763
+The composite machine A⁻¹ A
+leaves space untouched.
+
+13
+00:00:50,117 --> 00:00:53,307
+How do we calculate the
+inverse of a 2x2 matrix?
+
+14
+00:00:53,827 --> 00:00:55,497
+We follow two simple steps.
+
+15
+00:00:55,862 --> 00:01:00,072
+First, compute the determinant:
+a times d minus b times c.
+
+16
+00:01:00,337 --> 00:01:05,587
+If this determinant equals zero, space
+was squashed completely flat into a line,
+
+17
+00:01:05,777 --> 00:01:08,047
+and no inverse can possibly exist!
+
+18
+00:01:08,437 --> 00:01:12,297
+Second, swap the main
+diagonal entries a and d,
+
+19
+00:01:12,297 --> 00:01:18,127
+negate the off-diagonal entries b and c,
+and divide every entry by the determinant.
+
+20
+00:01:19,017 --> 00:01:22,707
+Let us invert the matrix with rows [1,
+2] and [3, 4].
+
+21
+00:01:22,992 --> 00:01:28,262
+Its determinant is 1 times 4 minus
+2 times 3, which equals negative 2.
+
+22
+00:01:28,537 --> 00:01:31,117
+Swapping the main diagonal gives 4 and 1,
+
+23
+00:01:31,117 --> 00:01:36,767
+and flipping signs on the off-diagonals
+gives negative 2 and negative 3.
+
+24
+00:01:37,037 --> 00:01:41,407
+Dividing by negative 2
+yields the inverse: rows [-2,
+
+25
+00:01:41,557 --> 00:01:43,247
+1] and [1.5,
+
+26
+00:01:43,617 --> 00:01:45,107
+-0.5].
+
+27
+00:01:45,372 --> 00:01:49,862
+Multiplying A by A⁻¹ produces
+the 2x2 identity matrix,
+
+28
+00:01:50,212 --> 00:01:51,622
+confirming our answer!
+
+29
+00:01:52,617 --> 00:01:55,587
+Where do matrix inverses
+matter in data science?
+
+30
+00:01:55,962 --> 00:01:56,992
+In linear regression,
+
+31
+00:01:57,322 --> 00:02:02,192
+the normal equation solves optimal weights
+using the inverse of the Gram matrix,
+
+32
+00:02:02,722 --> 00:02:04,472
+Xᵀ X.
+
+33
+00:02:04,842 --> 00:02:08,672
+If features are collinear,
+the determinant drops to zero,
+
+34
+00:02:09,042 --> 00:02:13,262
+requiring ridge regression to add
+lambda times the identity and restore
+
+35
+00:02:13,262 --> 00:02:14,452
+invertibility.
+
+36
+00:02:14,707 --> 00:02:16,497
+And in modern generative AI,
+
+37
+00:02:17,047 --> 00:02:22,387
+normalizing flows use invertible neural
+network layers with tractable Jacobian
+
+38
+00:02:22,387 --> 00:02:26,077
+determinants for exact,
+lossless data generation!
+

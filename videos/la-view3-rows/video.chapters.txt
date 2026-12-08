@@ -1,0 +1,5 @@
+0:00 Beyond Dot Products
+0:13 The Rows of Matrix B
+0:30 Computing the First Row
+0:47 The Row Space
+1:05 Key Takeaways

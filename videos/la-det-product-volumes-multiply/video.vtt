@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.300
+Geometrically, the determinant of
+a matrix is a scaling factor—it
+
+00:00:04.770 --> 00:00:09.930
+measures exactly how much a transformation
+stretches or squishes area in 2D,
+
+00:00:09.930 --> 00:00:12.160
+or volume in 3D.
+
+00:00:12.435 --> 00:00:17.595
+Any shape with an initial area of one
+scales by the determinant to produce its
+
+00:00:17.595 --> 00:00:19.205
+new transformed area.
+
+00:00:20.283 --> 00:00:24.293
+Start with a simple unit square of
+area one on our coordinate grid.
+
+00:00:24.573 --> 00:00:27.183
+Apply matrix B with a determinant of two,
+
+00:00:27.573 --> 00:00:32.343
+and that square stretches into a slanted
+blue parallelogram with an area of two.
+
+00:00:32.633 --> 00:00:34.803
+Every unit of space has now doubled.
+
+00:00:35.817 --> 00:00:41.437
+Now apply a second matrix A—also with
+a determinant of two—directly on top of
+
+00:00:41.437 --> 00:00:42.407
+that blue shape.
+
+00:00:42.692 --> 00:00:44.802
+It doubles the area all over again,
+
+00:00:44.992 --> 00:00:49.082
+landing at a large green
+parallelogram with an area of four.
+
+00:00:49.322 --> 00:00:52.172
+Each transformation
+compounds the expansion.
+
+00:00:53.317 --> 00:00:57.657
+Because stretching by two and then
+stretching by two is the exact same as
+
+00:00:57.657 --> 00:00:58.907
+stretching by four,
+
+00:00:59.477 --> 00:01:01.267
+scale factors simply multiply!
+
+00:01:01.717 --> 00:01:06.957
+The determinant of AB always equals the
+determinant of A times the determinant of
+
+00:01:06.957 --> 00:01:07.427
+B.
+
+00:01:07.747 --> 00:01:10.597
+In generative AI and normalizing flows,
+
+00:01:11.067 --> 00:01:16.297
+this product rule tracks probability
+volume changes across every neural layer.
+

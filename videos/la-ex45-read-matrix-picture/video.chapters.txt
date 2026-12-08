@@ -1,0 +1,5 @@
+0:00 Reading Transformations Visually
+0:29 The Column Rule
+0:59 Predicting Area Before Running
+1:27 NumPy Implementation
+1:53 Course Wrap-up & Mastery

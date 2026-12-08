@@ -1,0 +1,5 @@
+0:00 Why Centre Columns?
+0:15 Computing Column Means
+0:30 NumPy Broadcasting
+0:45 The Solution
+1:02 Key Takeaways

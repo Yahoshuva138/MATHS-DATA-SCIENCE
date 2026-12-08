@@ -1,0 +1,5 @@
+0:00 The Determinant as an Area Scaler
+0:20 The Asymmetric F-Shape
+0:37 The Six Transformations
+1:18 NumPy Verification
+1:37 Key Takeaways

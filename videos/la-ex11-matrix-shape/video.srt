@@ -1,0 +1,121 @@
+1
+00:00:00,350 --> 00:00:01,860
+Welcome to Part 1!
+
+2
+00:00:02,075 --> 00:00:06,065
+In modern recommendation
+systems like Netflix or Spotify,
+
+3
+00:00:06,535 --> 00:00:10,525
+user interactions are modeled
+as a massive ratings matrix R.
+
+4
+00:00:10,805 --> 00:00:13,055
+Here, each row represents a user,
+
+5
+00:00:13,485 --> 00:00:15,255
+each column represents a movie,
+
+6
+00:00:15,645 --> 00:00:20,595
+and entries are ratings from 1 to 5 stars,
+with zero meaning unrated.
+
+7
+00:00:21,717 --> 00:00:26,527
+In NumPy, the dimensions of any array
+are inspected using the shape attribute.
+
+8
+00:00:26,887 --> 00:00:32,017
+The shape attribute returns a Python tuple
+containing the length along each axis.
+
+9
+00:00:32,707 --> 00:00:37,057
+Axis 0 gives the number of rows,
+representing the users in our cohort.
+
+10
+00:00:37,507 --> 00:00:39,737
+Axis 1 gives the number of columns,
+
+11
+00:00:40,207 --> 00:00:42,277
+representing the catalog of movies.
+
+12
+00:00:43,350 --> 00:00:49,090
+Exercise 1.1 asks us to read the number
+of users and movies directly from
+
+13
+00:00:49,090 --> 00:00:49,560
+R.
+
+14
+00:00:49,840 --> 00:00:54,050
+In Python, we write n users,
+n movies equals R dot shape.
+
+15
+00:00:54,415 --> 00:00:56,965
+NumPy unpacks the tuple (13, 10).
+
+16
+00:00:57,255 --> 00:01:01,565
+We have exactly 13 users and
+10 movies in our ratings table.
+
+17
+00:01:02,583 --> 00:01:05,993
+Why is matrix shape so
+fundamental in machine learning?
+
+18
+00:01:06,278 --> 00:01:08,328
+With 13 users and 10 movies,
+
+19
+00:01:08,818 --> 00:01:11,428
+our matrix has 130 total entries.
+
+20
+00:01:12,398 --> 00:01:13,168
+In collaborative filtering,
+
+21
+00:01:13,618 --> 00:01:18,798
+shape defines the dimensions for latent
+feature matrices in matrix factorization
+
+22
+00:01:18,798 --> 00:01:21,128
+and neural embedding tables.
+
+23
+00:01:22,250 --> 00:01:23,880
+Remember these core principles.
+
+24
+00:01:24,345 --> 00:01:27,395
+In data science,
+rows are samples or users,
+
+25
+00:01:27,845 --> 00:01:29,895
+and columns are features or items.
+
+26
+00:01:30,260 --> 00:01:32,870
+And R dot shape gives (N, M),
+
+27
+00:01:32,980 --> 00:01:36,365
+unlocking the structural
+dimensions of any dataset.
+

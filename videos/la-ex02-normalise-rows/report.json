@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex02-normalise-rows\\out\\video.mp4",
+  "duration": 102.53,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.7,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.964,
+    "transcript": "In machine learning and natural language processing, vector normalization is essential before computing cosine similarities. Starting with our 3x3 matrix A, our goal in exercise 0.2 is to scale every row vector so its L2 length becomes exactly 1. To find the length of each row, we compute the L2 norm along axis 1. Axis 1 operates horizontally across columns, calculating the square root of squared entries for each row. Row 1 has norm 3.74. Row 2 has norm 8.77, and row 3 has norm 13.93. Why is the Keepdems parameter crucial in NumPy? Without Keepdems, the norm vector has shape 3. When dividing a 3 by 3 matrix by a shape 3, array NumPy broadcasts along columns instead of rows, destroying our calculation. Setting Keepdems equal to true preserves the shape as 3 by 1, ensuring each row is divided by its own norm. Here is the clean one-line solution. We write a unit equals a divided by numpy.linolg.normova. Axis 1, keep DIMMS true. Each row vector now has an L2 length of exactly 1.0, perfectly verified by checking the row norms. Remember these core takeaways. Access one computes across columns, giving row statistics, and Keep DIMMS preserves trailing dimensions, allowing vertical column vectors to broadcast properly across matrix rows.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 0.932
+      },
+      {
+        "id": "row_norms",
+        "matchRate": 1
+      },
+      {
+        "id": "keepdims_trap",
+        "matchRate": 1
+      },
+      {
+        "id": "solution",
+        "matchRate": 0.891
+      },
+      {
+        "id": "summary",
+        "matchRate": 0.963
+      }
+    ]
+  },
+  "issues": []
+}

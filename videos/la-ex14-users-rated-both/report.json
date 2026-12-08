@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex14-users-rated-both\\out\\video.mp4",
+  "duration": 111.43,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.6,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.965,
+    "transcript": "In modern recommender systems, finding which users interacted with multiple specific items uncovers natural taste clusters. In Exercise 1.4, our challenge is to identify all users who rated both inception in column 0 and interstellar in column 2. To check who watched Inception, we slice column zero with R, zero greater than zero. To check who watched Interstellar, we slice column two with R, two greater than zero. To enforce that both conditions hold simultaneously, we join them using the elementwise bitwise and operator, ampersand. In Python, parentheses around each condition are strictly mandatory. Combining these conditions produces a Boolean mask. Users zero, one, two, three, ten, and twelve evaluate to true, while all other users evaluate to false. To convert these Boolean flags into numerical user IDs, we call numpy.wareOfMask@index zero, which extracts the matching row indices directly. Notice how revealing these indices are. Users zero, one, two, and three are our dedicated sci-fi cohort who love both Noll and films. User 10 watched everything, and user 12 shares the exact same sci-fi taste as user zero. Pure Boolean algebra has uncovered our latent taste clusters without training a single model. Remember these essential techniques. Use the ampersand operator with parentheses to combine Boolean conditions element-wise and call numpy.wearOfMask@index zero to convert truth masks into numerical array indices.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "masks",
+        "matchRate": 1
+      },
+      {
+        "id": "np_where",
+        "matchRate": 0.92
+      },
+      {
+        "id": "cohort_insight",
+        "matchRate": 1
+      },
+      {
+        "id": "summary",
+        "matchRate": 0.848
+      }
+    ]
+  },
+  "issues": []
+}

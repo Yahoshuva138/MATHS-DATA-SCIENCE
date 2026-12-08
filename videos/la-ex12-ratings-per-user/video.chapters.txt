@@ -1,0 +1,5 @@
+0:00 User Activity Levels
+0:20 Boolean Masking with R > 0
+0:43 Summing Along Axis 1
+1:06 Finding the Busiest User with argmax
+1:25 Key Takeaways

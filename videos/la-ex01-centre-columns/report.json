@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex01-centre-columns\\out\\video.mp4",
+  "duration": 77.27,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.4,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.967,
+    "transcript": "In data science and machine learning, we often center columns before running algorithms like PCA. In this exercise, we start with a 3x3 matrix A. Our goal is to shift each column, so its mean becomes zero. To find column means a numpy, we compute along axis zero. Axis zero collapses the rows downward into a single row of means. For our matrix, the means of the three columns are four, five, and six. How does NumPy subtract a shape 3 vector from a 3x3 matrix? Through broadcasting, NumPy stretches the mean vector across every row. It subtracts each column mean element by element, with no loops needed. Here is the one line solution. We write a centered equals a minus a dot mean along axis zero. Each column is shifted, giving negative three, zero, and positive three. Checking the new column means confirms they all equal zero. Remember two key ideas. Axis zero works down the columns, collapsing rows, and NumPy broadcasting lets us subtract vectors from matrices without writing any loops.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 0.927
+      },
+      {
+        "id": "column_means",
+        "matchRate": 1
+      },
+      {
+        "id": "broadcasting",
+        "matchRate": 0.917
+      },
+      {
+        "id": "solution",
+        "matchRate": 1
+      },
+      {
+        "id": "summary",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

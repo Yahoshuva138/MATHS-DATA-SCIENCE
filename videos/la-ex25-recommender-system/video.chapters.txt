@@ -1,0 +1,5 @@
+0:00 Building a Production Recommender
+0:15 User-Weighted Rating Averaging
+0:38 Masking Already-Watched Movies
+1:01 Predicting for User 3
+1:19 Key Takeaways

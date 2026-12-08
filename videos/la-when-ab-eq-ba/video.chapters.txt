@@ -1,0 +1,5 @@
+0:00 When Does AB = BA?
+0:20 Case 1: Diagonal Matrices
+0:49 Case 2: 2D Pure Rotations
+1:13 Cases 3, 4 & 5: Identity, Inverses, Powers
+1:40 The Deep Eigenvector Connection

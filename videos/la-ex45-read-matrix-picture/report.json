@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex45-read-matrix-picture\\out\\video.mp4",
+  "duration": 145.17,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.6,
+    "truePeak": -1.3
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.937,
+    "transcript": "Can you look at a transformed grid and instantly read the matrix? Yes, you do not need systems of equations or complex algebra. A linear transformation is completely determined by where it sends the standard basis vectors E1 and E2. In exercise 4.5, our capstone challenge, we read a target matrix directly off a picture and predict its area scaling factor before running a single line of code. Why is reading a matrix off a picture so straightforward? Recall what happens when any 2 by 2 matrix multiplies the unit basis vector E1. It extracts the first column, multiplying by E2 extracts the second column. In our picture, E1 lands at 2, 1, and E2 lands at minus 1, 1. Placing these two vectors side by side as columns gives m-target equals 2, minus 1, 1, 1. The exercise asks us, predict the area ratio before running anything. In 2D, the determinant of a 2 by 2 matrix equals, \"Add minus BC.\" Here, 2 times 1 minus minus, 1 times 1 equals 2 plus 1, which equals exactly 3. This means every single shape transformed by M target will expand its area threefold, while preserving counterclockwise orientation. Let us implement and verify this in NumPy. Using NumPy.columnStack, we stack Vector2, 1 and Vector-1, one side-by-side. We compute NumPy.linau.dot. of mTarget. It equals exactly 3.0. Running ShowMTarget visualizes the transformed F shape, expanded to three times its original area. Check past. Congratulations! You have completed all foundational exercises across the entire course, from data matrices and vector normalization, through movie recommender engines and 3000 X speedups, to geometric transformations and determinants. You now see linear algebra not as dry symbol manipulation, but as the unified geometric language of modern data science and artificial intelligence.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 0.958
+      },
+      {
+        "id": "basis_vectors",
+        "matchRate": 0.884
+      },
+      {
+        "id": "mental_prediction",
+        "matchRate": 0.983
+      },
+      {
+        "id": "solution_code",
+        "matchRate": 0.852
+      },
+      {
+        "id": "course_wrapup",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:01.440
+In regular arithmetic,
+
+00:00:01.970 --> 00:00:03.920
+multiplication is commutative:
+
+00:00:04.450 --> 00:00:06.980
+3 times 4 equals 4 times 3.
+
+00:00:07.240 --> 00:00:10.630
+But matrices represent
+geometric transformations.
+
+00:00:11.140 --> 00:00:13.890
+Matrix multiplication
+is function composition:
+
+00:00:14.700 --> 00:00:18.410
+AB times x means apply B first,
+then apply A.
+
+00:00:18.660 --> 00:00:20.810
+Notice the order: right to left.
+
+00:00:21.100 --> 00:00:26.170
+Just like real life: socks, then shoes
+is never the same as shoes, then socks!
+
+00:00:27.383 --> 00:00:31.413
+Let us test this on an L-shape
+using rotation R and shear S.
+
+00:00:31.768 --> 00:00:35.338
+In Path 1, we rotate
+90° first, then shear.
+
+00:00:35.523 --> 00:00:38.293
+Because R happens first,
+it is written on the right:
+
+00:00:38.663 --> 00:00:39.593
+SR.
+
+00:00:39.878 --> 00:00:44.988
+First, R rotates the L-shape ninety
+degrees counter-clockwise onto its side.
+
+00:00:45.243 --> 00:00:47.873
+Next, S shears it
+horizontally to the right.
+
+00:00:48.153 --> 00:00:50.823
+Multiplying S times R yields the matrix:
+
+00:00:51.533 --> 00:00:51.923
+1,
+
+00:00:52.393 --> 00:00:55.403
+-1 on top, and 1, 0 on the bottom.
+
+00:00:56.417 --> 00:01:00.367
+Now reverse the sequence on Path 2:
+shear first, then rotate.
+
+00:01:00.867 --> 00:01:04.537
+Because S acts first,
+it sits on the right: RS.
+
+00:01:04.882 --> 00:01:09.652
+First, matrix S shears the L-shape,
+slanting its vertical bar to the right.
+
+00:01:09.907 --> 00:01:15.877
+Next, matrix R rotates that entire slanted
+shape ninety degrees counter-clockwise.
+
+00:01:16.072 --> 00:01:18.062
+Multiplying R times S gives:
+
+00:01:18.812 --> 00:01:19.112
+0,
+
+00:01:19.492 --> 00:01:22.162
+-1 on top, and 1, 1 on the bottom.
+
+00:01:23.150 --> 00:01:25.380
+Compare both outcomes side by side.
+
+00:01:25.610 --> 00:01:29.580
+The final geometric shapes point
+in completely different directions.
+
+00:01:29.950 --> 00:01:35.360
+And comparing the matrices entry by entry,
+the diagonal entries do not match at all.
+
+00:01:35.575 --> 00:01:37.265
+SR does not equal RS.
+
+00:01:37.800 --> 00:01:40.550
+In general, AB does not equal BA.
+
+00:01:40.825 --> 00:01:45.315
+In fact, if matrix dimensions do
+not align, BA might not even exist!
+
+00:01:46.483 --> 00:01:48.953
+This applies everywhere in linear algebra.
+
+00:01:49.343 --> 00:01:53.653
+A reflection F followed by
+rotation R does not equal FR.
+
+00:01:54.138 --> 00:01:55.888
+But do matrices ever commute?
+
+00:01:56.308 --> 00:01:56.938
+Yes!
+
+00:01:57.273 --> 00:02:00.103
+Pure two-dimensional
+rotations always commute:
+
+00:02:00.713 --> 00:02:05.063
+R of theta times R of phi
+equals R of theta plus phi.
+
+00:02:05.273 --> 00:02:07.983
+In computer graphics and
+deep neural networks,
+
+00:02:08.173 --> 00:02:10.703
+transformation order dictates the outcome.
+
+00:02:10.978 --> 00:02:13.328
+In linear algebra, order is everything!
+

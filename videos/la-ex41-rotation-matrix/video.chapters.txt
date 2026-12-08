@@ -1,0 +1,5 @@
+0:00 The Basis Vector Method
+0:18 Tracking e1 and e2
+0:44 NumPy Implementation
+1:06 Determinant & Orthogonality
+1:32 Key Takeaways

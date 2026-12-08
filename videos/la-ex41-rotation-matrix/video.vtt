@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.900
+How do you build a transformation
+matrix from scratch?
+
+00:00:03.410 --> 00:00:08.110
+The universal secret of linear algebra is
+to track where the standard basis vectors
+
+00:00:08.110 --> 00:00:08.740
+land!
+
+00:00:09.070 --> 00:00:10.370
+In Exercise 4.1,
+
+00:00:10.370 --> 00:00:15.630
+our goal is to construct the two by
+two counter-clockwise rotation matrix
+
+00:00:15.630 --> 00:00:17.720
+for any angle theta.
+
+00:00:18.650 --> 00:00:22.260
+Let us watch the unit vectors
+rotate on the unit circle.
+
+00:00:22.580 --> 00:00:26.030
+When basis vector e1, starting at (1, 0),
+
+00:00:26.040 --> 00:00:31.280
+rotates counter-clockwise by theta,
+its coordinates become cosine theta,
+
+00:00:31.280 --> 00:00:32.410
+sine theta.
+
+00:00:32.610 --> 00:00:34.020
+This forms column 1!
+
+00:00:34.285 --> 00:00:38.555
+When basis vector e2,
+at (0, 1), rotates by theta,
+
+00:00:38.705 --> 00:00:41.975
+it lands at minus sine theta,
+cosine theta.
+
+00:00:42.170 --> 00:00:43.580
+This forms column 2!
+
+00:00:44.650 --> 00:00:49.440
+Exercise 4.1 asks us to write
+rotation of theta in degrees.
+
+00:00:49.890 --> 00:00:54.500
+We first convert degrees to
+radians using np.deg2rad.
+
+00:00:54.820 --> 00:00:58.190
+Then we return the two by two
+array of cosines and sines.
+
+00:00:58.535 --> 00:01:00.705
+Testing 90 degrees sends (1,
+
+00:01:01.215 --> 00:01:05.785
+0) straight to (0, 1), perfectly
+matching our geometric intuition!
+
+00:01:07.083 --> 00:01:11.793
+Notice the extraordinary mathematical
+properties of rotation matrices!
+
+00:01:12.143 --> 00:01:16.393
+The determinant is cosine squared
+minus negative sine squared,
+
+00:01:16.503 --> 00:01:20.093
+which equals 1.0 for every single angle!
+
+00:01:20.343 --> 00:01:23.233
+Rotations never stretch or compress area.
+
+00:01:23.563 --> 00:01:24.213
+Furthermore,
+
+00:01:24.403 --> 00:01:29.093
+rotating by theta and then negative
+theta returns the identity matrix:
+
+00:01:29.743 --> 00:01:32.073
+the inverse is simply the transpose!
+
+00:01:33.183 --> 00:01:36.073
+Remember these fundamental
+geometric insights.
+
+00:01:36.533 --> 00:01:42.303
+The columns of any matrix are the
+landing sites of basis vectors e1 and e2.
+
+00:01:42.543 --> 00:01:46.323
+And pure rotation matrices
+preserve areas with determinant 1,
+
+00:01:46.323 --> 00:01:49.193
+and invert via simple transposition.
+

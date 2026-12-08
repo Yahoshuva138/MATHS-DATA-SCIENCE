@@ -1,0 +1,5 @@
+0:00 The Inverse Metaphor: Undoing a Machine
+0:22 Geometric View: Square to Parallelogram to Square
+0:49 How to Invert Any 2x2 Matrix
+1:18 Concrete Example & Verification
+1:52 Inverses in Machine Learning & GenAI

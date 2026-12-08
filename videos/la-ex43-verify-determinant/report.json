@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex43-verify-determinant\\out\\video.mp4",
+  "duration": 117.1,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.1,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.981,
+    "transcript": "What is the geometric sole of the determinant? It is not just an algebraic formula. The determinant of any matrix M is the exact factor by which M scales area. In exercise 4.3, we test this law across six diverse transformations using an asymmetric F shape. Why do we test on an F shape rather than a circle or square? Because the letter F has no symmetry whatsoever. Any rotation, shear, or reflection is immediately visible. Using the Schulase formula, our original F has a signed area of 2.68. Let us examine the area scaling ratios across all six matrices. Scaling by two and 0.5 balances stretch and squash. Determinant equals 1.0. Shear tilts the shape without changing base or height. Determinant equals 1.0. Rotation turns space rigidly. Determinant equals 1.0. Reflection mirrors the shape. The s sign flips to -1.0. Projection collapses space onto a line. Determinate equals 0.0. And matrix 2, 1, 1, 3 has determinate 5.0. Expanding the area 5-fold. The code for exercise 4.3 computes this ratio directly. We write ratio equals signed area of M at F, divided by signed area of F. In every single case, the area scaling ratio matches NumPy.linolg.ded of M perfectly. Remember these fundamental geometric truths. The determinant measures how space expands, contracts or flattens. A positive determinant preserves orientation, a negative determinant mirror space, and a zero determinant destroys information.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 0.979
+      },
+      {
+        "id": "f_shape_setup",
+        "matchRate": 0.978
+      },
+      {
+        "id": "six_transforms",
+        "matchRate": 0.988
+      },
+      {
+        "id": "solution_code",
+        "matchRate": 0.955
+      },
+      {
+        "id": "summary",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

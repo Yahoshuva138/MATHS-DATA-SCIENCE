@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex41-rotation-matrix\\out\\video.mp4",
+  "duration": 112.17,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.2,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.992,
+    "transcript": "How do you build a transformation matrix from scratch? The universal secret of linear algebra is to track where the standard basis vectors land. In exercise 4.1, our goal is to construct the two by two counterclockwise rotation matrix for any angle theta. Let us watch the unit vectors rotate on the unit circle. When basis vector E1, starting at 1, 0, rotates counterclockwise by theta. Its coordinates become cosine theta, sine theta. This forms column 1. When basis vector E2 at 0, 1 rotates by theta, it lands at minus sine theta, cosine theta. This forms column 2. Exercise 4.1 asks us to write rotation of theta in degrees. We first convert degrees to radians using NumPy.deg to rad. Then we return the two by two array of cosines and signs. Testing 90 degrees sends 1, 0 straight to 0, 1, perfectly matching our geometric intuition. Notice the extraordinary mathematical properties of rotation matrices. The determinant is cosine squared minus negative sine squared, which equals 1.0 for every single angle. Rotations never stretch or compress area. Furthermore, rotating by theta and then negative theta returns the identity matrix. The inverse is simply the transpose. Remember these fundamental geometric insights. The columns of any matrix are the landing sites of basis vectors E1 and E2, and pure rotation matrices preserve areas with determinant one, and invert via simple transposition.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "basis_tracking",
+        "matchRate": 1
+      },
+      {
+        "id": "implementation",
+        "matchRate": 0.962
+      },
+      {
+        "id": "properties",
+        "matchRate": 1
+      },
+      {
+        "id": "summary",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

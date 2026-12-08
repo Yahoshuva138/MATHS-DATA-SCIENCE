@@ -1,0 +1,49 @@
+{
+  "file": "D:\\SST_CONTENT\\DSA\\explainroo\\videos\\la-ex22-most-similar-user\\out\\video.mp4",
+  "duration": 103.7,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": -14,
+    "range": 2.5,
+    "truePeak": -1.4
+  },
+  "blackSegments": [],
+  "silences": [],
+  "speech": {
+    "matchRate": 0.991,
+    "transcript": "In user user collaborative filtering, the core building block is finding which user in our database has the closest taste to user U. In exercise 2.2, our objective is to write most similar user of U and metric, supporting both cosine similarity and Euclidean distance. The first critical rule is self-exclusion. If you compare user U against all users, user U has distance 0 and cosine 1 with themselves. To avoid recommending a user to their own mirror image, we explicitly loop only over candidate users V, where V does not equal U. Next, notice how metric directionality flips our optimization goal. For cosine similarity, higher scores mean tighter directional alignment. So we select the maximum using NumPy.argmax. For Euclidean distance, smaller values mean closer physical proximity. So we select the minimum using NumPy.argmin. Look at what happens when we run our function. For user zero, cosine selects user 12. Their harsh twin with identical taste direction. But Euclidean distance picks user one, who rates with matching high scale. For user four, both metrics unanimously pick user five, confirming their shared romance preferences. Remember these core recommendations principles always exclude the query item itself to prevent trivial self-matches and pair cosine similarity with argmax and Euclidean distance with argman to retrieve proper nearest neighbors.",
+    "scenes": [
+      {
+        "id": "hook",
+        "matchRate": 1
+      },
+      {
+        "id": "self_exclusion",
+        "matchRate": 1
+      },
+      {
+        "id": "search_logic",
+        "matchRate": 0.956
+      },
+      {
+        "id": "divergence",
+        "matchRate": 1
+      },
+      {
+        "id": "summary",
+        "matchRate": 1
+      }
+    ]
+  },
+  "issues": []
+}

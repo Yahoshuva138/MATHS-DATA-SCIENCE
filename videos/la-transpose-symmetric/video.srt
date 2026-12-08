@@ -1,0 +1,141 @@
+1
+00:00:00,350 --> 00:00:03,740
+When dataset shapes do not line
+up for matrix multiplication,
+
+2
+00:00:04,510 --> 00:00:07,400
+the transpose is how we
+flip rows into columns.
+
+3
+00:00:07,935 --> 00:00:12,585
+Geometrically, transposing reflects
+a matrix across its main diagonal.
+
+4
+00:00:12,980 --> 00:00:16,330
+A 3x2 table morphs into a 2x3 matrix,
+
+5
+00:00:16,840 --> 00:00:19,670
+unlocking feature
+alignment in data science.
+
+6
+00:00:20,817 --> 00:00:24,387
+Take our data matrix X with
+three rows and two columns.
+
+7
+00:00:24,782 --> 00:00:26,732
+Grab the first row—1,
+
+8
+00:00:26,842 --> 00:00:30,792
+4—and rotate it ninety degrees
+to become the first column.
+
+9
+00:00:31,147 --> 00:00:36,197
+Next, take the second row—2,
+5—and set it down as the second column.
+
+10
+00:00:36,477 --> 00:00:40,047
+Finally, row three—3,
+6—becomes the third column.
+
+11
+00:00:40,392 --> 00:00:43,202
+X transpose is now a 2x3 matrix!
+
+12
+00:00:44,417 --> 00:00:48,067
+Transposing comes with two
+fundamental mathematical rules.
+
+13
+00:00:48,407 --> 00:00:50,577
+Transposing twice brings you right back:
+
+14
+00:00:51,007 --> 00:00:54,057
+X transpose, transposed again, equals X.
+
+15
+00:00:54,422 --> 00:00:57,272
+And for matrix products, order reverses:
+
+16
+00:00:57,742 --> 00:01:01,532
+the transpose of AB equals BT times AT.
+
+17
+00:01:01,897 --> 00:01:05,887
+Just like undoing operations,
+right-to-left order is preserved.
+
+18
+00:01:07,050 --> 00:01:12,550
+Now watch what happens when we transpose
+a special square matrix S across its main
+
+19
+00:01:12,550 --> 00:01:13,320
+diagonal.
+
+20
+00:01:13,730 --> 00:01:18,040
+The diagonal entries, 4 and 9,
+stay anchored on the mirror axis.
+
+21
+00:01:18,430 --> 00:01:20,800
+Meanwhile, the off-diagonal entries—the
+
+22
+00:01:21,210 --> 00:01:26,840
+matching twos in opposite corners—swap
+places without changing a single value.
+
+23
+00:01:27,055 --> 00:01:29,045
+Because S transpose equals S,
+
+24
+00:01:29,595 --> 00:01:31,605
+matrix S is perfectly symmetric!
+
+25
+00:01:32,650 --> 00:01:34,680
+Why does this rule machine learning?
+
+26
+00:01:34,930 --> 00:01:38,600
+In data science, datasets are
+stored as samples by features.
+
+27
+00:01:39,025 --> 00:01:44,055
+Multiplying XTX produces the
+feature covariance matrix!
+
+28
+00:01:44,480 --> 00:01:47,060
+Covariance matrices are always symmetric,
+
+29
+00:01:47,060 --> 00:01:51,960
+because the correlation between height
+and weight is identical to the correlation
+
+30
+00:01:51,960 --> 00:01:53,770
+between weight and height.
+
+31
+00:01:54,035 --> 00:01:56,825
+In data science,
+symmetry reflects reality!
+

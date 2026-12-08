@@ -1,0 +1,5 @@
+0:00 Nearest Neighbor User Retrieval
+0:20 The Self-Exclusion Rule
+0:40 Argmax vs Argmin Logic
+1:03 Comparing User 0 and User 4
+1:25 Key Takeaways

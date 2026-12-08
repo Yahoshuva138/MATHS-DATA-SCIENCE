@@ -1,0 +1,38 @@
+# Mathematics for Data Science (Linear Algebra) — Term 2
+
+Coursework, lecture decks, study notes, Jupyter notebooks, lab materials, Python implementations, and visual explainers for **Mathematics for Data Science (B.Tech AIML · Year 1, Term 2 · Scaler School of Technology)**.
+
+---
+
+## Repository Structure
+
+### Classes
+
+| Session | Folder | Included Materials |
+| :--- | :--- | :--- |
+| Class 1 (29-10-2026) | [`Class 1 - Vectors - Geometry and Data (29-10-2026)`](./Class%201%20-%20Vectors%20-%20Geometry%20and%20Data%20%2829-10-2026%29) | Slide PDFs, [`NOTES.md`](./Class%201%20-%20Vectors%20-%20Geometry%20and%20Data%20%2829-10-2026%29/NOTES.md), [`SUMMARY.md`](./Class%201%20-%20Vectors%20-%20Geometry%20and%20Data%20%2829-10-2026%29/SUMMARY.md), [`EXAM_CHEATSHEET.md`](./Class%201%20-%20Vectors%20-%20Geometry%20and%20Data%20%2829-10-2026%29/EXAM_CHEATSHEET.md), [`HOMEWORK_ASSIGNMENTS.md`](./Class%201%20-%20Vectors%20-%20Geometry%20and%20Data%20%2829-10-2026%29/HOMEWORK_ASSIGNMENTS.md), [`VIDEO_EXPLAINER.md`](./Class%201%20-%20Vectors%20-%20Geometry%20and%20Data%20%2829-10-2026%29/VIDEO_EXPLAINER.md), summary clip |
+| Class 2 (02-11-2026) | [`Class 2 - Continued - Vectors (02-11-2026)`](./Class%202%20-%20Continued%20-%20Vectors%20%2802-11-2026%29) | Slide PDF (`1_LA_S1_1ST_NOV__V_0.3_2.pdf`), [`NOTES.md`](./Class%202%20-%20Continued%20-%20Vectors%20%2802-11-2026%29/NOTES.md), [`SUMMARY.md`](./Class%202%20-%20Continued%20-%20Vectors%20%2802-11-2026%29/SUMMARY.md), [`EXAM_CHEATSHEET.md`](./Class%202%20-%20Continued%20-%20Vectors%20%2802-11-2026%29/EXAM_CHEATSHEET.md), [`HOMEWORK_ASSIGNMENTS.md`](./Class%202%20-%20Continued%20-%20Vectors%20%2802-11-2026%29/HOMEWORK_ASSIGNMENTS.md), [`VIDEO_EXPLAINER.md`](./Class%202%20-%20Continued%20-%20Vectors%20%2802-11-2026%29/VIDEO_EXPLAINER.md), summary clip |
+| Class 3 (05-11-2026) | [`Class 3 - Dot Product, Angles and Similarity_1 (05-11-2026)`](./Class%203%20-%20Dot%20Product,%20Angles%20and%20Similarity_1%20%2805-11-2026%29) | Slide PDF (`2_LA_S2_2ND_NOV__V_0.1.pdf`), [`NOTES.md`](./Class%203%20-%20Dot%20Product,%20Angles%20and%20Similarity_1%20%2805-11-2026%29/NOTES.md), [`SUMMARY.md`](./Class%203%20-%20Dot%20Product,%20Angles%20and%20Similarity_1%20%2805-11-2026%29/SUMMARY.md), [`EXAM_CHEATSHEET.md`](./Class%203%20-%20Dot%20Product,%20Angles%20and%20Similarity_1%20%2805-11-2026%29/EXAM_CHEATSHEET.md), [`HOMEWORK_ASSIGNMENTS.md`](./Class%203%20-%20Dot%20Product,%20Angles%20and%20Similarity_1%20%2805-11-2026%29/HOMEWORK_ASSIGNMENTS.md), [`VIDEO_EXPLAINER.md`](./Class%203%20-%20Dot%20Product,%20Angles%20and%20Similarity_1%20%2805-11-2026%29/VIDEO_EXPLAINER.md), summary clip |
+| Class 4 (16-11-2026) | [`Class 4 - Matrices as Data and as Transformations (16-11-2026)`](./Class%204%20-%20Matrices%20as%20Data%20and%20as%20Transformations%20%2816-11-2026%29) | Slide PDF (`3_LA_S3_4TH_NOV__V_0.2.pdf`) |
+| Class 5 (23-11-2026) | [`Class 5 - Matrix Multiplication, Inverses and Determinants (23-11-2026)`](./Class%205%20-%20Matrix%20Multiplication,%20Inverses%20and%20Determinants%20%2823-11-2026%29) | Slide PDF (`LA_S5_18TH_NOV__V_0.1.pdf`) |
+| Class 6 (30-11-2026) | [`Class 6 - Solving Ax = b - Elimination and LU (30-11-2026)`](./Class%206%20-%20Solving%20Ax%20=%20b%20-%20Elimination%20and%20LU%20%2830-11-2026%29) | Slide PDF (`LA_S6_30TH_NOV__V_0.1.pdf`) |
+| Class 7 (02-12-2026) | [`Class 7 - Subspaces, Independence, Basis and Rank (02-12-2026)`](./Class%207%20-%20Subspaces,%20Independence,%20Basis%20and%20Rank%20%2802-12-2026%29) | Slide PDF (`LA_S7_2ND_DEC__V_0.3.pdf`) |
+| Class 8 (09-12-2026) | [`Class 8 - Orthogonality, Projections and QR (09-12-2026)`](./Class%208%20-%20Orthogonality,%20Projections%20and%20QR%20%2809-12-2026%29) | Upcoming session placeholder |
+| Class 9 (14-12-2026) | [`Class 9 - Least Squares and Linear Regression (14-12-2026)`](./Class%209%20-%20Least%20Squares%20and%20Linear%20Regression%20%2814-12-2026%29) | Upcoming session placeholder |
+| Class 10 (21-12-2026) | [`Class 10 - Eigenvalues and Eigenvectors (21-12-2026)`](./Class%2010%20-%20Eigenvalues%20and%20Eigenvectors%20%2821-12-2026%29) | Upcoming session placeholder |
+
+### Labs & Assignments
+
+- [`LAB 1 - NumPy for Vectors and Matrices - Similarity Search and 2D Transformations (19-11-2026)`](./LAB%201%20-%20NumPy%20for%20Vectors%20and%20Matrices%20-%20Similarity%20Search%20and%202D%20Transformations%20%2819-11-2026%29) — Student notebook (`LA_S4_16TH_NOV__V_0_1_student.ipynb`), student PDF, and instructor PDF.
+- [`LAB 2 - Linear Systems and Rank in Code (07-12-2026)`](./LAB%202%20-%20Linear%20Systems%20and%20Rank%20in%20Code%20%2807-12-2026%29) — Student and instructor PDFs.
+- [`LAB 3 - Linear Regression from Scratch (16-12-2026)`](./LAB%203%20-%20Linear%20Regression%20from%20Scratch%20%2816-12-2026%29) — Upcoming lab placeholder.
+- [`ASSIGNMENTS`](./ASSIGNMENTS) — `LA_ASSIGN1_student_template (1).ipynb`.
+
+### Code, Notebooks & Visual Resources
+
+- [`notebooks/`](./notebooks) — Study notebooks covering vectors & combinations, matrices/determinants/inverses, and dot product/cosine similarity/projections.
+- [`python/`](./python) — 7 standalone NumPy scripts, visualization generator, and [`python/README.md`](./python/README.md).
+- [`programs/`](./programs) — Annotated program folders with execution flow diagrams (`01_vectors_and_combinations` through `07_hyperplane_linear_classifier`).
+- [`images/`](./images) — High-resolution analytical plots for vector combinations, NumPy vs Python benchmarks, cosine similarity, projections, and hyperplanes.
+- [`frames/`](./frames) & [`vector/`](./vector) — Step-by-step diagrams and classroom scratch scripts.
+- [`videos/`](./videos) — 30 topic explainer bundles with stills, contact sheets, `.srt`/`.vtt` transcripts, chapter markers, cover images, and `report.json` metadata (large `.mp4` binaries in `videos/` and full class recordings are excluded via `.gitignore`).
