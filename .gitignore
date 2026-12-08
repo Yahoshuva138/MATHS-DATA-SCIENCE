@@ -10,6 +10,9 @@ videos/**/*.mp4
 *.avi
 *.mov
 
+# Build output
+_site/
+
 # OS metadata
 Thumbs.db
 Desktop.ini

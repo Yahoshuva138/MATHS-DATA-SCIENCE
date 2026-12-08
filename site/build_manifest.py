@@ -1,0 +1,438 @@
+"""Build static portal manifest (site/data.js) from repository files."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT_FILE = ROOT / "site" / "data.js"
+
+DOC_ORDER = [
+    ("notes", "Lecture Notes", "NOTES.md"),
+    ("summary", "Class Summary", "SUMMARY.md"),
+    ("cheatsheet", "Exam Cheatsheet", "EXAM_CHEATSHEET.md"),
+    ("homework", "Homework & Problems", "HOMEWORK_ASSIGNMENTS.md"),
+    ("explainer", "Video Explainer", "VIDEO_EXPLAINER.md"),
+]
+
+IMAGE_CAPTIONS = {
+    "01_vector_combinations_geometric_span.png": {
+        "title": "Vector Combinations Hierarchy",
+        "caption": "Geometric comparison of Linear Span, Affine Line, and Convex Segment.",
+    },
+    "02_numpy_vs_python_benchmark.png": {
+        "title": "NumPy SIMD vs Pure Python",
+        "caption": "Performance benchmark comparing Python loops with vectorized NumPy operations.",
+    },
+    "03_cosine_similarity_document_space.png": {
+        "title": "Cosine Similarity in Document Space",
+        "caption": "Directional angular similarity vs Euclidean distance under document scaling.",
+    },
+    "04_orthogonal_projection_geometry.png": {
+        "title": "Orthogonal Projection Geometry",
+        "caption": "Decomposition x = p + r with r perpendicular to y and Pythagorean energy check.",
+    },
+    "05_hyperplane_decision_boundary.png": {
+        "title": "Hyperplane Decision Boundary",
+        "caption": "Linear classifier boundary w . x = b, normal vector, and signed margin distances.",
+    },
+}
+
+
+def rel_url(path: Path) -> str:
+    return path.relative_to(ROOT).as_posix()
+
+
+def parse_folder_meta(name: str, prefix: str) -> tuple[int, str, str]:
+    m = re.match(rf"^{prefix}\s+(\d+)\s*-\s*(.+?)\s*\(([^)]+)\)$", name)
+    if m:
+        return int(m.group(1)), m.group(2).strip(), m.group(3).strip()
+    return 999, name, ""
+
+
+def read_ipynb_summary(nb_path: Path) -> dict:
+    raw = json.loads(nb_path.read_text(encoding="utf-8"))
+    cells = []
+    for cell in raw.get("cells", []):
+        ctype = cell.get("cell_type", "code")
+        src = "".join(cell.get("source", []))
+        outputs = []
+        for out in cell.get("outputs", []):
+            otype = out.get("output_type", "")
+            if otype == "stream":
+                outputs.append({"type": "text", "text": "".join(out.get("text", []))})
+            elif otype in ("execute_result", "display_data"):
+                data = out.get("data", {})
+                if "image/png" in data:
+                    img = data["image/png"]
+                    if isinstance(img, list):
+                        img = "".join(img)
+                    outputs.append({"type": "image/png", "data": img.strip()})
+                elif "text/plain" in data:
+                    txt = data["text/plain"]
+                    if isinstance(txt, list):
+                        txt = "".join(txt)
+                    outputs.append({"type": "text", "text": txt})
+            elif otype == "error":
+                ename = out.get("ename", "Error")
+                evalue = out.get("evalue", "")
+                outputs.append({"type": "error", "text": f"{ename}: {evalue}"})
+        cells.append({"cell_type": ctype, "source": src, "outputs": outputs})
+    return {"cells": cells}
+
+
+def parse_srt_text(srt_path: Path) -> str:
+    lines = []
+    for line in srt_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        s = line.strip()
+        if not s or s.isdigit() or "-->" in s:
+            continue
+        lines.append(s)
+    return " ".join(lines)
+
+
+def slug_to_title(slug: str) -> str:
+    body = re.sub(r"^la-", "", slug)
+    m = re.match(r"^ex(\d+)-(.*)$", body)
+    if m:
+        ex_num = m.group(1)
+        if len(ex_num) == 2 and ex_num[0] in {"1", "2", "3", "4"}:
+            label = f"Exercise {ex_num[0]}.{ex_num[1]}"
+        else:
+            label = f"Exercise {ex_num}"
+        rest = m.group(2).replace("-", " ").title()
+        return f"{label}: {rest}"
+    return body.replace("-", " ").replace("neq", "!= ").replace("eq", "=").title()
+
+
+def build_classes() -> list[dict]:
+    dirs = [d for d in ROOT.iterdir() if d.is_dir() and d.name.startswith("Class ")]
+    items = []
+    for d in dirs:
+        num, title, date_str = parse_folder_meta(d.name, "Class")
+        pdfs = [
+            {"name": p.name, "path": rel_url(p), "sizeBytes": p.stat().st_size}
+            for p in sorted(d.glob("*.pdf"))
+        ]
+        docs = []
+        for key, label, fname in DOC_ORDER:
+            fp = d / fname
+            if fp.is_file():
+                docs.append(
+                    {
+                        "key": key,
+                        "label": label,
+                        "filename": fname,
+                        "path": rel_url(fp),
+                        "content": fp.read_text(encoding="utf-8"),
+                    }
+                )
+        mp4s = sorted(d.glob("*.mp4"))
+        summary_video = (
+            {
+                "filename": mp4s[0].name,
+                "path": rel_url(mp4s[0]),
+                "sizeBytes": mp4s[0].stat().st_size,
+            }
+            if mp4s
+            else None
+        )
+        has_content = bool(pdfs or docs or summary_video)
+        items.append(
+            {
+                "id": f"class-{num}",
+                "number": num,
+                "title": title,
+                "date": date_str,
+                "folder": d.name,
+                "folderPath": rel_url(d),
+                "status": "available" if has_content else "upcoming",
+                "pdfs": pdfs,
+                "docs": docs,
+                "summaryVideo": summary_video,
+            }
+        )
+    return sorted(items, key=lambda x: x["number"])
+
+
+def build_labs() -> list[dict]:
+    dirs = [d for d in ROOT.iterdir() if d.is_dir() and d.name.startswith("LAB ")]
+    items = []
+    for d in dirs:
+        num, title, date_str = parse_folder_meta(d.name, "LAB")
+        pdfs = [
+            {"name": p.name, "path": rel_url(p), "sizeBytes": p.stat().st_size}
+            for p in sorted(d.glob("*.pdf"))
+        ]
+        nbs = []
+        for nb in sorted(d.glob("*.ipynb")):
+            nbs.append(
+                {
+                    "name": nb.name,
+                    "path": rel_url(nb),
+                    "sizeBytes": nb.stat().st_size,
+                    "notebook": read_ipynb_summary(nb),
+                }
+            )
+        has_content = bool(pdfs or nbs)
+        items.append(
+            {
+                "id": f"lab-{num}",
+                "number": num,
+                "title": title,
+                "date": date_str,
+                "folder": d.name,
+                "folderPath": rel_url(d),
+                "status": "available" if has_content else "upcoming",
+                "pdfs": pdfs,
+                "notebooks": nbs,
+            }
+        )
+    return sorted(items, key=lambda x: x["number"])
+
+
+def build_assignments() -> list[dict]:
+    adir = ROOT / "ASSIGNMENTS"
+    if not adir.is_dir():
+        return []
+    out = []
+    for p in sorted(adir.iterdir()):
+        if p.is_file() and p.name != ".gitkeep":
+            item = {"name": p.name, "path": rel_url(p), "sizeBytes": p.stat().st_size}
+            if p.suffix == ".ipynb":
+                item["notebook"] = read_ipynb_summary(p)
+            out.append(item)
+    return out
+
+
+def build_notebooks() -> list[dict]:
+    ndir = ROOT / "notebooks"
+    if not ndir.is_dir():
+        return []
+    out = []
+    for p in sorted(ndir.glob("*.ipynb")):
+        nb = read_ipynb_summary(p)
+        title = p.stem.replace("_", " ")
+        if nb["cells"] and nb["cells"][0]["cell_type"] == "markdown":
+            first_line = nb["cells"][0]["source"].splitlines()[0].lstrip("# ").strip()
+            if first_line:
+                title = first_line
+        out.append(
+            {
+                "id": p.stem,
+                "title": title,
+                "filename": p.name,
+                "path": rel_url(p),
+                "sizeBytes": p.stat().st_size,
+                "notebook": nb,
+            }
+        )
+    return out
+
+
+def build_programs() -> list[dict]:
+    pdir = ROOT / "programs"
+    if not pdir.is_dir():
+        return []
+    out = []
+    for d in sorted(pdir.iterdir()):
+        if not d.is_dir():
+            continue
+        py_files = sorted(d.glob("*.py"))
+        py_path = py_files[0] if py_files else None
+        readme = d / "README.md"
+        flow = d / "execution_flow.png"
+        out.append(
+            {
+                "id": d.name,
+                "slug": d.name,
+                "title": d.name.replace("_", " ").title(),
+                "pyFilename": py_path.name if py_path else None,
+                "pyPath": rel_url(py_path) if py_path else None,
+                "readmePath": rel_url(readme) if readme.is_file() else None,
+                "flowImagePath": rel_url(flow) if flow.is_file() else None,
+                "readmeContent": readme.read_text(encoding="utf-8") if readme.is_file() else "",
+                "codeContent": py_path.read_text(encoding="utf-8") if py_path else "",
+            }
+        )
+    return out
+
+
+def build_python_suite() -> dict:
+    pdir = ROOT / "python"
+    scripts = []
+    for p in sorted(pdir.glob("*.py")):
+        scripts.append(
+            {
+                "filename": p.name,
+                "path": rel_url(p),
+                "sizeBytes": p.stat().st_size,
+                "content": p.read_text(encoding="utf-8"),
+            }
+        )
+    readme = pdir / "README.md"
+    return {
+        "scripts": scripts,
+        "readmePath": rel_url(readme) if readme.is_file() else None,
+        "readmeContent": readme.read_text(encoding="utf-8") if readme.is_file() else "",
+    }
+
+
+def build_gallery() -> dict:
+    analytical = []
+    idir = ROOT / "images"
+    if idir.is_dir():
+        for p in sorted(idir.glob("*.png")):
+            meta = IMAGE_CAPTIONS.get(p.name, {})
+            analytical.append(
+                {
+                    "filename": p.name,
+                    "path": rel_url(p),
+                    "title": meta.get("title", p.stem.replace("_", " ").title()),
+                    "caption": meta.get("caption", ""),
+                    "sizeBytes": p.stat().st_size,
+                }
+            )
+    frames = []
+    fdir = ROOT / "frames"
+    if fdir.is_dir():
+        for p in sorted(fdir.glob("*.png")):
+            frames.append(
+                {
+                    "filename": p.name,
+                    "path": rel_url(p),
+                    "title": p.stem,
+                    "sizeBytes": p.stat().st_size,
+                }
+            )
+    nn_img = ROOT / "vector" / "neural networks.png"
+    vector_diagram = (
+        {
+            "filename": nn_img.name,
+            "path": rel_url(nn_img),
+            "title": "Neural Network Layer Architecture",
+            "sizeBytes": nn_img.stat().st_size,
+        }
+        if nn_img.is_file()
+        else None
+    )
+    return {"analytical": analytical, "frames": frames, "vectorDiagram": vector_diagram}
+
+
+def build_vector_scratch() -> list[dict]:
+    vdir = ROOT / "vector"
+    if not vdir.is_dir():
+        return []
+    return [
+        {
+            "filename": p.name,
+            "path": rel_url(p),
+            "sizeBytes": p.stat().st_size,
+            "content": p.read_text(encoding="utf-8", errors="replace"),
+        }
+        for p in sorted(vdir.glob("*.py"))
+    ]
+
+
+def build_videos() -> list[dict]:
+    vdir = ROOT / "videos"
+    if not vdir.is_dir():
+        return []
+    out = []
+    for d in sorted(vdir.iterdir()):
+        if not d.is_dir():
+            continue
+        rep_path = d / "report.json"
+        rep = json.loads(rep_path.read_text(encoding="utf-8")) if rep_path.is_file() else {}
+        chapters_path = d / "video.chapters.txt"
+        chapters = []
+        if chapters_path.is_file():
+            for line in chapters_path.read_text(encoding="utf-8").splitlines():
+                line = line.strip()
+                if not line:
+                    continue
+                parts = line.split(None, 1)
+                if len(parts) == 2:
+                    chapters.append({"time": parts[0], "title": parts[1]})
+                else:
+                    chapters.append({"time": "", "title": line})
+        stills_dir = d / "stills"
+        stills = (
+            [
+                {"name": p.name, "path": rel_url(p)}
+                for p in sorted(stills_dir.glob("*.png"))
+            ]
+            if stills_dir.is_dir()
+            else []
+        )
+        srt_path = d / "video.srt"
+        vtt_path = d / "video.vtt"
+        transcript = rep.get("speech", {}).get("transcript", "")
+        if not transcript and srt_path.is_file():
+            transcript = parse_srt_text(srt_path)
+        video_meta = rep.get("video", {})
+        res = (
+            f"{video_meta['width']}x{video_meta['height']}"
+            if "width" in video_meta and "height" in video_meta
+            else ""
+        )
+        cover = d / "video.cover.jpg"
+        sheet = d / "sheet.jpg"
+        is_exercise = d.name.startswith("la-ex")
+        out.append(
+            {
+                "slug": d.name,
+                "title": slug_to_title(d.name),
+                "category": "Lab 1 Exercises" if is_exercise else "Core Matrix Concepts",
+                "durationSec": rep.get("duration"),
+                "resolution": res,
+                "coverPath": rel_url(cover) if cover.is_file() else None,
+                "sheetPath": rel_url(sheet) if sheet.is_file() else None,
+                "stills": stills,
+                "chapters": chapters,
+                "transcript": transcript,
+                "srtPath": rel_url(srt_path) if srt_path.is_file() else None,
+                "vttPath": rel_url(vtt_path) if vtt_path.is_file() else None,
+                "reportPath": rel_url(rep_path) if rep_path.is_file() else None,
+            }
+        )
+    return out
+
+
+def main() -> None:
+    payload = {
+        "repo": {
+            "name": "MATHS-DATA-SCIENCE",
+            "githubUrl": "https://github.com/Yahoshuva138/MATHS-DATA-SCIENCE",
+            "pagesUrl": "https://yahoshuva138.github.io/MATHS-DATA-SCIENCE/",
+            "title": "Mathematics for Data Science — Term 2",
+            "subtitle": "B.Tech AIML · Year 1, Term 2 · Scaler School of Technology",
+        },
+        "classes": build_classes(),
+        "labs": build_labs(),
+        "assignments": build_assignments(),
+        "notebooks": build_notebooks(),
+        "programs": build_programs(),
+        "pythonSuite": build_python_suite(),
+        "gallery": build_gallery(),
+        "vectorScratch": build_vector_scratch(),
+        "videos": build_videos(),
+    }
+    OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUT_FILE.write_text(
+        "window.COURSE_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n",
+        encoding="utf-8",
+    )
+    print(
+        f"Generated {OUT_FILE.relative_to(ROOT)} "
+        f"({OUT_FILE.stat().st_size / 1024:.1f} KB) | "
+        f"classes={len(payload['classes'])}, labs={len(payload['labs'])}, "
+        f"notebooks={len(payload['notebooks'])}, programs={len(payload['programs'])}, "
+        f"videos={len(payload['videos'])}"
+    )
+
+
+if __name__ == "__main__":
+    main()

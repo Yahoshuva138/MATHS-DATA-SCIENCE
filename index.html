@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathematics for Data Science — Term 2 Course Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github-dark.min.css" />
+  <link rel="stylesheet" href="site/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">Ax=b</div>
+        <div>
+          <h1 class="brand-title">Mathematics for Data Science</h1>
+          <p class="brand-sub">Linear Algebra · Year 1 Term 2 · Scaler School of Technology</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="search-box" aria-label="Search course materials">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="globalSearch" type="search" placeholder="Search classes, topics, code, transcripts... (/)" autocomplete="off" />
+        </label>
+        <a id="githubLink" class="btn btn-outline" href="https://github.com/Yahoshuva138/MATHS-DATA-SCIENCE" target="_blank" rel="noopener">
+          GitHub Repo ↗
+        </a>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Primary Sections">
+      <button class="tab-btn active" data-tab="overview">Overview &amp; Syllabus</button>
+      <button class="tab-btn" data-tab="notes">Notes &amp; Study Docs</button>
+      <button class="tab-btn" data-tab="notebooks">Notebooks &amp; Labs</button>
+      <button class="tab-btn" data-tab="codelab">Python Code Lab</button>
+      <button class="tab-btn" data-tab="gallery">Visual Gallery</button>
+      <button class="tab-btn" data-tab="explainers">Topic Explainers (30)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="searchBanner" class="search-banner hidden" aria-live="polite"></section>
+
+    <!-- TAB 1: OVERVIEW & SYLLABUS -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="eyebrow">Term 2 · Linear Algebra Archive &amp; Interactive Companion</span>
+          <h2>Lectures, Labs, Notebooks, Python Suites &amp; Visual Explainers</h2>
+          <p>
+            Unified course workspace combining session slide PDFs, multi-tier Markdown notes,
+            exam cheatsheets, hands-on Jupyter labs, vectorized NumPy benchmarks, analytical plots,
+            and 30 visual topic explainers with chapter breakdowns and full speech transcripts.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" data-jump-tab="notes">Open Notes Reader</button>
+            <button class="btn btn-secondary" data-jump-tab="notebooks">Browse Labs &amp; Notebooks</button>
+            <button class="btn btn-secondary" data-jump-tab="explainers">Explore 30 Topic Explainers</button>
+          </div>
+        </div>
+        <div id="statsGrid" class="stats-grid"></div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h3>Lecture Sessions (Classes 1–10)</h3>
+          <p class="muted">Slide decks, Markdown study packs, and upcoming session placeholders.</p>
+        </div>
+        <div class="filter-pills" id="classFilterPills">
+          <button class="pill active" data-class-filter="all">All (10)</button>
+          <button class="pill" data-class-filter="available">Available (7)</button>
+          <button class="pill" data-class-filter="upcoming">Upcoming (3)</button>
+        </div>
+      </div>
+      <div id="classesGrid" class="cards-grid"></div>
+
+      <div class="section-header spaced">
+        <div>
+          <h3>Hands-on Labs &amp; Assignments</h3>
+          <p class="muted">Student &amp; instructor lab PDFs, interactive `.ipynb` templates, and practice notebooks.</p>
+        </div>
+      </div>
+      <div id="labsGrid" class="cards-grid two-col"></div>
+    </section>
+
+    <!-- TAB 2: NOTES & STUDY DOCS -->
+    <section id="tab-notes" class="tab-panel">
+      <div class="reader-layout">
+        <aside class="sidebar">
+          <div class="sidebar-group">
+            <div class="sidebar-label">Lecture Study Packs</div>
+            <div id="notesTopicList" class="sidebar-list"></div>
+          </div>
+          <div class="sidebar-group">
+            <div class="sidebar-label">Suite &amp; Program Guides</div>
+            <div id="notesGuideList" class="sidebar-list"></div>
+          </div>
+        </aside>
+
+        <div class="reader-main">
+          <div id="notesDocHeader" class="reader-header"></div>
+          <div id="notesDocTabs" class="doc-subtabs"></div>
+          <div id="notesVideoBox" class="summary-video-box hidden"></div>
+          <article id="notesContent" class="markdown-body"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NOTEBOOKS & LABS -->
+    <section id="tab-notebooks" class="tab-panel">
+      <div class="reader-layout">
+        <aside class="sidebar">
+          <div class="sidebar-group">
+            <div class="sidebar-label">Jupyter Notebooks (.ipynb)</div>
+            <div id="notebookList" class="sidebar-list"></div>
+          </div>
+        </aside>
+
+        <div class="reader-main">
+          <div id="notebookHeader" class="reader-header"></div>
+          <div id="notebookCells" class="notebook-cells"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PYTHON CODE LAB -->
+    <section id="tab-codelab" class="tab-panel">
+      <div class="reader-layout">
+        <aside class="sidebar">
+          <div class="sidebar-group">
+            <div class="sidebar-label">Documented Program Suites</div>
+            <div id="programList" class="sidebar-list"></div>
+          </div>
+          <div class="sidebar-group">
+            <div class="sidebar-label">Utilities &amp; Class Scratch</div>
+            <div id="utilityScriptList" class="sidebar-list"></div>
+          </div>
+        </aside>
+
+        <div class="reader-main">
+          <div id="codeHeader" class="reader-header"></div>
+          <div id="codeSubTabs" class="doc-subtabs"></div>
+          <div id="codeContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: VISUAL GALLERY -->
+    <section id="tab-gallery" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h3>Analytical Visualizations (300 DPI)</h3>
+          <p class="muted">Generated by `python/generate_all_visualizations.py` — click any figure to zoom.</p>
+        </div>
+      </div>
+      <div id="galleryAnalytical" class="gallery-grid"></div>
+
+      <div class="section-header spaced">
+        <div>
+          <h3>Gram Matrix Step Frames &amp; Neural Layer Diagram</h3>
+          <p class="muted">Step-by-step reference diagrams from `frames/` and `vector/`.</p>
+        </div>
+      </div>
+      <div id="galleryFrames" class="gallery-grid"></div>
+    </section>
+
+    <!-- TAB 6: TOPIC EXPLAINERS (30 VIDEOS) -->
+    <section id="tab-explainers" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h3>Visual Topic Explainers (30 Bundles)</h3>
+          <p class="muted">
+            Keyframes, contact sheets, chapter timelines, and searchable speech transcripts from `videos/`.
+            Large `.mp4` binaries are excluded from GitHub to keep the repository lightweight.
+          </p>
+        </div>
+        <div class="filter-pills" id="videoFilterPills">
+          <button class="pill active" data-video-filter="all">All (30)</button>
+          <button class="pill" data-video-filter="Lab 1 Exercises">Lab 1 Exercises</button>
+          <button class="pill" data-video-filter="Core Matrix Concepts">Core Concepts</button>
+        </div>
+      </div>
+      <div id="videosGrid" class="videos-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Mathematics for Data Science (Term 2) · Scaler School of Technology</span>
+      <span>Hosted via GitHub Pages · <a href="https://github.com/Yahoshuva138/MATHS-DATA-SCIENCE" target="_blank" rel="noopener">Yahoshuva138/MATHS-DATA-SCIENCE</a></span>
+    </div>
+  </footer>
+
+  <!-- MODAL FOR PDF PREVIEW, LIGHTBOX, AND VIDEO EXPLAINER DETAILS -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle">Preview</h3>
+          <p id="modalSubtitle" class="muted"></p>
+        </div>
+        <div class="modal-header-actions">
+          <a id="modalOpenExternal" class="btn btn-outline hidden" href="#" target="_blank" rel="noopener">Open File ↗</a>
+          <button id="modalClose" class="icon-btn" aria-label="Close modal">✕</button>
+        </div>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script src="site/data.js"></script>
+  <script src="site/app.js"></script>
+</body>
+</html>
