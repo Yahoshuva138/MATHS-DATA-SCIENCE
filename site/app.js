@@ -204,6 +204,12 @@
   };
 
   function closeModal() {
+    const activeVideo = modal.body.querySelector("video");
+    if (activeVideo) {
+      activeVideo.pause();
+      activeVideo.removeAttribute("src");
+      activeVideo.load();
+    }
     modal.overlay.classList.add("hidden");
     modal.body.innerHTML = "";
   }
@@ -212,6 +218,7 @@
     const url = toUrl(path);
     modal.title.textContent = title;
     modal.subtitle.textContent = path;
+    modal.external.textContent = "Open File ↗";
     modal.external.href = url;
     modal.external.classList.remove("hidden");
     modal.body.innerHTML = `
@@ -225,15 +232,37 @@
     const url = toUrl(path);
     modal.title.textContent = title;
     modal.subtitle.textContent = caption || path;
+    modal.external.textContent = "Open File ↗";
     modal.external.href = url;
     modal.external.classList.remove("hidden");
     modal.body.innerHTML = `<img class="lightbox-img" src="${url}" alt="${esc(title)}" />`;
     modal.overlay.classList.remove("hidden");
   }
 
-  function openVideoExplainerModal(slug) {
+  const VIDEO_BASE_STORAGE_KEY = "maths_ds_video_base_url";
+
+  function parseTimestampSeconds(timeStr) {
+    if (!timeStr) return 0;
+    const parts = String(timeStr).trim().split(":").map(Number);
+    if (parts.some(Number.isNaN)) return 0;
+    if (parts.length === 2) return parts[0] * 60 + parts[1];
+    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    return 0;
+  }
+
+  function resolveVideoSrc(v) {
+    const customBase = (localStorage.getItem(VIDEO_BASE_STORAGE_KEY) || "").trim().replace(/\/+$/, "");
+    if (customBase) {
+      return `${customBase}/${encodeURIComponent(v.slug)}/video.mp4`;
+    }
+    return toUrl(v.videoPath || `videos/${v.slug}/video.mp4`);
+  }
+
+  function openVideoExplainerModal(slug, opts = {}) {
     const v = DATA.videos.find((x) => x.slug === slug);
     if (!v) return;
+    const playMode = Boolean(opts.play);
+
     modal.title.textContent = v.title;
     modal.subtitle.textContent = `${v.category} · ${fmtDuration(v.durationSec)} · ${v.resolution || "1080p"} (${v.slug})`;
     if (v.reportPath) {
@@ -245,8 +274,11 @@
     }
 
     const chaptersHtml = v.chapters.length
-      ? `<h4>Chapters</h4><div class="chapters-list">${v.chapters
-          .map((c) => `<div class="chapter-pill"><code>${esc(c.time)}</code>${esc(c.title)}</div>`)
+      ? `<h4>Chapters <span class="muted">(click to jump in video)</span></h4><div class="chapters-list">${v.chapters
+          .map(
+            (c) =>
+              `<button type="button" class="chapter-pill" data-seek-time="${parseTimestampSeconds(c.time)}"><code>${esc(c.time)}</code>${esc(c.title)}</button>`
+          )
           .join("")}</div>`
       : "";
 
@@ -267,15 +299,124 @@
       .filter(Boolean)
       .join(" ");
 
+    const savedBase = localStorage.getItem(VIDEO_BASE_STORAGE_KEY) || "";
+
     modal.body.innerHTML = `
-      ${v.coverPath ? `<img class="lightbox-img" style="max-height:360px;margin-bottom:14px" src="${toUrl(v.coverPath)}" alt="${esc(v.title)} cover" />` : ""}
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${subtitleLinks}</div>
+      <div class="video-source-bar">
+        <button type="button" class="pill ${playMode ? "active" : ""}" id="modePlayBtn">▶ Play Video</button>
+        <button type="button" class="pill ${!playMode ? "active" : ""}" id="modeCoverBtn">🖼 Cover Preview</button>
+        ${subtitleLinks}
+        <button type="button" class="btn btn-sm btn-outline" id="toggleVideoHostBtn">⚙ Video Source</button>
+      </div>
+      <div id="videoHostConfig" class="video-source-config hidden">
+        <input id="videoBaseInput" type="url" value="${esc(savedBase)}" placeholder="Optional CDN / Release base URL (e.g. https://.../videos)" />
+        <button type="button" class="btn btn-sm btn-primary" id="saveVideoHostBtn">Save &amp; Reload Video</button>
+        <button type="button" class="btn btn-sm btn-outline" id="clearVideoHostBtn">Reset Local</button>
+      </div>
+      <div id="videoPlayerSlot"></div>
       ${chaptersHtml}
       <h4>Full Speech Transcript</h4>
       <div class="transcript-box">${esc(v.transcript || "Transcript unavailable.")}</div>
       ${sheetHtml}
       ${stillsHtml}
     `;
+
+    const slot = document.getElementById("videoPlayerSlot");
+    const modePlayBtn = document.getElementById("modePlayBtn");
+    const modeCoverBtn = document.getElementById("modeCoverBtn");
+    const hostConfig = document.getElementById("videoHostConfig");
+
+    function showCover() {
+      modePlayBtn.classList.remove("active");
+      modeCoverBtn.classList.add("active");
+      slot.innerHTML = v.coverPath
+        ? `<img class="lightbox-img" style="max-height:360px;margin-bottom:14px" src="${toUrl(v.coverPath)}" alt="${esc(v.title)} cover" />`
+        : "";
+    }
+
+    function showPlayer(seekSec = null, shouldAutoplay = true) {
+      modePlayBtn.classList.add("active");
+      modeCoverBtn.classList.remove("active");
+      const src = resolveVideoSrc(v);
+      const posterAttr = v.coverPath ? `poster="${toUrl(v.coverPath)}"` : "";
+      const trackHtml = v.vttPath
+        ? `<track kind="subtitles" srclang="en" label="English" src="${toUrl(v.vttPath)}" default />`
+        : "";
+
+      slot.innerHTML = `
+        <div class="modal-video-stage">
+          <video id="explainerVideoEl" controls playsinline preload="metadata" ${posterAttr}>
+            <source src="${src}" type="video/mp4" />
+            ${trackHtml}
+          </video>
+        </div>
+        <div id="videoFallbackNotice" class="video-fallback-notice hidden">
+          <strong>Video file unavailable on this host:</strong>
+          <code>${esc(v.videoPath || `videos/${v.slug}/video.mp4`)}</code>.
+          Large MP4 files are excluded from GitHub Pages to stay within repository limits—run locally via
+          <code>python -m http.server</code> or set an external video host URL via <strong>⚙ Video Source</strong> above.
+        </div>
+      `;
+
+      const videoEl = document.getElementById("explainerVideoEl");
+      const fallbackEl = document.getElementById("videoFallbackNotice");
+      const sourceEl = videoEl.querySelector("source");
+
+      const handleMediaError = () => {
+        fallbackEl.classList.remove("hidden");
+      };
+      videoEl.addEventListener("error", handleMediaError);
+      if (sourceEl) sourceEl.addEventListener("error", handleMediaError);
+
+      if (seekSec !== null) {
+        videoEl.addEventListener(
+          "loadedmetadata",
+          () => {
+            videoEl.currentTime = seekSec;
+            if (shouldAutoplay) videoEl.play().catch(() => {});
+          },
+          { once: true }
+        );
+      } else if (shouldAutoplay) {
+        videoEl.play().catch(() => {});
+      }
+      return videoEl;
+    }
+
+    modePlayBtn.onclick = () => showPlayer(null, true);
+    modeCoverBtn.onclick = () => showCover();
+    document.getElementById("toggleVideoHostBtn").onclick = () => hostConfig.classList.toggle("hidden");
+    document.getElementById("saveVideoHostBtn").onclick = () => {
+      localStorage.setItem(VIDEO_BASE_STORAGE_KEY, document.getElementById("videoBaseInput").value.trim());
+      showPlayer(null, true);
+    };
+    document.getElementById("clearVideoHostBtn").onclick = () => {
+      localStorage.removeItem(VIDEO_BASE_STORAGE_KEY);
+      document.getElementById("videoBaseInput").value = "";
+      showPlayer(null, true);
+    };
+
+    modal.body.querySelectorAll("[data-seek-time]").forEach((btn) => {
+      btn.onclick = () => {
+        const sec = Number(btn.dataset.seekTime || 0);
+        modal.body.querySelectorAll("[data-seek-time]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const existing = document.getElementById("explainerVideoEl");
+        if (existing && existing.readyState >= 1) {
+          existing.currentTime = sec;
+          existing.play().catch(() => {});
+        } else {
+          showPlayer(sec, true);
+        }
+      };
+    });
+
+    if (playMode) {
+      showPlayer(null, Boolean(opts.autoplay));
+    } else {
+      showCover();
+    }
+
     modal.overlay.classList.remove("hidden");
   }
 
@@ -734,8 +875,9 @@
       .map(
         (v) => `
         <article class="video-card">
-          <div class="video-thumb" data-open-video="${esc(v.slug)}">
+          <div class="video-thumb" data-play-video="${esc(v.slug)}" role="button" tabindex="0" aria-label="Play ${esc(v.title)}">
             ${v.coverPath ? `<img src="${toUrl(v.coverPath)}" alt="${esc(v.title)}" loading="lazy" />` : ""}
+            <div class="video-play-overlay"><span class="play-circle">▶</span></div>
             ${v.durationSec ? `<span class="duration-chip">${fmtDuration(v.durationSec)}</span>` : ""}
           </div>
           <div class="video-body">
@@ -743,7 +885,8 @@
             <h4>${esc(v.title)}</h4>
             <p class="muted">${esc((v.transcript || "").slice(0, 115))}...</p>
             <div class="card-actions">
-              <button class="btn btn-sm btn-primary" data-open-video="${esc(v.slug)}">Inspect Stills &amp; Transcript</button>
+              <button class="btn btn-sm btn-primary" data-play-video="${esc(v.slug)}">▶ Play Video</button>
+              <button class="btn btn-sm btn-secondary" data-open-video="${esc(v.slug)}">Stills &amp; Transcript</button>
             </div>
           </div>
         </article>
@@ -959,9 +1102,15 @@
       return;
     }
 
+    const playVidBtn = e.target.closest("[data-play-video]");
+    if (playVidBtn) {
+      openVideoExplainerModal(playVidBtn.dataset.playVideo, { play: true, autoplay: true });
+      return;
+    }
+
     const vidBtn = e.target.closest("[data-open-video]");
     if (vidBtn) {
-      openVideoExplainerModal(vidBtn.dataset.openVideo);
+      openVideoExplainerModal(vidBtn.dataset.openVideo, { play: false });
       return;
     }
   });
@@ -979,6 +1128,10 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeModal();
+    if ((e.key === "Enter" || e.key === " ") && document.activeElement?.matches("[data-play-video]")) {
+      e.preventDefault();
+      openVideoExplainerModal(document.activeElement.dataset.playVideo, { play: true, autoplay: true });
+    }
     if (e.key === "/" && document.activeElement !== searchInput) {
       e.preventDefault();
       searchInput.focus();

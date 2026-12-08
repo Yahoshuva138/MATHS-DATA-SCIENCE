@@ -2,7 +2,7 @@
 
 Coursework, lecture decks, study notes, Jupyter notebooks, lab materials, Python implementations, and visual explainers for **Mathematics for Data Science (B.Tech AIML · Year 1, Term 2 · Scaler School of Technology)**.
 
-**Course Portal Website:** [https://yahoshuva138.github.io/MATHS-DATA-SCIENCE/](https://yahoshuva138.github.io/MATHS-DATA-SCIENCE/) (built from [`index.html`](./index.html) and [`site/`](./site), deployed via [`.github/workflows/pages.yml`](./.github/workflows/pages.yml)).
+**Course Portal Website:** [https://yahoshuva138.github.io/MATHS-DATA-SCIENCE/](https://yahoshuva138.github.io/MATHS-DATA-SCIENCE/) (built from [`index.html`](./index.html) and [`site/`](./site), deployed via [`.github/workflows/pages.yml`](./.github/workflows/pages.yml)). To preview locally with full `.mp4` playback and chapter seeking, run `python site/serve.py`.
 
 ---
 

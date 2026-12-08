@@ -380,6 +380,7 @@ def build_videos() -> list[dict]:
         )
         cover = d / "video.cover.jpg"
         sheet = d / "sheet.jpg"
+        mp4 = d / "video.mp4"
         is_exercise = d.name.startswith("la-ex")
         out.append(
             {
@@ -388,6 +389,7 @@ def build_videos() -> list[dict]:
                 "category": "Lab 1 Exercises" if is_exercise else "Core Matrix Concepts",
                 "durationSec": rep.get("duration"),
                 "resolution": res,
+                "videoPath": rel_url(mp4) if mp4.is_file() else f"videos/{d.name}/video.mp4",
                 "coverPath": rel_url(cover) if cover.is_file() else None,
                 "sheetPath": rel_url(sheet) if sheet.is_file() else None,
                 "stills": stills,
