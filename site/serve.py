@@ -1,10 +1,12 @@
-"""Lightweight static HTTP server with HTTP 206 Byte-Range support for local MP4 playback & seeking."""
+"""Lightweight static HTTP/1.1 server with Byte-Range (206) support for local MP4 playback & seeking."""
 
 from __future__ import annotations
 
 import os
 import re
+import socket
 import sys
+import threading
 from functools import partial
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -15,10 +17,13 @@ RANGE_RE = re.compile(r"bytes=(\d*)-(\d*)")
 
 
 class RangeHTTPRequestHandler(SimpleHTTPRequestHandler):
-    """Static handler that supports Accept-Ranges and 206 Partial Content."""
+    """Static handler that supports HTTP/1.1, Accept-Ranges, and 206 Partial Content."""
+
+    protocol_version = "HTTP/1.1"
 
     def end_headers(self) -> None:
         self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Connection", "close")
         super().end_headers()
 
     def send_head(self):
@@ -70,6 +75,7 @@ class RangeHTTPRequestHandler(SimpleHTTPRequestHandler):
                 f.close()
                 self.send_response(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
                 self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
                 self.end_headers()
                 return None
 
@@ -104,18 +110,34 @@ class RangeHTTPRequestHandler(SimpleHTTPRequestHandler):
             pass
 
     def log_message(self, format: str, *args) -> None:
-        pass
+        sys.stdout.write(f"{self.address_string()} - {format % args}\n")
+        sys.stdout.flush()
+
+
+class IPv6ThreadingHTTPServer(ThreadingHTTPServer):
+    address_family = socket.AF_INET6
 
 
 def main() -> None:
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
     handler = partial(RangeHTTPRequestHandler, directory=str(ROOT))
-    server = ThreadingHTTPServer(("127.0.0.1", port), handler)
-    print(f"Serving {ROOT} on http://localhost:{port}/ (with Range/206 support)")
+    servers = [ThreadingHTTPServer(("127.0.0.1", port), handler)]
     try:
-        server.serve_forever()
-    except KeyboardInterrupt:
+        servers.append(IPv6ThreadingHTTPServer(("::1", port), handler))
+    except OSError:
         pass
+
+    print(f"Serving {ROOT} on http://localhost:{port}/ (HTTP/1.1 + Range/206)")
+    sys.stdout.flush()
+
+    threads = [threading.Thread(target=s.serve_forever, daemon=True) for s in servers[1:]]
+    for t in threads:
+        t.start()
+    try:
+        servers[0].serve_forever()
+    except KeyboardInterrupt:
+        for s in servers:
+            s.shutdown()
 
 
 if __name__ == "__main__":

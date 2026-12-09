@@ -338,35 +338,62 @@
       modePlayBtn.classList.add("active");
       modeCoverBtn.classList.remove("active");
       const src = resolveVideoSrc(v);
-      const posterAttr = v.coverPath ? `poster="${toUrl(v.coverPath)}"` : "";
-      const trackHtml = v.vttPath
-        ? `<track kind="subtitles" srclang="en" label="English" src="${toUrl(v.vttPath)}" default />`
-        : "";
 
       slot.innerHTML = `
-        <div class="modal-video-stage">
-          <video id="explainerVideoEl" controls playsinline preload="metadata" ${posterAttr}>
-            <source src="${src}" type="video/mp4" />
-            ${trackHtml}
-          </video>
-        </div>
-        <div id="videoFallbackNotice" class="video-fallback-notice hidden">
-          <strong>Video file unavailable on this host:</strong>
-          <code>${esc(v.videoPath || `videos/${v.slug}/video.mp4`)}</code>.
-          Large MP4 files are excluded from GitHub Pages to stay within repository limits—run locally via
-          <code>python -m http.server</code> or set an external video host URL via <strong>⚙ Video Source</strong> above.
-        </div>
+        <div class="modal-video-stage"></div>
+        <div id="videoFallbackNotice" class="video-fallback-notice hidden"></div>
       `;
 
-      const videoEl = document.getElementById("explainerVideoEl");
+      const stageEl = slot.querySelector(".modal-video-stage");
       const fallbackEl = document.getElementById("videoFallbackNotice");
-      const sourceEl = videoEl.querySelector("source");
+      const videoEl = document.createElement("video");
+      videoEl.id = "explainerVideoEl";
+      videoEl.controls = true;
+      videoEl.playsInline = true;
+      videoEl.preload = "metadata";
+      if (v.coverPath) videoEl.poster = toUrl(v.coverPath);
 
-      const handleMediaError = () => {
+      const showPlaybackNotice = async (errCode) => {
         fallbackEl.classList.remove("hidden");
+        let fileReachable = false;
+        try {
+          const res = await fetch(src, { method: "HEAD" });
+          fileReachable = res.ok;
+        } catch (_) {
+          fileReachable = false;
+        }
+
+        if (fileReachable) {
+          fallbackEl.innerHTML = `
+            <strong>Embedded browser cannot decode this MP4 (H.264/AAC):</strong>
+            Your current preview pane lacks H.264 video codec support (MediaError code ${errCode || "unsupported"}).
+            Open <a href="${esc(window.location.href)}" target="_blank" rel="noopener">${esc(window.location.href)}</a>
+            in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong>, or
+            <a href="${src}" target="_blank" rel="noopener" download="${esc(v.slug)}.mp4">open/download ${esc(v.slug)}.mp4 ↗</a> directly.
+          `;
+        } else {
+          fallbackEl.innerHTML = `
+            <strong>Video file unavailable on this host:</strong>
+            <code>${esc(v.videoPath || `videos/${v.slug}/video.mp4`)}</code>.
+            Large MP4 files are excluded from GitHub Pages to stay within repository limits—run locally via
+            <code>python site/serve.py</code> or set an external video host URL via <strong>⚙ Video Source</strong> above.
+          `;
+        }
       };
-      videoEl.addEventListener("error", handleMediaError);
-      if (sourceEl) sourceEl.addEventListener("error", handleMediaError);
+
+      videoEl.addEventListener("error", () => {
+        showPlaybackNotice(videoEl.error ? videoEl.error.code : 0);
+      });
+
+      if (v.vttPath) {
+        const trackEl = document.createElement("track");
+        trackEl.kind = "subtitles";
+        trackEl.srclang = "en";
+        trackEl.label = "English";
+        trackEl.src = toUrl(v.vttPath);
+        trackEl.default = true;
+        videoEl.appendChild(trackEl);
+      }
 
       if (seekSec !== null) {
         videoEl.addEventListener(
@@ -377,7 +404,15 @@
           },
           { once: true }
         );
-      } else if (shouldAutoplay) {
+      }
+
+      // Attach listeners before setting src so early decode/network errors are never missed
+      videoEl.src = src;
+      stageEl.appendChild(videoEl);
+
+      if (videoEl.canPlayType('video/mp4; codecs="avc1.42E01E"') === "") {
+        showPlaybackNotice("codec-unsupported");
+      } else if (seekSec === null && shouldAutoplay) {
         videoEl.play().catch(() => {});
       }
       return videoEl;
