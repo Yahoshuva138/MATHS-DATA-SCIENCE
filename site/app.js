@@ -498,7 +498,7 @@
 
         const animBtn =
           c.number === 1 && DATA.animatorPath
-            ? `<button class="btn btn-sm btn-secondary" data-jump-tab="animator">🎞 Vector Animator</button>`
+            ? `<button class="btn btn-sm btn-secondary" data-jump-tab="animator">🎞 Vector Animator</button><a class="btn btn-sm btn-outline" href="https://vector-ops-simulator.higgsfield.app/" target="_blank" rel="noopener noreferrer">Vector Ops Simulator ↗</a>`
             : "";
 
         return `
@@ -624,7 +624,7 @@
           <p class="muted">${esc(cls.date)} · ${esc(activeDoc.path)}</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          ${cls.number === 1 && DATA.animatorPath ? `<button class="btn btn-sm btn-primary" data-jump-tab="animator">🎞 Vector Animator</button>` : ""}
+          ${cls.number === 1 && DATA.animatorPath ? `<button class="btn btn-sm btn-primary" data-jump-tab="animator">🎞 Vector Animator</button><a class="btn btn-sm btn-outline" href="https://vector-ops-simulator.higgsfield.app/" target="_blank" rel="noopener noreferrer">Vector Ops Simulator ↗</a>` : ""}
           ${cls.pdfs.map((p) => `<button class="btn btn-sm btn-secondary" data-open-pdf="${esc(p.path)}" data-pdf-title="${esc(p.name)}">📄 ${esc(p.name)}</button>`).join("")}
         </div>
       `;
@@ -1004,6 +1004,20 @@
         title: "Vector Addition & Scalar Multiplication Animator",
         action: () => {
           switchTab("animator");
+        },
+      });
+    }
+
+    if (
+      "vector operations ops simulator higgsfield akanksha gaur scaler academy priyanshi sinha credits".includes(q)
+    ) {
+      hits.push({
+        kind: "Simulator & Credits",
+        title: "Vector Operations Simulator & Instructors Credits",
+        action: () => {
+          switchTab("overview");
+          const el = document.getElementById("creditsSection");
+          if (el) el.scrollIntoView({ behavior: "smooth" });
         },
       });
     }

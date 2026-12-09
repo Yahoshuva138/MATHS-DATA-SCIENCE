@@ -34,8 +34,18 @@ Coursework, lecture decks, study notes, Jupyter notebooks, lab materials, Python
 
 - [`notebooks/`](./notebooks) — Study notebooks covering vectors & combinations, matrices/determinants/inverses, and dot product/cosine similarity/projections.
 - [`vector_animations.html`](./vector_animations.html) — Interactive 60fps HTML5 canvas animator for vector addition and scalar multiplication (also embedded in the course portal).
+- [Vector Operations Simulator](https://vector-ops-simulator.higgsfield.app/) — External interactive vector operations web simulator.
 - [`python/`](./python) — 7 standalone NumPy scripts, visualization generator, and [`python/README.md`](./python/README.md).
 - [`programs/`](./programs) — Annotated program folders with execution flow diagrams (`01_vectors_and_combinations` through `07_hyperplane_linear_classifier`).
 - [`images/`](./images) — High-resolution analytical plots for vector combinations, NumPy vs Python benchmarks, cosine similarity, projections, and hyperplanes.
 - [`frames/`](./frames) & [`vector/`](./vector) — Step-by-step diagrams and classroom scratch scripts.
 - [`videos/`](./videos) — 30 topic explainer bundles with stills, contact sheets, `.srt`/`.vtt` transcripts, chapter markers, cover images, and `report.json` metadata (large `.mp4` binaries in `videos/` and full class recordings are excluded via `.gitignore`).
+
+---
+
+## Instructors & Credits
+
+- **Akanksha Gaur** (`akanksha.gaur@scaler.com`) — Instructor, **Scaler Academy** (*Class 1: Vectors — Geometry and Data*).
+- **Dr. Priyanshi Sinha** — Instructor, **Scaler School of Technology** (*Linear Algebra Sessions 1–8*, Labs 1–2, Assignment 1).
+- **Interactive Tools**: [Vector Operations Simulator](https://vector-ops-simulator.higgsfield.app/), [`vector_animations.html`](./vector_animations.html), and visual explainers (`explainroo.com`).
+- **Repository & Portal**: Maintained by **Yahoshuva** (`Yahoshuva138`, B.Tech AIML · Year 1, Term 2).
