@@ -107,6 +107,14 @@ def slug_to_title(slug: str) -> str:
     return body.replace("-", " ").replace("neq", "!= ").replace("eq", "=").title()
 
 
+def read_html_title(html_path: Path) -> str:
+    txt = html_path.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"<title>(.*?)</title>", txt, re.I | re.S)
+    if m:
+        return re.sub(r"\s+", " ", m.group(1)).strip()
+    return html_path.stem.replace("_", " ").title()
+
+
 def build_classes() -> list[dict]:
     dirs = [d for d in ROOT.iterdir() if d.is_dir() and d.name.startswith("Class ")]
     items = []
@@ -115,6 +123,17 @@ def build_classes() -> list[dict]:
         pdfs = [
             {"name": p.name, "path": rel_url(p), "sizeBytes": p.stat().st_size}
             for p in sorted(d.glob("*.pdf"))
+        ]
+        html_demos = [
+            {
+                "id": f"class-{num}-{p.stem}",
+                "classNumber": num,
+                "name": p.name,
+                "title": read_html_title(p),
+                "path": rel_url(p),
+                "sizeBytes": p.stat().st_size,
+            }
+            for p in sorted(d.glob("*.html"))
         ]
         docs = []
         for key, label, fname in DOC_ORDER:
@@ -139,7 +158,7 @@ def build_classes() -> list[dict]:
             if mp4s
             else None
         )
-        has_content = bool(pdfs or docs or summary_video)
+        has_content = bool(pdfs or html_demos or docs or summary_video)
         items.append(
             {
                 "id": f"class-{num}",
@@ -150,6 +169,7 @@ def build_classes() -> list[dict]:
                 "folderPath": rel_url(d),
                 "status": "available" if has_content else "upcoming",
                 "pdfs": pdfs,
+                "htmlDemos": html_demos,
                 "docs": docs,
                 "summaryVideo": summary_video,
             }
@@ -404,7 +424,21 @@ def build_videos() -> list[dict]:
 
 
 def main() -> None:
-    anim_file = ROOT / "vector_animations.html"
+    classes = build_classes()
+    animations = [demo for cls in classes for demo in cls.get("htmlDemos", [])]
+    root_anim = ROOT / "vector_animations.html"
+    if root_anim.is_file():
+        animations.append(
+            {
+                "id": "root-vector-animations",
+                "classNumber": 1,
+                "name": root_anim.name,
+                "title": read_html_title(root_anim),
+                "path": rel_url(root_anim),
+                "sizeBytes": root_anim.stat().st_size,
+            }
+        )
+
     payload = {
         "repo": {
             "name": "MATHS-DATA-SCIENCE",
@@ -413,8 +447,8 @@ def main() -> None:
             "title": "Mathematics for Data Science — Term 2",
             "subtitle": "B.Tech AIML · Year 1, Term 2 · Scaler School of Technology",
         },
-        "animatorPath": rel_url(anim_file) if anim_file.is_file() else None,
-        "classes": build_classes(),
+        "animations": animations,
+        "classes": classes,
         "labs": build_labs(),
         "assignments": build_assignments(),
         "notebooks": build_notebooks(),

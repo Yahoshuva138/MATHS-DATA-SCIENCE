@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vector Addition & Scalar Multiplication Animations</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    canvas {
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+
+  <!-- Main Application Container -->
+  <main class="w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden flex flex-col">
+    
+    <!-- Header Section -->
+    <header class="px-6 py-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-gradient-to-r from-slate-50 to-white">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          Vectors: Visual Animations
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Interactive 2D coordinate-plane demonstrations for <span class="font-mono-math font-semibold text-blue-600">u = (2, 1)</span> and <span class="font-mono-math font-semibold text-orange-500">v = (1, 3)</span>
+        </p>
+      </div>
+      <div class="flex items-center gap-2 self-start sm:self-center">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/70">
+          <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+          60 FPS Canvas
+        </span>
+      </div>
+    </header>
+
+    <!-- Scene Selector Tabs -->
+    <nav aria-label="Animation Scenes" class="px-4 sm:px-6 pt-4 pb-2 bg-slate-50/60 border-b border-slate-100">
+      <div class="flex flex-wrap items-center justify-center gap-2" id="scene-buttons">
+        <button data-scene="add" class="scene-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-blue-600 text-white shadow-sm shadow-blue-600/25">
+          1. Addition: u + v
+        </button>
+        <button data-scene="double" class="scene-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/80">
+          2. Double: 2u (c = 2)
+        </button>
+        <button data-scene="half" class="scene-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/80">
+          3. Half: 0.5u (c = ½)
+        </button>
+        <button data-scene="neg" class="scene-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/80">
+          4. Negative: -u (c = -1)
+        </button>
+        <button data-scene="zero" class="scene-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/80">
+          5. Zero: 0u (c = 0)
+        </button>
+      </div>
+    </nav>
+
+    <!-- Responsive Canvas Stage -->
+    <div class="relative w-full bg-white flex items-center justify-center p-3 sm:p-5">
+      <div id="canvas-wrapper" class="relative w-full aspect-[16/11] max-h-[480px] rounded-xl border border-slate-200/90 bg-white shadow-inner overflow-hidden">
+        <canvas id="grid" class="block w-full h-full"></canvas>
+        
+        <!-- Top-Right Legend Overlay -->
+        <div id="legend-overlay" class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm border border-slate-200/80 rounded-xl px-3 py-2 text-xs shadow-sm pointer-events-none flex flex-col gap-1.5">
+          <!-- Populated dynamically per scene -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Caption & Playback Control Bar -->
+    <footer class="px-5 py-4 bg-slate-50 border-t border-slate-200/70 flex flex-col md:flex-row items-center justify-between gap-4">
+      
+      <!-- Dynamic Equation & Explanation Caption -->
+      <div class="flex items-center gap-3 text-center md:text-left">
+        <div id="caption-badge" class="hidden sm:flex items-center justify-center w-9 h-9 rounded-xl bg-blue-100 text-blue-700 font-mono-math font-bold text-sm shrink-0">
+          u+v
+        </div>
+        <div>
+          <div id="caption-title" class="text-sm sm:text-base font-bold text-slate-900">
+            Addition: u + v = (3, 4)
+          </div>
+          <div id="caption-sub" class="text-xs sm:text-sm text-slate-600">
+            Place tail of <span class="font-mono-math font-semibold text-orange-600">v = (1, 3)</span> at tip of <span class="font-mono-math font-semibold text-blue-600">u = (2, 1)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playback Controls: Replay, Play/Pause, Speed -->
+      <div class="flex flex-wrap items-center justify-center gap-2 shrink-0">
+        <!-- Replay Button -->
+        <button id="btn-replay" title="Replay Animation" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 active:scale-95 border border-slate-200 shadow-sm transition">
+          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Replay
+        </button>
+
+        <!-- Play / Pause Button -->
+        <button id="btn-playpause" title="Play or Pause Animation" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 active:scale-95 shadow-sm transition min-w-[96px] justify-center">
+          <svg id="icon-pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/>
+          </svg>
+          <svg id="icon-play" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <span id="text-playpause">Pause</span>
+        </button>
+
+        <!-- Speed Selector Pill -->
+        <div class="inline-flex items-center bg-slate-200/80 p-1 rounded-xl border border-slate-200" role="group" aria-label="Playback Speed">
+          <button data-speed="0.5" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">0.5x</button>
+          <button data-speed="1" class="speed-btn active px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-blue-600 shadow-sm transition">1x</button>
+          <button data-speed="1.5" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">1.5x</button>
+        </div>
+      </div>
+
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * Vector Addition & Scalar Multiplication Interactive Canvas Engine
+     * Renders crisp 60fps coordinate grid animations with smooth easing,
+     * dynamic axis tick labels, glowing resultants, and non-overlapping badges.
+     */
+    const canvas = document.getElementById('grid');
+    const ctx = canvas.getContext('2d');
+    const wrapper = document.getElementById('canvas-wrapper');
+
+    // Animation & Playback State
+    let currentScene = 'add';
+    let isPlaying = true;
+    let playbackSpeed = 1.0;
+    let elapsedTime = 0; // Accumulated animation time in milliseconds
+    let lastFrameTime = performance.now();
+
+    // Base duration per animation cycle (ms)
+    const SCENE_DURATION = 3400;
+
+    // Scene Metadata for UI & Captions
+    const sceneConfig = {
+      add: {
+        badge: 'u + v',
+        badgeClass: 'bg-emerald-100 text-emerald-700',
+        title: 'Addition: u + v = (3, 4)',
+        sub: 'Tip-to-tail: Slide v = (1, 3) to the tip of u = (2, 1) → Resultant = (3, 4)',
+        legend: [
+          { color: '#2563eb', text: 'u = (2, 1)' },
+          { color: '#f97316', text: 'v = (1, 3)' },
+          { color: '#16a34a', text: 'u + v = (3, 4)' }
+        ]
+      },
+      double: {
+        badge: '2u',
+        badgeClass: 'bg-blue-100 text-blue-700',
+        title: 'Double (c = 2): 2u = (4, 2)',
+        sub: 'Multiplies magnitude by 2 while preserving the exact same direction',
+        legend: [
+          { color: '#94a3b8', text: 'Original u = (2, 1)', dashed: true },
+          { color: '#2563eb', text: 'Scaled 2u = (4, 2)' }
+        ]
+      },
+      half: {
+        badge: '0.5u',
+        badgeClass: 'bg-indigo-100 text-indigo-700',
+        title: 'Half (c = ½): 0.5u = (1, 0.5)',
+        sub: 'Contracts magnitude to half length while keeping the same direction',
+        legend: [
+          { color: '#94a3b8', text: 'Original u = (2, 1)', dashed: true },
+          { color: '#4f46e5', text: 'Scaled 0.5u = (1, 0.5)' }
+        ]
+      },
+      neg: {
+        badge: '-u',
+        badgeClass: 'bg-red-100 text-red-700',
+        title: 'Negative (c = -1): -u = (-2, -1)',
+        sub: 'Flips 180° through the origin into Quadrant III with equal length',
+        legend: [
+          { color: '#94a3b8', text: 'Original u = (2, 1)', dashed: true },
+          { color: '#dc2626', text: 'Opposite -u = (-2, -1)' }
+        ]
+      },
+      zero: {
+        badge: '0u',
+        badgeClass: 'bg-emerald-100 text-emerald-700',
+        title: 'Zero (c = 0): 0u = (0, 0)',
+        sub: 'Collapses both components inward to the origin (zero vector, length = 0)',
+        legend: [
+          { color: '#94a3b8', text: 'Original u = (2, 1)', dashed: true },
+          { color: '#16a34a', text: 'Zero vector 0u = (0, 0)' }
+        ]
+      }
+    };
+
+    // Dynamic Viewport Metrics (updated on resize)
+    let viewWidth = 640;
+    let viewHeight = 440;
+    let scale = 52;
+    let origin = { x: 160, y: 340 };
+
+    /**
+     * Adjusts canvas resolution for Retina/High-DPI screens and computes
+     * optimal grid scale and origin placement for the active scene.
+     */
+    function updateCanvasMetrics() {
+      const rect = wrapper.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      viewWidth = rect.width;
+      viewHeight = rect.height;
+
+      canvas.width = Math.round(viewWidth * dpr);
+      canvas.height = Math.round(viewHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (currentScene === 'neg') {
+        // Centered 4-quadrant view for negative scalar (-2, -1) to (2, 1)
+        scale = Math.min(viewWidth / 7.2, viewHeight / 5.4);
+        origin = {
+          x: Math.round(viewWidth * 0.5),
+          y: Math.round(viewHeight * 0.5)
+        };
+      } else {
+        // Quadrant I focused view showing (0,0) to (5,5) clearly
+        scale = Math.min(viewWidth / 7.0, viewHeight / 6.0);
+        origin = {
+          x: Math.round(viewWidth * 0.22),
+          y: Math.round(viewHeight * 0.80)
+        };
+      }
+    }
+
+    /**
+     * Smooth cubic ease-in-out helper
+     */
+    function easeInOutCubic(t) {
+      return t < 0.5
+        ? 4 * t * t * t
+        : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    /**
+     * Draws the Cartesian coordinate grid, major axes, and crisp integer tick labels.
+     */
+    function drawGrid() {
+      ctx.clearRect(0, 0, viewWidth, viewHeight);
+
+      // Subtle background fill
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, viewWidth, viewHeight);
+
+      // Determine visible grid coordinate range
+      const minX = Math.floor(-origin.x / scale) - 1;
+      const maxX = Math.ceil((viewWidth - origin.x) / scale) + 1;
+      const minY = Math.floor((origin.y - viewHeight) / scale) - 1;
+      const maxY = Math.ceil(origin.y / scale) + 1;
+
+      // Minor grid lines
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let gx = minX; gx <= maxX; gx++) {
+        const px = origin.x + gx * scale;
+        ctx.beginPath();
+        ctx.moveTo(px, 0);
+        ctx.lineTo(px, viewHeight);
+        ctx.stroke();
+      }
+      for (let gy = minY; gy <= maxY; gy++) {
+        const py = origin.y - gy * scale;
+        ctx.beginPath();
+        ctx.moveTo(0, py);
+        ctx.lineTo(viewWidth, py);
+        ctx.stroke();
+      }
+
+      // Main X and Y Axes
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2;
+      // X-axis
+      ctx.beginPath();
+      ctx.moveTo(0, origin.y);
+      ctx.lineTo(viewWidth, origin.y);
+      ctx.stroke();
+      // Y-axis
+      ctx.beginPath();
+      ctx.moveTo(origin.x, 0);
+      ctx.lineTo(origin.x, viewHeight);
+      ctx.stroke();
+
+      // Axis arrows & labels (x, y)
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 12px "Inter", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText('x', viewWidth - 10, origin.y - 6);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('y', origin.x + 8, 8);
+
+      // Axis Tick Marks and Numbers
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#64748b';
+
+      // X-axis ticks
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (let gx = minX; gx <= maxX; gx++) {
+        if (gx === 0) continue;
+        const px = origin.x + gx * scale;
+        if (px < 16 || px > viewWidth - 16) continue;
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(px, origin.y - 4);
+        ctx.lineTo(px, origin.y + 4);
+        ctx.stroke();
+        ctx.fillText(gx.toString(), px, origin.y + 7);
+      }
+
+      // Y-axis ticks
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let gy = minY; gy <= maxY; gy++) {
+        if (gy === 0) continue;
+        const py = origin.y - gy * scale;
+        if (py < 16 || py > viewHeight - 16) continue;
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(origin.x - 4, py);
+        ctx.lineTo(origin.x + 4, py);
+        ctx.stroke();
+        ctx.fillText(gy.toString(), origin.x - 8, py);
+      }
+
+      // Origin label (0,0)
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('0', origin.x - 7, origin.y + 6);
+    }
+
+    /**
+     * Renders a pill-shaped label badge near a vector point with automatic edge clamping
+     * and configurable offset directions so text never overlaps vector lines.
+     */
+    function drawLabelBadge(text, px, py, color, offset = { dx: 12, dy: -14 }) {
+      if (!text) return;
+      ctx.save();
+      ctx.font = '600 13px "JetBrains Mono", monospace';
+      const metrics = ctx.measureText(text);
+      const padX = 9;
+      const padY = 5;
+      const boxW = metrics.width + padX * 2;
+      const boxH = 24;
+
+      let bx = px + offset.dx;
+      let by = py + offset.dy - boxH / 2;
+
+      // Keep badge comfortably inside canvas bounds
+      bx = Math.max(10, Math.min(viewWidth - boxW - 10, bx));
+      by = Math.max(10, Math.min(viewHeight - boxH - 10, by));
+
+      // Pill background with subtle border & shadow
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.08)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 2;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+      ctx.beginPath();
+      ctx.roundRect(bx, by, boxW, boxH, 8);
+      ctx.fill();
+
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Label text
+      ctx.fillStyle = color;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, bx + padX, by + boxH / 2 + 0.5);
+      ctx.restore();
+    }
+
+    /**
+     * Draws a vector arrow from (x1, y1) to (x2, y2) in grid coordinates.
+     * Supports dashed ghost outlines, subtle glow effects, and zero-length point rendering.
+     */
+    function drawArrow(x1, y1, x2, y2, options = {}) {
+      const {
+        color = '#2563eb',
+        label = '',
+        dashed = false,
+        glow = false,
+        lineWidth = 4,
+        labelOffset = { dx: 12, dy: -14 },
+        drawZeroDot = true
+      } = options;
+
+      const px1 = origin.x + x1 * scale;
+      const py1 = origin.y - y1 * scale;
+      const px2 = origin.x + x2 * scale;
+      const py2 = origin.y - y2 * scale;
+
+      const dist = Math.hypot(px2 - px1, py2 - py1);
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = lineWidth;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (glow) {
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 14;
+      }
+
+      if (dist > 4) {
+        if (dashed) {
+          ctx.setLineDash([6, 6]);
+        }
+
+        const angle = Math.atan2(py2 - py1, px2 - px1);
+        const headLen = Math.min(14, dist * 0.45);
+        const headAngle = 0.42;
+
+        // Shorten line slightly so it meets the base of the arrowhead cleanly
+        const lineEndX = px2 - (headLen * 0.72) * Math.cos(angle);
+        const lineEndY = py2 - (headLen * 0.72) * Math.sin(angle);
+
+        ctx.beginPath();
+        ctx.moveTo(px1, py1);
+        ctx.lineTo(lineEndX, lineEndY);
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+
+        // Solid triangular arrowhead
+        ctx.beginPath();
+        ctx.moveTo(px2, py2);
+        ctx.lineTo(
+          px2 - headLen * Math.cos(angle - headAngle),
+          py2 - headLen * Math.sin(angle - headAngle)
+        );
+        ctx.lineTo(
+          px2 - headLen * Math.cos(angle + headAngle),
+          py2 - headLen * Math.sin(angle + headAngle)
+        );
+        ctx.closePath();
+        ctx.fill();
+      } else if (drawZeroDot) {
+        // Glowing point at origin when vector collapses to (0, 0)
+        ctx.beginPath();
+        ctx.arc(px1, py1, 7.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      ctx.restore();
+
+      if (label) {
+        drawLabelBadge(label, px2, py2, color, labelOffset);
+      }
+    }
+
+    /**
+     * Renders the current frame of the active animation scene based on normalized progress t in [0, 1].
+     */
+    function renderScene(t) {
+      drawGrid();
+
+      if (currentScene === 'add') {
+        // Phase 1 (0.0 -> 0.22): Draw u = (2, 1) and v = (1, 3) from origin
+        const intro = easeInOutCubic(Math.min(t / 0.22, 1));
+
+        // Phase 2 (0.26 -> 0.64): Glide v smoothly so its tail snaps onto tip of u at (2, 1)
+        const slideRaw = Math.max(0, Math.min((t - 0.26) / 0.38, 1));
+        const slide = easeInOutCubic(slideRaw);
+
+        // Phase 3 (0.68 -> 1.0): Shoot green resultant u + v from (0, 0) to (3, 4)
+        const resRaw = Math.max(0, Math.min((t - 0.68) / 0.32, 1));
+        const res = easeInOutCubic(resRaw);
+
+        // Faint dashed guide showing original position of v once it slides
+        if (slide > 0.05) {
+          drawArrow(0, 0, 1, 3, {
+            color: '#fed7aa',
+            dashed: true,
+            lineWidth: 2.5,
+            drawZeroDot: false
+          });
+        }
+
+        // Draw u = (2, 1)
+        drawArrow(0, 0, 2 * intro, 1 * intro, {
+          color: '#2563eb',
+          label: intro > 0.85 ? 'u = (2, 1)' : '',
+          labelOffset: { dx: 12, dy: 14 },
+          drawZeroDot: false
+        });
+
+        // Draw sliding v = (1, 3)
+        const shiftX = 2 * slide;
+        const shiftY = 1 * slide;
+        drawArrow(shiftX, shiftY, shiftX + 1 * intro, shiftY + 3 * intro, {
+          color: '#f97316',
+          label: intro > 0.85 ? 'v = (1, 3)' : '',
+          labelOffset: slide > 0.5 ? { dx: 14, dy: -6 } : { dx: -88, dy: -12 },
+          drawZeroDot: false
+        });
+
+        // Draw resultant u + v = (3, 4)
+        if (resRaw > 0) {
+          const isComplete = res > 0.92;
+          drawArrow(0, 0, 3 * res, 4 * res, {
+            color: '#16a34a',
+            glow: isComplete,
+            lineWidth: 4.5,
+            label: isComplete ? 'u + v = (3, 4)' : '',
+            labelOffset: { dx: -138, dy: -16 },
+            drawZeroDot: false
+          });
+        }
+
+      } else {
+        // Scalar Multiplication Scenes: double (2), half (0.5), neg (-1), zero (0)
+        const targetC = { double: 2, half: 0.5, neg: -1, zero: 0 }[currentScene];
+
+        // Phase 1 (0.0 -> 0.25): Establish u = (2, 1)
+        const intro = easeInOutCubic(Math.min(t / 0.25, 1));
+
+        // Phase 2 (0.30 -> 0.85): Smoothly scale from c = 1 to targetC
+        const scaleRaw = Math.max(0, Math.min((t - 0.30) / 0.55, 1));
+        const ease = easeInOutCubic(scaleRaw);
+        const c = 1 + (targetC - 1) * ease;
+
+        // Draw dashed ghost outline of original u = (2, 1)
+        drawArrow(0, 0, 2 * intro, 1 * intro, {
+          color: '#94a3b8',
+          dashed: true,
+          lineWidth: 3,
+          label: intro > 0.85 ? 'u = (2, 1)' : '',
+          labelOffset: currentScene === 'half' ? { dx: 12, dy: 14 } : { dx: 12, dy: -18 },
+          drawZeroDot: false
+        });
+
+        // Determine active vector color & label formatting
+        const colorMap = {
+          double: '#2563eb',
+          half: '#4f46e5',
+          neg: '#dc2626',
+          zero: '#16a34a'
+        };
+        const prefixMap = {
+          double: '2u',
+          half: '0.5u',
+          neg: '-u',
+          zero: '0u'
+        };
+
+        const activeColor = colorMap[currentScene];
+        const isDone = scaleRaw > 0.95;
+
+        // Format coordinates cleanly (avoid "-0.0")
+        const curX = Math.abs(2 * c) < 0.01 ? 0 : 2 * c;
+        const curY = Math.abs(1 * c) < 0.01 ? 0 : 1 * c;
+        const fmtX = Number.isInteger(curX) ? curX.toString() : curX.toFixed(1);
+        const fmtY = Number.isInteger(curY) ? curY.toString() : curY.toFixed(1);
+
+        let badgeText = '';
+        if (scaleRaw > 0.02) {
+          badgeText = `${prefixMap[currentScene]} = (${fmtX}, ${fmtY})`;
+        }
+
+        // Custom label placement so it never overlaps the ghost label
+        let offset = { dx: 14, dy: 16 };
+        if (currentScene === 'half') offset = { dx: 12, dy: -20 };
+        if (currentScene === 'neg') offset = { dx: -132, dy: 16 };
+        if (currentScene === 'zero') offset = { dx: 14, dy: 18 };
+
+        drawArrow(0, 0, 2 * intro * c, 1 * intro * c, {
+          color: activeColor,
+          glow: isDone,
+          lineWidth: 4.5,
+          label: badgeText,
+          labelOffset: offset,
+          drawZeroDot: true
+        });
+      }
+    }
+
+    /**
+     * Main 60fps requestAnimationFrame loop
+     */
+    function animate(now) {
+      const dt = now - lastFrameTime;
+      lastFrameTime = now;
+
+      if (isPlaying) {
+        elapsedTime = Math.min(elapsedTime + dt * playbackSpeed, SCENE_DURATION);
+      }
+
+      const progress = Math.min(elapsedTime / SCENE_DURATION, 1);
+      renderScene(progress);
+
+      // Automatically pause UI toggle state once the animation finishes
+      if (elapsedTime >= SCENE_DURATION && isPlaying) {
+        setPlayingState(false);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    /**
+     * Updates Play/Pause button icons and text
+     */
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      const iconPause = document.getElementById('icon-pause');
+      const iconPlay = document.getElementById('icon-play');
+      const textPlayPause = document.getElementById('text-playpause');
+
+      if (isPlaying) {
+        iconPause.classList.remove('hidden');
+        iconPlay.classList.add('hidden');
+        textPlayPause.textContent = 'Pause';
+      } else {
+        iconPause.classList.add('hidden');
+        iconPlay.classList.remove('hidden');
+        textPlayPause.textContent = 'Play';
+      }
+    }
+
+    /**
+     * Switches to the selected animation scene, updates captions/legend, and restarts playback
+     */
+    function selectScene(sceneKey) {
+      currentScene = sceneKey;
+      const config = sceneConfig[sceneKey];
+
+      // Update active tab styling
+      document.querySelectorAll('.scene-btn').forEach(btn => {
+        const active = btn.dataset.scene === sceneKey;
+        if (active) {
+          btn.className = 'scene-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-blue-600 text-white shadow-sm shadow-blue-600/25';
+        } else {
+          btn.className = 'scene-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/80';
+        }
+      });
+
+      // Update bottom caption & badge
+      const badgeEl = document.getElementById('caption-badge');
+      badgeEl.textContent = config.badge;
+      badgeEl.className = `hidden sm:flex items-center justify-center px-2.5 h-9 rounded-xl font-mono-math font-bold text-sm shrink-0 ${config.badgeClass}`;
+      document.getElementById('caption-title').textContent = config.title;
+      document.getElementById('caption-sub').textContent = config.sub;
+
+      // Update top-right canvas legend
+      const legendEl = document.getElementById('legend-overlay');
+      legendEl.innerHTML = config.legend.map(item => `
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-4 h-0.5 ${item.dashed ? 'border-t-2 border-dashed' : 'h-1 rounded-full'}" style="${item.dashed ? `border-color: ${item.color}` : `background-color: ${item.color}`}"></span>
+          <span class="font-mono-math font-medium text-slate-700">${item.text}</span>
+        </div>
+      `).join('');
+
+      updateCanvasMetrics();
+      elapsedTime = 0;
+      lastFrameTime = performance.now();
+      setPlayingState(true);
+    }
+
+    // Event Listeners: Scene Tabs
+    document.querySelectorAll('.scene-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectScene(btn.dataset.scene));
+    });
+
+    // Event Listener: Replay
+    document.getElementById('btn-replay').addEventListener('click', () => {
+      elapsedTime = 0;
+      lastFrameTime = performance.now();
+      setPlayingState(true);
+    });
+
+    // Event Listener: Play / Pause (auto-replays if already at end)
+    document.getElementById('btn-playpause').addEventListener('click', () => {
+      if (!isPlaying && elapsedTime >= SCENE_DURATION) {
+        elapsedTime = 0;
+      }
+      lastFrameTime = performance.now();
+      setPlayingState(!isPlaying);
+    });
+
+    // Event Listeners: Speed Controls
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playbackSpeed = parseFloat(btn.dataset.speed);
+        document.querySelectorAll('.speed-btn').forEach(b => {
+          b.className = 'speed-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        });
+        btn.className = 'speed-btn active px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-blue-600 shadow-sm transition';
+      });
+    });
+
+    // Responsive Resize Handling
+    window.addEventListener('resize', () => {
+      updateCanvasMetrics();
+      renderScene(Math.min(elapsedTime / SCENE_DURATION, 1));
+    });
+
+    // Initialize on load
+    window.addEventListener('load', () => {
+      selectScene('add');
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>

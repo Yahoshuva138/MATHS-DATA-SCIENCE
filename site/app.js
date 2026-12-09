@@ -12,6 +12,7 @@
     searchQuery: "",
     notesSelection: { type: "class", id: "class-1", docKey: "notes" },
     notebookIndex: 0,
+    animatorIndex: 0,
     codeSelection: { type: "program", index: 0, subTab: "readme" },
   };
 
@@ -496,9 +497,16 @@
           ? `<button class="btn btn-sm btn-primary" data-open-class-notes="${c.id}">📖 Study Pack (${c.docs.length} docs)</button>`
           : "";
 
-        const animBtn =
-          c.number === 1 && DATA.animatorPath
-            ? `<button class="btn btn-sm btn-secondary" data-jump-tab="animator">🎞 Vector Animator</button><a class="btn btn-sm btn-outline" href="https://vector-ops-simulator.higgsfield.app/" target="_blank" rel="noopener noreferrer">Vector Ops Simulator ↗</a>`
+        const animBtns = (c.htmlDemos || [])
+          .map(
+            (demo, idx) =>
+              `<button class="btn btn-sm btn-secondary" data-open-animator-id="${esc(demo.id)}">🎞 ${esc(demo.name.replace(".html", "").replace(/_/g, " "))}</button>`
+          )
+          .join("");
+
+        const simBtn =
+          c.number === 1
+            ? `<a class="btn btn-sm btn-outline" href="https://vector-ops-simulator.higgsfield.app/" target="_blank" rel="noopener noreferrer">Vector Ops Simulator ↗</a>`
             : "";
 
         return `
@@ -512,7 +520,8 @@
             </div>
             <div class="card-actions">
               ${notesBtn}
-              ${animBtn}
+              ${animBtns}
+              ${simBtn}
               ${pdfButtons || `<span class="muted">Materials will appear here after the session.</span>`}
             </div>
           </article>
@@ -618,13 +627,21 @@
       if (!cls) return;
       const activeDoc = cls.docs.find((d) => d.key === state.notesSelection.docKey) || cls.docs[0];
 
+      const clsAnimBtns = (cls.htmlDemos || [])
+        .map(
+          (demo) =>
+            `<button class="btn btn-sm btn-primary" data-open-animator-id="${esc(demo.id)}">🎞 ${esc(demo.name)}</button>`
+        )
+        .join("");
+
       headerEl.innerHTML = `
         <div>
           <h2>Class ${cls.number}: ${esc(cls.title)}</h2>
           <p class="muted">${esc(cls.date)} · ${esc(activeDoc.path)}</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          ${cls.number === 1 && DATA.animatorPath ? `<button class="btn btn-sm btn-primary" data-jump-tab="animator">🎞 Vector Animator</button><a class="btn btn-sm btn-outline" href="https://vector-ops-simulator.higgsfield.app/" target="_blank" rel="noopener noreferrer">Vector Ops Simulator ↗</a>` : ""}
+          ${clsAnimBtns}
+          ${cls.number === 1 ? `<a class="btn btn-sm btn-outline" href="https://vector-ops-simulator.higgsfield.app/" target="_blank" rel="noopener noreferrer">Vector Ops Simulator ↗</a>` : ""}
           ${cls.pdfs.map((p) => `<button class="btn btn-sm btn-secondary" data-open-pdf="${esc(p.path)}" data-pdf-title="${esc(p.name)}">📄 ${esc(p.name)}</button>`).join("")}
         </div>
       `;
@@ -995,18 +1012,19 @@
       }
     });
 
-    if (
-      DATA.animatorPath &&
-      "vector addition scalar multiplication animator animation interactive canvas".includes(q)
-    ) {
-      hits.push({
-        kind: "Interactive Animator",
-        title: "Vector Addition & Scalar Multiplication Animator",
-        action: () => {
-          switchTab("animator");
-        },
-      });
-    }
+    (DATA.animations || []).forEach((anim, idx) => {
+      if (`${anim.title} ${anim.name} ${anim.path} vector addition scalar multiplication interactive`.toLowerCase().includes(q)) {
+        hits.push({
+          kind: `Class ${anim.classNumber} Animation`,
+          title: `${anim.title} (${anim.name})`,
+          action: () => {
+            state.animatorIndex = idx;
+            switchTab("animator");
+            renderAnimator();
+          },
+        });
+      }
+    });
 
     if (
       "vector operations ops simulator higgsfield akanksha gaur scaler academy priyanshi sinha credits".includes(q)
@@ -1171,6 +1189,22 @@
       return;
     }
 
+    const openAnimBtn = e.target.closest("[data-open-animator-id]");
+    if (openAnimBtn) {
+      const idx = (DATA.animations || []).findIndex((a) => a.id === openAnimBtn.dataset.openAnimatorId);
+      if (idx !== -1) state.animatorIndex = idx;
+      switchTab("animator");
+      renderAnimator();
+      return;
+    }
+
+    const selAnimBtn = e.target.closest("[data-select-animator]");
+    if (selAnimBtn) {
+      state.animatorIndex = Number(selAnimBtn.dataset.selectAnimator);
+      renderAnimator();
+      return;
+    }
+
     const playVidBtn = e.target.closest("[data-play-video]");
     if (playVidBtn) {
       openVideoExplainerModal(playVidBtn.dataset.playVideo, { play: true, autoplay: true });
@@ -1207,11 +1241,38 @@
     }
   });
 
+  function renderAnimator() {
+    const anims = DATA.animations || [];
+    const switcher = document.getElementById("animatorSwitcher");
+    const frame = document.getElementById("animatorFrame");
+    const standalone = document.getElementById("animatorOpenStandalone");
+    const subtitle = document.getElementById("animatorSubtitle");
+    if (!anims.length || !switcher || !frame) return;
+
+    const active = anims[state.animatorIndex] || anims[0];
+    switcher.innerHTML = anims
+      .map(
+        (a, idx) =>
+          `<button class="pill ${idx === state.animatorIndex ? "active" : ""}" data-select-animator="${idx}">${esc(a.title)} (<code>${esc(a.name)}</code>)</button>`
+      )
+      .join("");
+
+    const url = toUrl(active.path);
+    if (frame.getAttribute("src") !== url) {
+      frame.setAttribute("src", url);
+    }
+    if (standalone) standalone.href = url;
+    if (subtitle) {
+      subtitle.innerHTML = `Playing <code>${esc(active.path)}</code> (${fmtBytes(active.sizeBytes)}) — switch cases, scrub timeline, or adjust speed.`;
+    }
+  }
+
   // Initial render
   renderOverview();
   renderNotes();
   renderNotebooks();
   renderCodeLab();
   renderGallery();
+  renderAnimator();
   renderVideos();
 })();

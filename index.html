@@ -138,7 +138,7 @@
           </p>
           <div class="card-actions">
             <a class="btn btn-sm btn-primary" href="https://vector-ops-simulator.higgsfield.app/" target="_blank" rel="noopener noreferrer">Open Vector Ops Simulator ↗</a>
-            <button class="btn btn-sm btn-secondary" data-jump-tab="animator">Local Vector Animator</button>
+            <button class="btn btn-sm btn-secondary" data-jump-tab="animator">Class 1 Vector Animators</button>
           </div>
         </article>
 
@@ -245,16 +245,17 @@
     <section id="tab-animator" class="tab-panel">
       <div class="section-header">
         <div>
-          <h3>Vector Addition &amp; Scalar Multiplication Animator</h3>
-          <p class="muted">Interactive 60fps geometric player from <code>vector_animations.html</code> — switch cases, scrub timeline, or adjust speed.</p>
+          <h3>Interactive Vector Animations</h3>
+          <p id="animatorSubtitle" class="muted">Switch between both Class 1 60fps geometric animators or launch the external simulator.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn btn-sm btn-primary" href="https://vector-ops-simulator.higgsfield.app/" target="_blank" rel="noopener noreferrer">Vector Ops Simulator ↗</a>
-          <a class="btn btn-sm btn-outline" href="vector_animations.html" target="_blank" rel="noopener">Open Standalone ↗</a>
+          <a id="animatorOpenStandalone" class="btn btn-sm btn-outline" href="#" target="_blank" rel="noopener">Open Standalone ↗</a>
         </div>
       </div>
+      <div id="animatorSwitcher" class="doc-subtabs"></div>
       <div class="animator-shell">
-        <iframe id="animatorFrame" class="animator-frame" src="vector_animations.html" title="Vector Addition and Scalar Multiplication Animator"></iframe>
+        <iframe id="animatorFrame" class="animator-frame" title="Interactive Vector Animation Player"></iframe>
       </div>
     </section>
 
