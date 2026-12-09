@@ -496,6 +496,11 @@
           ? `<button class="btn btn-sm btn-primary" data-open-class-notes="${c.id}">📖 Study Pack (${c.docs.length} docs)</button>`
           : "";
 
+        const animBtn =
+          c.number === 1 && DATA.animatorPath
+            ? `<button class="btn btn-sm btn-secondary" data-jump-tab="animator">🎞 Vector Animator</button>`
+            : "";
+
         return `
           <article class="card ${c.status === "upcoming" ? "upcoming" : ""}">
             <div class="card-top">
@@ -507,6 +512,7 @@
             </div>
             <div class="card-actions">
               ${notesBtn}
+              ${animBtn}
               ${pdfButtons || `<span class="muted">Materials will appear here after the session.</span>`}
             </div>
           </article>
@@ -618,6 +624,7 @@
           <p class="muted">${esc(cls.date)} · ${esc(activeDoc.path)}</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${cls.number === 1 && DATA.animatorPath ? `<button class="btn btn-sm btn-primary" data-jump-tab="animator">🎞 Vector Animator</button>` : ""}
           ${cls.pdfs.map((p) => `<button class="btn btn-sm btn-secondary" data-open-pdf="${esc(p.path)}" data-pdf-title="${esc(p.name)}">📄 ${esc(p.name)}</button>`).join("")}
         </div>
       `;
@@ -987,6 +994,19 @@
         });
       }
     });
+
+    if (
+      DATA.animatorPath &&
+      "vector addition scalar multiplication animator animation interactive canvas".includes(q)
+    ) {
+      hits.push({
+        kind: "Interactive Animator",
+        title: "Vector Addition & Scalar Multiplication Animator",
+        action: () => {
+          switchTab("animator");
+        },
+      });
+    }
 
     DATA.videos.forEach((v) => {
       if (`${v.title} ${v.slug} ${v.transcript}`.toLowerCase().includes(q)) {

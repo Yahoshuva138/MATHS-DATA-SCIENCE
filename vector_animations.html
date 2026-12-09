@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vectors: Addition & Scalar Multiplication Interactive Player</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --accent: #f97316;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .container {
+    max-width: 780px;
+    width: 100%;
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    padding: 24px;
+    border: 1px solid var(--border);
+  }
+  header {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  header h1 {
+    font-size: 1.45rem;
+    margin: 0 0 6px;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafc;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .tab-btn:hover { background: #e2e8f0; }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  }
+  .canvas-wrap {
+    display: flex;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  .transport {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .transport-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .ctrl-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--text);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .ctrl-btn.secondary {
+    background: #e2e8f0;
+    color: var(--text);
+  }
+  .scrubber {
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  select {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-weight: 600;
+    background: #fff;
+  }
+  .caption-box {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+  }
+  .caption-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+  .caption-desc {
+    font-size: 0.9rem;
+    color: #334155;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Vector Addition &amp; Scalar Multiplication Animator</h1>
+    <p>Interactive 60fps geometric visualizer — switch cases, scrub timeline, or adjust playback speed</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="selectScene('add', this)">1. Addition: u + v</button>
+    <button class="tab-btn" onclick="selectScene('double', this)">2. Double: 2u (c = 2)</button>
+    <button class="tab-btn" onclick="selectScene('half', this)">3. Half: 0.5u (c = 1/2)</button>
+    <button class="tab-btn" onclick="selectScene('neg', this)">4. Negative: -u (c = -1)</button>
+    <button class="tab-btn" onclick="selectScene('zero', this)">5. Zero: 0u (c = 0)</button>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="stage" width="720" height="440"></canvas>
+  </div>
+
+  <div class="transport">
+    <div class="transport-btns">
+      <button class="ctrl-btn" id="playPauseBtn" onclick="togglePlay()">Pause</button>
+      <button class="ctrl-btn secondary" onclick="replay()">Replay</button>
+    </div>
+    <div class="scrubber">
+      <input type="range" id="timeline" min="0" max="1" step="0.005" value="0" oninput="scrub(this.value)">
+    </div>
+    <div>
+      <label for="speed" style="font-size:0.85rem;font-weight:600;color:var(--muted);">Speed:</label>
+      <select id="speed" onchange="speed = parseFloat(this.value)">
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2.0x</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="caption-box" id="captionBox">
+    <div class="caption-title" id="capTitle">Vector Addition: u + v = (2, 1) + (1, 3) = (3, 4)</div>
+    <div class="caption-desc" id="capDesc">Slide the tail of v = (1, 3) to the tip of u = (2, 1). The green resultant arrow from the origin to (3, 4) shows the total displacement.</div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+const timeline = document.getElementById('timeline');
+const playPauseBtn = document.getElementById('playPauseBtn');
+
+const SCALE = 44;
+let scene = 'add';
+let progress = 0;
+let playing = true;
+let speed = 1.0;
+let lastFrame = performance.now();
+
+const scenes = {
+  add: {
+    origin: { x: 220, y: 340 },
+    color: '#16a34a',
+    title: 'Vector Addition: u + v = (2, 1) + (1, 3) = (3, 4)',
+    desc: 'Slide the tail of v = (1, 3) to the tip of u = (2, 1). The green resultant arrow from the origin to (3, 4) shows the total displacement.'
+  },
+  double: {
+    origin: { x: 220, y: 320 },
+    color: '#2563eb',
+    title: 'Scalar Multiplication — Case 1: Double (c = 2)',
+    desc: '2u = 2 × (2, 1) = (4, 2). Multiplying by 2 doubles the vector length while preserving its exact direction.'
+  },
+  half: {
+    origin: { x: 220, y: 320 },
+    color: '#0284c7',
+    title: 'Scalar Multiplication — Case 2: Half (c = 1/2)',
+    desc: '0.5u = 0.5 × (2, 1) = (1, 0.5). Multiplying by 1/2 shrinks the vector to half its original length in the same direction.'
+  },
+  neg: {
+    origin: { x: 360, y: 220 },
+    color: '#dc2626',
+    title: 'Scalar Multiplication — Case 3: Negative (c = -1)',
+    desc: '-u = -1 × (2, 1) = (-2, -1). A negative scalar flips the arrow 180° into the opposite direction while keeping the same length.'
+  },
+  zero: {
+    origin: { x: 260, y: 300 },
+    color: '#16a34a',
+    title: 'Scalar Multiplication — Case 4: Zero (c = 0)',
+    desc: '0u = 0 × (2, 1) = (0, 0). Multiplying by zero collapses the arrow completely into the zero vector at the origin (length = 0).'
+  }
+};
+
+function selectScene(key, btn) {
+  scene = key;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const info = scenes[key];
+  document.getElementById('capTitle').textContent = info.title;
+  document.getElementById('capDesc').textContent = info.desc;
+  document.getElementById('captionBox').style.borderLeftColor = info.color;
+  replay();
+}
+
+function togglePlay() {
+  playing = !playing;
+  playPauseBtn.textContent = playing ? 'Pause' : 'Play';
+  if (playing && progress >= 1) progress = 0;
+  lastFrame = performance.now();
+}
+
+function replay() {
+  progress = 0;
+  playing = true;
+  playPauseBtn.textContent = 'Pause';
+  lastFrame = performance.now();
+}
+
+function scrub(val) {
+  progress = parseFloat(val);
+  playing = false;
+  playPauseBtn.textContent = 'Play';
+}
+
+function drawGrid(origin) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1;
+
+  for (let x = origin.x % SCALE; x < canvas.width; x += SCALE) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+  }
+  for (let y = origin.y % SCALE; y < canvas.height; y += SCALE) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+  }
+
+  // Axes
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, origin.y); ctx.lineTo(canvas.width, origin.y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(origin.x, 0); ctx.lineTo(origin.x, canvas.height); ctx.stroke();
+
+  // Tick numbers
+  ctx.fillStyle = '#64748b';
+  ctx.font = '12px system-ui';
+  for (let i = -7; i <= 9; i++) {
+    if (i === 0) continue;
+    const gx = origin.x + i * SCALE;
+    if (gx > 15 && gx < canvas.width - 15) ctx.fillText(i, gx - 4, origin.y + 16);
+    const gy = origin.y - i * SCALE;
+    if (gy > 15 && gy < canvas.height - 15) ctx.fillText(i, origin.x - 18, gy + 4);
+  }
+  ctx.fillText('0', origin.x - 14, origin.y + 16);
+}
+
+function drawArrow(origin, x1, y1, x2, y2, color, label = '', dashed = false) {
+  const px1 = origin.x + x1 * SCALE;
+  const py1 = origin.y - y1 * SCALE;
+  const px2 = origin.x + x2 * SCALE;
+  const py2 = origin.y - y2 * SCALE;
+
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 4;
+  if (dashed) ctx.setLineDash([6, 6]);
+
+  ctx.beginPath();
+  ctx.moveTo(px1, py1);
+  ctx.lineTo(px2, py2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  const dist = Math.hypot(px2 - px1, py2 - py1);
+  if (dist > 5) {
+    const angle = Math.atan2(py2 - py1, px2 - px1);
+    ctx.beginPath();
+    ctx.moveTo(px2, py2);
+    ctx.lineTo(px2 - 13 * Math.cos(angle - 0.38), py2 - 13 * Math.sin(angle - 0.38));
+    ctx.lineTo(px2 - 13 * Math.cos(angle + 0.38), py2 - 13 * Math.sin(angle + 0.38));
+    ctx.closePath();
+    ctx.fill();
+  } else {
+    ctx.beginPath();
+    ctx.arc(px1, py1, 7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  if (label) {
+    ctx.font = 'bold 14px system-ui';
+    ctx.fillText(label, px2 + 10, py2 - 8);
+  }
+  ctx.restore();
+}
+
+function easeInOut(t) {
+  return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+}
+
+function render(now) {
+  const dt = (now - lastFrame) / 1000;
+  lastFrame = now;
+
+  if (playing) {
+    progress += (dt / 2.6) * speed;
+    if (progress >= 1) {
+      progress = 1;
+      playing = false;
+      playPauseBtn.textContent = 'Play';
+    }
+    timeline.value = progress;
+  }
+
+  const origin = scenes[scene].origin;
+  drawGrid(origin);
+  const ease = easeInOut(progress);
+
+  if (scene === 'add') {
+    drawArrow(origin, 0, 0, 2, 1, '#2563eb', 'u = (2, 1)');
+    const moveT = easeInOut(Math.min(progress / 0.65, 1));
+    const sx = 2 * moveT;
+    const sy = 1 * moveT;
+    drawArrow(origin, sx, sy, sx + 1, sy + 3, '#f97316', 'v = (1, 3)');
+    if (progress > 0.65) {
+      const resT = easeInOut((progress - 0.65) / 0.35);
+      drawArrow(origin, 0, 0, 3 * resT, 4 * resT, '#16a34a', resT > 0.85 ? 'u + v = (3, 4)' : '');
+    }
+  } else {
+    drawArrow(origin, 0, 0, 2, 1, '#94a3b8', 'u = (2, 1)', true);
+    const targetMap = { double: 2, half: 0.5, neg: -1, zero: 0 };
+    const nameMap = { double: '2u', half: '0.5u', neg: '-u', zero: '0u' };
+    const targetC = targetMap[scene];
+    const currC = 1 + (targetC - 1) * ease;
+    const cx = (2 * currC).toFixed(1);
+    const cy = (1 * currC).toFixed(1);
+    drawArrow(origin, 0, 0, 2 * currC, 1 * currC, scenes[scene].color, `${nameMap[scene]} = (${cx}, ${cy})`);
+  }
+
+  requestAnimationFrame(render);
+}
+
+requestAnimationFrame(render);
+</script>
+</body>
+</html>

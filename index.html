@@ -39,6 +39,7 @@
       <button class="tab-btn" data-tab="notebooks">Notebooks &amp; Labs</button>
       <button class="tab-btn" data-tab="codelab">Python Code Lab</button>
       <button class="tab-btn" data-tab="gallery">Visual Gallery</button>
+      <button class="tab-btn" data-tab="animator">Vector Animator</button>
       <button class="tab-btn" data-tab="explainers">Topic Explainers (30)</button>
     </nav>
   </header>
@@ -60,6 +61,7 @@
           <div class="hero-cta">
             <button class="btn btn-primary" data-jump-tab="notes">Open Notes Reader</button>
             <button class="btn btn-secondary" data-jump-tab="notebooks">Browse Labs &amp; Notebooks</button>
+            <button class="btn btn-secondary" data-jump-tab="animator">Vector Animator</button>
             <button class="btn btn-secondary" data-jump-tab="explainers">Explore 30 Topic Explainers</button>
           </div>
         </div>
@@ -169,7 +171,23 @@
       <div id="galleryFrames" class="gallery-grid"></div>
     </section>
 
-    <!-- TAB 6: TOPIC EXPLAINERS (30 VIDEOS) -->
+    <!-- TAB 6: INTERACTIVE VECTOR ANIMATOR -->
+    <section id="tab-animator" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h3>Vector Addition &amp; Scalar Multiplication Animator</h3>
+          <p class="muted">Interactive 60fps geometric player from `vector_animations.html` — switch cases, scrub timeline, or adjust speed.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-sm btn-outline" href="vector_animations.html" target="_blank" rel="noopener">Open Standalone ↗</a>
+        </div>
+      </div>
+      <div class="animator-shell">
+        <iframe id="animatorFrame" class="animator-frame" src="vector_animations.html" title="Vector Addition and Scalar Multiplication Animator"></iframe>
+      </div>
+    </section>
+
+    <!-- TAB 7: TOPIC EXPLAINERS (30 VIDEOS) -->
     <section id="tab-explainers" class="tab-panel">
       <div class="section-header">
         <div>

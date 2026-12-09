@@ -33,6 +33,7 @@ Coursework, lecture decks, study notes, Jupyter notebooks, lab materials, Python
 ### Code, Notebooks & Visual Resources
 
 - [`notebooks/`](./notebooks) — Study notebooks covering vectors & combinations, matrices/determinants/inverses, and dot product/cosine similarity/projections.
+- [`vector_animations.html`](./vector_animations.html) — Interactive 60fps HTML5 canvas animator for vector addition and scalar multiplication (also embedded in the course portal).
 - [`python/`](./python) — 7 standalone NumPy scripts, visualization generator, and [`python/README.md`](./python/README.md).
 - [`programs/`](./programs) — Annotated program folders with execution flow diagrams (`01_vectors_and_combinations` through `07_hyperplane_linear_classifier`).
 - [`images/`](./images) — High-resolution analytical plots for vector combinations, NumPy vs Python benchmarks, cosine similarity, projections, and hyperplanes.

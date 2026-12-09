@@ -404,6 +404,7 @@ def build_videos() -> list[dict]:
 
 
 def main() -> None:
+    anim_file = ROOT / "vector_animations.html"
     payload = {
         "repo": {
             "name": "MATHS-DATA-SCIENCE",
@@ -412,6 +413,7 @@ def main() -> None:
             "title": "Mathematics for Data Science — Term 2",
             "subtitle": "B.Tech AIML · Year 1, Term 2 · Scaler School of Technology",
         },
+        "animatorPath": rel_url(anim_file) if anim_file.is_file() else None,
         "classes": build_classes(),
         "labs": build_labs(),
         "assignments": build_assignments(),
