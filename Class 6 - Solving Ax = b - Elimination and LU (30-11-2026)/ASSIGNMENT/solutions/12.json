@@ -1,0 +1,61 @@
+{
+  "questionNumber": "12",
+  "title": "Reading the RREF",
+  "correctOptions": ["A", "C", "D"],
+  "conceptTags": [
+    "RREF",
+    "Pivot Columns",
+    "Free Variables",
+    "Matrix Rank",
+    "Null Space"
+  ],
+  "images": [],
+  "interactiveId": "q12-reading-rref",
+  "keyTakeaway": "In $R = \\text{rref}(A)$, the leading $1$s sit in columns $1$ and $3$ (so $\\text{rank}(A) = 2$ and pivots are columns $1, 3$). The remaining columns $2$ and $4$ are free variables ($x_2, x_4$), so $Ax = 0$ has infinitely many non-zero solutions.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "The free variables are x2 and x4.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Pivot cols = {1, 3} → Free cols = {2, 4} (x₂, x₄)",
+      "explanation": "Columns without pivots correspond to free variables ($x_2$ and $x_4$)."
+    },
+    {
+      "id": "B",
+      "statement": "R has a pivot in column 2.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Col 2 = [2, 0, 0]ᵀ = 2 × Col 1 → No pivot",
+      "explanation": "Row 1's leading 1 is in column 1, and column 2 is zero in rows 2 and 3, so column 2 has no pivot."
+    },
+    {
+      "id": "C",
+      "statement": "The rank of A is 2.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "2 pivots = 2 non-zero rows → rank(A) = 2",
+      "explanation": "Rank equals the number of pivots (equivalently, non-zero rows in RREF), which is 2."
+    },
+    {
+      "id": "D",
+      "statement": "The pivots are in columns 1 and 3.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Leading 1s at R[1,1] and R[2,3] → Cols 1 and 3",
+      "explanation": "The first non-zero entry (leading 1) of Row 1 is in Column 1, and of Row 2 is in Column 3."
+    },
+    {
+      "id": "E",
+      "statement": "Ax = 0 has only the zero solution.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "n - r = 4 - 2 = 2 free variables → ∞ solutions",
+      "explanation": "Because there are 2 free variables (x₂, x₄), x = [-2x₂ - 3x₄, x₂, -x₄, x₄]ᵀ gives non-zero solutions for any (x₂, x₄) ≠ (0, 0)."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\n\nA = np.array([[1, 2, 0, 3], [2, 4, 1, 7], [1, 2, 1, 4]])\nR = np.array([[1, 2, 0, 3], [0, 0, 1, 1], [0, 0, 0, 0]])\nprint('rank(A) =', np.linalg.matrix_rank(A))\n\nfor x2, x4 in [(1, -1), (1, -2)]:\n    x = np.array([-2*x2 - 3*x4, x2, -x4, x4])\n    print(f'x2={x2}, x4={x4} -> x={x.tolist()} | A@x={(A @ x).tolist()} | R@x={(R @ x).tolist()}')",
+    "expectedOutput": "rank(A) = 2\nx2=1, x4=-1 -> x=[1, 1, 1, -1] | A@x=[0, 0, 0] | R@x=[0, 0, 0]\nx2=1, x4=-2 -> x=[4, 1, 2, -2] | A@x=[0, 0, 0] | R@x=[0, 0, 0]"
+  }
+}

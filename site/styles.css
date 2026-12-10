@@ -1957,8 +1957,119 @@ button.chapter-pill.active {
   border: 1px solid var(--border);
 }
 
+/* RREF Table & Null-Space Generator (Q12) */
+.rref-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.rref-table th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: 7px;
+  text-align: center;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.rref-table th.col-pivot {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(37, 99, 235, 0.4);
+  color: var(--accent);
+}
+
+.rref-table th.col-free {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber);
+}
+
+.rref-table td {
+  text-align: center;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.rref-table td.cell-pivot {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.rref-table td.cell-free {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+}
+
+.rref-table td.cell-bad {
+  background: var(--red-soft);
+  border-color: var(--red-border);
+  color: var(--red);
+}
+
+.rref-table td.cell-zero-row {
+  opacity: 0.55;
+}
+
+.rref-row-tag {
+  font-size: 0.72rem;
+  padding: 6px 8px !important;
+  color: var(--text-muted);
+}
+
+.null-gen-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.null-slider-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.null-slider-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.null-slider-card input[type="range"] {
+  width: 100%;
+  accent-color: #2563eb;
+}
+
+.null-out-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
 @media (max-width: 1120px) {
-  .exp-split-grid {
+  .exp-split-grid,
+  .null-gen-grid {
     grid-template-columns: 1fr;
   }
   .exp-flow-2step {

@@ -9,21 +9,32 @@
     presentationMode: false,
     showImagesDrawer: {},
     showCodeDrawer: {},
-    q01: {
-      activeExp: 1,
-      animTimer: null,
-      sandbox: ["A", "B", "C"],
-    },
+    activeExpByQ: { "01": 1, "12": 1 },
+    animTimer: null,
+    q01Sandbox: ["A", "B", "C"],
+    q12Null: { x2: 1, x4: -1 },
   };
 
   const SANDBOX_MATRICES = {
-    A: { name: "A", rows: 3, cols: 2, cls: "blue" },
-    B: { name: "B", rows: 2, cols: 4, cls: "teal" },
-    C: { name: "C", rows: 4, cols: 3, cls: "green" },
-    AT: { name: "Aᵀ", rows: 2, cols: 3, cls: "blue" },
-    BT: { name: "Bᵀ", rows: 4, cols: 2, cls: "teal" },
-    CT: { name: "Cᵀ", rows: 3, cols: 4, cls: "green" },
+    A: { name: "A", rows: 3, cols: 2 },
+    B: { name: "B", rows: 2, cols: 4 },
+    C: { name: "C", rows: 4, cols: 3 },
+    AT: { name: "Aᵀ", rows: 2, cols: 3 },
+    BT: { name: "Bᵀ", rows: 4, cols: 2 },
+    CT: { name: "Cᵀ", rows: 3, cols: 4 },
   };
+
+  const Q12_RREF = [
+    [1, 2, 0, 3],
+    [0, 0, 1, 1],
+    [0, 0, 0, 0],
+  ];
+
+  const Q12_A = [
+    [1, 2, 0, 3],
+    [2, 4, 1, 7],
+    [1, 2, 1, 4],
+  ];
 
   function loadProgress() {
     try {
@@ -65,54 +76,25 @@
   }
 
   function stopExpAnimation() {
-    if (uiState.q01.animTimer) {
-      clearTimeout(uiState.q01.animTimer);
-      uiState.q01.animTimer = null;
+    if (uiState.animTimer) {
+      clearTimeout(uiState.animTimer);
+      uiState.animTimer = null;
     }
     const btn = document.getElementById("animateExpBtn");
     const lbl = document.getElementById("animateExpLabel");
     if (btn) btn.classList.remove("playing");
     if (lbl) lbl.textContent = "Animate Step-by-Step";
-
     document.querySelectorAll("#expSlideCanvas .stage-dimmed, #expSlideCanvas .stage-focused").forEach((el) => {
       el.classList.remove("stage-dimmed", "stage-focused");
     });
   }
 
-  function runExpAnimation() {
-    if (uiState.q01.animTimer) {
+  function runExpAnimation(phases) {
+    if (uiState.animTimer) {
       stopExpAnimation();
       return;
     }
-    const exp = uiState.q01.activeExp;
-    const sequences = {
-      1: [
-        { label: "Step 1: AB", all: ["exp1-s1", "exp1-arr", "exp1-s2", "exp1-sum"], focus: ["exp1-s1"] },
-        { label: "Step 2: (AB)C", all: ["exp1-s1", "exp1-arr", "exp1-s2", "exp1-sum"], focus: ["exp1-arr", "exp1-s2"] },
-        { label: "Summary", all: ["exp1-s1", "exp1-arr", "exp1-s2", "exp1-sum"], focus: ["exp1-sum"] },
-      ],
-      2: [
-        { label: "Check C × B", all: ["exp2-diag", "exp2-sum"], focus: ["exp2-diag"] },
-        { label: "Why Undefined", all: ["exp2-diag", "exp2-sum"], focus: ["exp2-sum"] },
-      ],
-      3: [
-        { label: "Match 2 = 2", all: ["exp3-diag", "exp3-sum"], focus: ["exp3-diag"] },
-        { label: "Outer 3 × 4", all: ["exp3-diag", "exp3-sum"], focus: ["exp3-sum"] },
-      ],
-      4: [
-        { label: "Clash 4 ≠ 3", all: ["exp4-diag", "exp4-sum"], focus: ["exp4-diag"] },
-        { label: "Order Rule", all: ["exp4-diag", "exp4-sum"], focus: ["exp4-sum"] },
-      ],
-      5: [
-        { label: "Direct (AB)ᵀ", all: ["exp5-vA", "exp5-vB", "exp5-sum"], focus: ["exp5-vA"] },
-        { label: "Product BᵀAᵀ", all: ["exp5-vA", "exp5-vB", "exp5-sum"], focus: ["exp5-vB"] },
-        { label: "Reversal Proof", all: ["exp5-vA", "exp5-vB", "exp5-sum"], focus: ["exp5-sum"] },
-      ],
-    };
-
-    const phases = sequences[exp];
-    if (!phases) return;
-
+    if (!phases || !phases.length) return;
     const btn = document.getElementById("animateExpBtn");
     const lbl = document.getElementById("animateExpLabel");
     if (btn) btn.classList.add("playing");
@@ -132,11 +114,14 @@
         el.classList.add(p.focus.includes(id) ? "stage-focused" : "stage-dimmed");
       });
       idx += 1;
-      uiState.q01.animTimer = setTimeout(next, 1550);
+      uiState.animTimer = setTimeout(next, 1550);
     }
     next();
   }
 
+  // ==========================================================
+  // Q01: SHAPES AND ORDER
+  // ==========================================================
   function renderQ01ExpCanvas(expNum) {
     if (expNum === 1) {
       return `
@@ -202,7 +187,6 @@
         </div>
       `;
     }
-
     if (expNum === 2) {
       return `
         <div class="exp-slide-head">
@@ -237,7 +221,6 @@
         </div>
       `;
     }
-
     if (expNum === 3) {
       return `
         <div class="exp-slide-head">
@@ -275,7 +258,6 @@
         </div>
       `;
     }
-
     if (expNum === 4) {
       return `
         <div class="exp-slide-head">
@@ -310,7 +292,6 @@
         </div>
       `;
     }
-
     return `
       <div class="exp-slide-head">
         <span class="badge badge-available">EXP 5 • OPTION E IS TRUE ✓</span>
@@ -365,7 +346,7 @@
   }
 
   function evaluateQ01SandboxHtml() {
-    const [k1, k2, k3] = uiState.q01.sandbox;
+    const [k1, k2, k3] = uiState.q01Sandbox;
     const keys = k3 === "NONE" ? [k1, k2] : [k1, k2, k3];
     const mats = keys.map((k) => SANDBOX_MATRICES[k]);
     const [m1, m2] = mats;
@@ -378,7 +359,6 @@
         </div>
       `;
     }
-
     const midRows = m1.rows;
     const midCols = m2.cols;
     const midName = `${m1.name}${m2.name}`;
@@ -391,7 +371,6 @@
         </div>
       `;
     }
-
     const m3 = mats[2];
     if (midCols !== m3.rows) {
       return `
@@ -401,7 +380,6 @@
         </div>
       `;
     }
-
     return `
       <div class="sandbox-result ok">
         <div>(${m1.rows}×${m1.cols}) × (${m2.rows}×${m2.cols}) × (${m3.rows}×${m3.cols}) → (${midRows}×${midCols}) × (${m3.rows}×${m3.cols}) → <strong style="color:var(--coral)">${midName}${m3.name} (${midRows} × ${m3.cols})</strong></div>
@@ -410,10 +388,322 @@
     `;
   }
 
-  function renderQ01Workspace(activeQ, qProg) {
+  function renderQ01BottomSandbox() {
+    const matOpts = Object.entries(SANDBOX_MATRICES)
+      .map(([k, m]) => `<option value="${k}">${m.name} (${m.rows} × ${m.cols})</option>`)
+      .join("");
+    return `
+      <div class="sandbox-card">
+        <div class="sandbox-head">
+          <div>
+            <span class="panel-eyebrow">Interactive Matrix Sandbox</span>
+            <h4>Test Any Matrix Chain Combination</h4>
+          </div>
+          <div class="sandbox-controls">
+            <select id="sandboxM1" class="sandbox-select">${matOpts}</select>
+            <span>×</span>
+            <select id="sandboxM2" class="sandbox-select">${matOpts}</select>
+            <span>×</span>
+            <select id="sandboxM3" class="sandbox-select"><option value="NONE">— (None)</option>${matOpts}</select>
+          </div>
+        </div>
+        <div id="sandboxBody" class="sandbox-body">${evaluateQ01SandboxHtml()}</div>
+      </div>
+    `;
+  }
+
+  // ==========================================================
+  // Q12: READING THE RREF
+  // ==========================================================
+  function renderRrefTableHtml(opts = {}) {
+    const mode = opts.mode || "free"; // free | col2 | rank | pivots | null
+    const colHeaders = [
+      { label: "x₁ (Col 1)", tag: "PIVOT", cls: mode === "col2" ? "" : "col-pivot" },
+      { label: "x₂ (Col 2)", tag: "FREE", cls: mode === "col2" ? "col-pivot" : "col-free" },
+      { label: "x₃ (Col 3)", tag: "PIVOT", cls: mode === "col2" ? "" : "col-pivot" },
+      { label: "x₄ (Col 4)", tag: "FREE", cls: mode === "col2" ? "" : "col-free" },
+    ];
+    const rowStatuses = ["Non-Zero #1", "Non-Zero #2", "Zero Row"];
+
+    return `
+      <table class="rref-table">
+        <thead>
+          <tr>
+            ${colHeaders.map((h) => `<th class="${h.cls}">${h.label}<br/><small>${h.tag}</small></th>`).join("")}
+            <th>Row Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${Q12_RREF.map((row, r) => {
+            const isZeroRow = r === 2;
+            const cells = row
+              .map((val, c) => {
+                let cls = isZeroRow ? "cell-zero-row" : "";
+                if (mode === "free") {
+                  if ((r === 0 && c === 0) || (r === 1 && c === 2)) cls = "cell-pivot";
+                  else if (c === 1 || c === 3) cls = isZeroRow ? "cell-free cell-zero-row" : "cell-free";
+                } else if (mode === "col2") {
+                  if (c === 1) cls = r === 0 ? "cell-free" : "cell-bad";
+                  else if ((r === 0 && c === 0) || (r === 1 && c === 2)) cls = "cell-pivot";
+                } else if (mode === "pivots" || mode === "rank") {
+                  if ((r === 0 && c === 0) || (r === 1 && c === 2)) cls = "cell-pivot";
+                }
+                return `<td class="${cls}">${val}</td>`;
+              })
+              .join("");
+            const statusStyle =
+              mode === "rank"
+                ? isZeroRow
+                  ? 'style="color:var(--red)"'
+                  : 'style="color:var(--green);font-weight:700"'
+                : "";
+            return `<tr>${cells}<td class="rref-row-tag" ${statusStyle}>${rowStatuses[r]}</td></tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+
+  function renderQ12ExpCanvas(expNum) {
+    if (expNum === 1) {
+      return `
+        <div class="exp-slide-head">
+          <span class="badge badge-available">EXP 1 • OPTION A IS TRUE ✓</span>
+          <h4>Identifying Free Variables from RREF: x₂ and x₄</h4>
+          <p class="muted">Columns without pivots correspond to free variables that can take any real value.</p>
+        </div>
+
+        <div id="q12-exp1-tbl" class="exp-stage-box">
+          ${renderRrefTableHtml({ mode: "free" })}
+        </div>
+
+        <div id="q12-exp1-sum" class="exp-summary-card cream">
+          <div><strong>Summary:</strong> <code>Pivot Columns = {1, 3} → Free Variable Columns = {2, 4} (x₂ and x₄)</code></div>
+          <div>✓ Once <strong>x₂</strong> and <strong>x₄</strong> are chosen freely, pivot variables are uniquely fixed: <code>x₁ = -2x₂ - 3x₄</code> and <code>x₃ = -x₄</code>.</div>
+        </div>
+      `;
+    }
+    if (expNum === 2) {
+      return `
+        <div class="exp-slide-head">
+          <span class="badge badge-danger">EXP 2 • OPTION B IS FALSE ✕</span>
+          <h4>Checking Column 2 for a Pivot</h4>
+          <p class="muted">A pivot must be the <strong>first non-zero entry</strong> of its row.</p>
+        </div>
+
+        <div id="q12-exp2-tbl" class="exp-stage-box">
+          ${renderRrefTableHtml({ mode: "col2" })}
+        </div>
+
+        <div id="q12-exp2-sum" class="exp-summary-card rose">
+          <div><strong>Summary:</strong> <code>Col 2 = [2, 0, 0]ᵀ = 2 × Col 1</code></div>
+          <div>✕ Row 1 already has its leading pivot in <strong>Col 1</strong>, and Rows 2–3 have <code>0</code> in Col 2 — so <strong>Col 2 has no pivot</strong>.</div>
+        </div>
+      `;
+    }
+    if (expNum === 3) {
+      return `
+        <div class="exp-slide-head">
+          <span class="badge badge-available">EXP 3 • OPTION C IS TRUE ✓</span>
+          <h4>Computing Rank from RREF: rank(A) = 2</h4>
+          <p class="muted">Rank equals the number of non-zero rows (equivalently, number of pivots) in RREF.</p>
+        </div>
+
+        <div id="q12-exp3-tbl" class="exp-stage-box">
+          ${renderRrefTableHtml({ mode: "rank" })}
+        </div>
+
+        <div id="q12-exp3-sum" class="exp-summary-card cream">
+          <div><strong>Summary:</strong> <code>Non-zero rows = 2 (Row 1 and Row 2) · Zero rows = 1 (Row 3)</code></div>
+          <div>✓ Two pivots in RREF means <strong>rank(A) = 2</strong>.</div>
+        </div>
+      `;
+    }
+    if (expNum === 4) {
+      return `
+        <div class="exp-slide-head">
+          <span class="badge badge-available">EXP 4 • OPTION D IS TRUE ✓</span>
+          <h4>Locating the Pivot Columns: Columns 1 and 3</h4>
+          <p class="muted">Read left-to-right across each non-zero row to spot the leading 1s.</p>
+        </div>
+
+        <div id="q12-exp4-tbl" class="exp-stage-box">
+          ${renderRrefTableHtml({ mode: "pivots" })}
+        </div>
+
+        <div id="q12-exp4-sum" class="exp-summary-card cream">
+          <div><strong>Summary:</strong> <code>Row 1 leading 1 → Col 1 | Row 2 leading 1 → Col 3</code></div>
+          <div>✓ The pivot positions are <strong>(1, 1)</strong> and <strong>(2, 3)</strong>, so pivot columns are <strong>1 and 3</strong>.</div>
+        </div>
+      `;
+    }
+    return `
+      <div class="exp-slide-head">
+        <span class="badge badge-danger">EXP 5 • OPTION E IS FALSE ✕</span>
+        <h4>Solutions to Homogeneous System Ax = 0</h4>
+        <p class="muted"><code>n = 4</code> unknowns and <code>r = 2</code> pivots leave <code>n - r = 2</code> free parameters.</p>
+      </div>
+
+      <div id="q12-exp5-diag" class="exp-stage-box" style="display:flex;flex-direction:column;gap:10px;font-family:var(--font-mono);font-size:0.84rem">
+        <div class="sandbox-result ok" style="padding:10px 14px">
+          <div>Rx = 0 → x₁ + 2x₂ + 3x₄ = 0 &nbsp;and&nbsp; x₃ + x₄ = 0</div>
+        </div>
+        <div style="text-align:center;font-weight:700">
+          x = x₂ [-2, 1, 0, 0]ᵀ + x₄ [-3, 0, -1, 1]ᵀ
+        </div>
+      </div>
+
+      <div id="q12-exp5-sum" class="exp-summary-card rose">
+        <div><strong>Summary:</strong> <code>Nullity = 4 - 2 = 2 → Infinitely many non-zero solutions</code></div>
+        <div>✕ Setting <code>x₂ = 1, x₄ = -1</code> gives <code>x = [1, 1, 1, -1]ᵀ ≠ 0</code> with <code>Ax = 0</code>. Try the generator below!</div>
+      </div>
+    `;
+  }
+
+  function evaluateQ12NullOutputHtml() {
+    const x2 = uiState.q12Null.x2;
+    const x4 = uiState.q12Null.x4;
+    const x1 = -2 * x2 - 3 * x4;
+    const x3 = -x4;
+    const x = [x1, x2, x3, x4];
+    const ax = Q12_A.map((row) => row.reduce((acc, v, i) => acc + v * x[i], 0));
+    const isZeroVec = x.every((v) => v === 0);
+
+    return `
+      <div class="null-out-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong>GENERATED NULL-SPACE VECTOR X</strong>
+          <span class="badge ${isZeroVec ? "badge-info" : "badge-available"}">
+            ${isZeroVec ? "Trivial Zero Solution" : "✓ Non-Zero Solution in Null(A)!"}
+          </span>
+        </div>
+        <div>Pivot formulas: <code>x₁ = -2(${x2}) - 3(${x4}) = ${x1}</code> | <code>x₃ = -(${x4}) = ${x3}</code></div>
+        <div style="font-size:1rem;font-weight:800;color:var(--accent)">x = [${x.join(", ")}]ᵀ</div>
+        <div style="color:var(--green);font-weight:700">Verification A · x = [${ax.join(", ")}]ᵀ ✓ Exact Zero Vector!</div>
+      </div>
+    `;
+  }
+
+  function renderQ12BottomSandbox() {
+    const { x2, x4 } = uiState.q12Null;
+    return `
+      <div class="sandbox-card">
+        <div class="sandbox-head">
+          <div>
+            <span class="panel-eyebrow">Interactive Null-Space Generator</span>
+            <h4>Slide Free Variables x₂ and x₄ to Generate Solutions of Ax = 0</h4>
+          </div>
+          <div class="sandbox-controls">
+            <button type="button" class="btn btn-sm btn-secondary" id="q12PresetExampleBtn">Try Example (x₂ = 1, x₄ = -2)</button>
+            <button type="button" class="btn btn-sm btn-outline" id="q12ResetNullBtn">Reset (1, -1)</button>
+          </div>
+        </div>
+        <div class="sandbox-body">
+          <div class="null-gen-grid">
+            <div class="null-slider-card">
+              <div class="null-slider-row">
+                <span>Free Variable x₂ (Col 2)</span>
+                <span id="q12X2Val">${x2}</span>
+              </div>
+              <input type="range" min="-4" max="4" step="1" value="${x2}" id="q12SliderX2" />
+              <div class="null-slider-row" style="margin-top:6px">
+                <span>Free Variable x₄ (Col 4)</span>
+                <span id="q12X4Val">${x4}</span>
+              </div>
+              <input type="range" min="-4" max="4" step="1" value="${x4}" id="q12SliderX4" />
+            </div>
+            <div id="q12NullOutMount">${evaluateQ12NullOutputHtml()}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ==========================================================
+  // QUESTION SPECS REGISTRY
+  // ==========================================================
+  const SOLVED_SPECS = {
+    "01": {
+      expTabs: ["EXP 1 • ABC (3×3)", "EXP 2 • CB", "EXP 3 • AB (3×4)", "EXP 4 • BA", "EXP 5 • (AB)ᵀ"],
+      selectTrueLabel: "Select True (A, C, E)",
+      renderExpCanvas: renderQ01ExpCanvas,
+      renderBottomSandbox: renderQ01BottomSandbox,
+      afterRender: () => {
+        const s1El = document.getElementById("sandboxM1");
+        const s2El = document.getElementById("sandboxM2");
+        const s3El = document.getElementById("sandboxM3");
+        if (s1El) s1El.value = uiState.q01Sandbox[0];
+        if (s2El) s2El.value = uiState.q01Sandbox[1];
+        if (s3El) s3El.value = uiState.q01Sandbox[2];
+      },
+      animSequences: {
+        1: [
+          { label: "Step 1: AB", all: ["exp1-s1", "exp1-arr", "exp1-s2", "exp1-sum"], focus: ["exp1-s1"] },
+          { label: "Step 2: (AB)C", all: ["exp1-s1", "exp1-arr", "exp1-s2", "exp1-sum"], focus: ["exp1-arr", "exp1-s2"] },
+          { label: "Summary", all: ["exp1-s1", "exp1-arr", "exp1-s2", "exp1-sum"], focus: ["exp1-sum"] },
+        ],
+        2: [
+          { label: "Check C × B", all: ["exp2-diag", "exp2-sum"], focus: ["exp2-diag"] },
+          { label: "Why Undefined", all: ["exp2-diag", "exp2-sum"], focus: ["exp2-sum"] },
+        ],
+        3: [
+          { label: "Match 2 = 2", all: ["exp3-diag", "exp3-sum"], focus: ["exp3-diag"] },
+          { label: "Outer 3 × 4", all: ["exp3-diag", "exp3-sum"], focus: ["exp3-sum"] },
+        ],
+        4: [
+          { label: "Clash 4 ≠ 3", all: ["exp4-diag", "exp4-sum"], focus: ["exp4-diag"] },
+          { label: "Order Rule", all: ["exp4-diag", "exp4-sum"], focus: ["exp4-sum"] },
+        ],
+        5: [
+          { label: "Direct (AB)ᵀ", all: ["exp5-vA", "exp5-vB", "exp5-sum"], focus: ["exp5-vA"] },
+          { label: "Product BᵀAᵀ", all: ["exp5-vA", "exp5-vB", "exp5-sum"], focus: ["exp5-vB"] },
+          { label: "Reversal Proof", all: ["exp5-vA", "exp5-vB", "exp5-sum"], focus: ["exp5-sum"] },
+        ],
+      },
+      verifySuccessMsg:
+        "<strong>✓ Exact Match (3/3):</strong> <code>ABC (3×3)</code>, <code>AB (3×4)</code>, and <code>(AB)ᵀ = BᵀAᵀ (4×3)</code> are valid; <code>CB</code> and <code>BA</code> fail inner-dimension checks.",
+      verifyWarnMsg:
+        "<strong>Check EXP 1–5 on the right:</strong> Click <code>EXP 2</code> and <code>EXP 4</code> to inspect why <code>CB</code> (3 ≠ 2) and <code>BA</code> (4 ≠ 3) are undefined.",
+    },
+    "12": {
+      expTabs: ["EXP 1 • Free Vars", "EXP 2 • Col 2", "EXP 3 • Rank = 2", "EXP 4 • Pivots 1,3", "EXP 5 • Ax = 0"],
+      selectTrueLabel: "Select True (A, C, D)",
+      renderExpCanvas: renderQ12ExpCanvas,
+      renderBottomSandbox: renderQ12BottomSandbox,
+      afterRender: () => {},
+      animSequences: {
+        1: [
+          { label: "RREF Grid", all: ["q12-exp1-tbl", "q12-exp1-sum"], focus: ["q12-exp1-tbl"] },
+          { label: "Free Vars", all: ["q12-exp1-tbl", "q12-exp1-sum"], focus: ["q12-exp1-sum"] },
+        ],
+        2: [
+          { label: "Check Col 2", all: ["q12-exp2-tbl", "q12-exp2-sum"], focus: ["q12-exp2-tbl"] },
+          { label: "No Pivot", all: ["q12-exp2-tbl", "q12-exp2-sum"], focus: ["q12-exp2-sum"] },
+        ],
+        3: [
+          { label: "Count Rows", all: ["q12-exp3-tbl", "q12-exp3-sum"], focus: ["q12-exp3-tbl"] },
+          { label: "Rank = 2", all: ["q12-exp3-tbl", "q12-exp3-sum"], focus: ["q12-exp3-sum"] },
+        ],
+        4: [
+          { label: "Spot Leading 1s", all: ["q12-exp4-tbl", "q12-exp4-sum"], focus: ["q12-exp4-tbl"] },
+          { label: "Cols 1 & 3", all: ["q12-exp4-tbl", "q12-exp4-sum"], focus: ["q12-exp4-sum"] },
+        ],
+        5: [
+          { label: "Rx = 0", all: ["q12-exp5-diag", "q12-exp5-sum"], focus: ["q12-exp5-diag"] },
+          { label: "Nullity = 2", all: ["q12-exp5-diag", "q12-exp5-sum"], focus: ["q12-exp5-sum"] },
+        ],
+      },
+      verifySuccessMsg:
+        "<strong>✓ Exact Match (3/3):</strong> Free variables are <code>x₂, x₄</code>, <code>rank(A) = 2</code>, and pivots sit in columns <code>1</code> and <code>3</code>; <code>Ax = 0</code> has infinitely many solutions.",
+      verifyWarnMsg:
+        "<strong>Check EXP 1–5 on the right:</strong> Notice columns <code>1</code> and <code>3</code> hold the pivots, leaving <code>x₂, x₄</code> free.",
+    },
+  };
+
+  function renderSolvedWorkspace(activeQ, qProg, spec) {
     const { esc, toUrl } = deps;
     const sol = activeQ.solution;
-    const activeExp = uiState.q01.activeExp;
+    const activeExp = uiState.activeExpByQ[activeQ.number] || 1;
     const hasImages = activeQ.images && activeQ.images.length > 0;
     const imgDrawerOpen = Boolean(uiState.showImagesDrawer[activeQ.number]);
     const codeDrawerOpen = Boolean(uiState.showCodeDrawer[activeQ.number]);
@@ -444,9 +734,7 @@
           }
         }
 
-        const shortExplain = analysis
-          ? `${analysis.shapeTrace} — ${analysis.isCorrect ? "Valid" : "Undefined"}`
-          : "";
+        const shortExplain = analysis ? `${analysis.shapeTrace} — ${analysis.isCorrect ? "Valid" : "False"}` : "";
 
         return `
           <div class="mcq-opt-card ${cls}">
@@ -457,7 +745,7 @@
               </label>
               <div class="mcq-opt-right">
                 ${badge}
-                <button type="button" class="exp-inspect-btn ${isInspecting ? "active" : ""}" data-q01-exp="${expNum}">EXP ${expNum}</button>
+                <button type="button" class="exp-inspect-btn ${isInspecting ? "active" : ""}" data-select-exp="${expNum}">EXP ${expNum}</button>
               </div>
             </div>
             ${qProg.checked && shortExplain ? `<div class="mcq-opt-explain">${esc(shortExplain)}</div>` : ""}
@@ -467,9 +755,7 @@
       .join("");
 
     const verifyBanner = qProg.checked
-      ? qProg.isCorrect
-        ? `<div class="verify-box ok"><strong>✓ Exact Match (3/3):</strong> <code>ABC (3×3)</code>, <code>AB (3×4)</code>, and <code>(AB)ᵀ = BᵀAᵀ (4×3)</code> are valid; <code>CB</code> and <code>BA</code> fail inner-dimension checks.</div>`
-        : `<div class="verify-box warn"><strong>Check EXP 1–5 on the right:</strong> Click <code>EXP 2</code> and <code>EXP 4</code> to inspect why <code>CB</code> (3 ≠ 2) and <code>BA</code> (4 ≠ 3) are undefined.</div>`
+      ? `<div class="verify-box ${qProg.isCorrect ? "ok" : "warn"}">${qProg.isCorrect ? spec.verifySuccessMsg : spec.verifyWarnMsg}</div>`
       : "";
 
     const imagesDrawerHtml = imgDrawerOpen
@@ -509,19 +795,6 @@
            </div>`
         : "";
 
-    const matOpts = Object.entries(SANDBOX_MATRICES)
-      .map(([k, m]) => `<option value="${k}">${m.name} (${m.rows} × ${m.cols})</option>`)
-      .join("");
-    const [s1, s2, s3] = uiState.q01.sandbox;
-
-    const expLabels = [
-      "EXP 1 • ABC (3×3)",
-      "EXP 2 • CB",
-      "EXP 3 • AB (3×4)",
-      "EXP 4 • BA",
-      "EXP 5 • (AB)ᵀ",
-    ];
-
     return `
       <div class="q-banner-card">
         <div class="q-banner-main">
@@ -548,7 +821,7 @@
           <div>
             <div class="mcq-panel-top">
               <span class="panel-eyebrow">Step-by-Step Option Explorer</span>
-              <button type="button" class="btn btn-sm btn-outline" id="selectTrueMcqBtn" style="padding:3px 9px;font-size:0.75rem;white-space:nowrap">Select True (A, C, E)</button>
+              <button type="button" class="btn btn-sm btn-outline" id="selectTrueMcqBtn" style="padding:3px 9px;font-size:0.75rem;white-space:nowrap">${esc(spec.selectTrueLabel)}</button>
             </div>
             <h4>Choose All Correct Statements</h4>
             <div class="mcq-list">${optionsHtml}</div>
@@ -566,10 +839,10 @@
         <div class="assign-panel exp-stage-panel">
           <div class="exp-tabbar">
             <div class="exp-tabs-group">
-              ${expLabels
+              ${spec.expTabs
                 .map(
                   (lbl, i) =>
-                    `<button type="button" class="exp-tab-btn ${activeExp === i + 1 ? "active" : ""}" data-q01-exp="${i + 1}">${lbl}</button>`
+                    `<button type="button" class="exp-tab-btn ${activeExp === i + 1 ? "active" : ""}" data-select-exp="${i + 1}">${lbl}</button>`
                 )
                 .join("")}
             </div>
@@ -583,27 +856,12 @@
             </div>
           </div>
           <div id="expSlideCanvas" class="exp-canvas">
-            ${renderQ01ExpCanvas(activeExp)}
+            ${spec.renderExpCanvas(activeExp)}
           </div>
         </div>
       </div>
 
-      <div class="sandbox-card">
-        <div class="sandbox-head">
-          <div>
-            <span class="panel-eyebrow">Interactive Matrix Sandbox</span>
-            <h4>Test Any Matrix Chain Combination</h4>
-          </div>
-          <div class="sandbox-controls">
-            <select id="sandboxM1" class="sandbox-select">${matOpts}</select>
-            <span>×</span>
-            <select id="sandboxM2" class="sandbox-select">${matOpts}</select>
-            <span>×</span>
-            <select id="sandboxM3" class="sandbox-select"><option value="NONE">— (None)</option>${matOpts}</select>
-          </div>
-        </div>
-        <div id="sandboxBody" class="sandbox-body">${evaluateQ01SandboxHtml()}</div>
-      </div>
+      ${spec.renderBottomSandbox()}
     `;
   }
 
@@ -665,8 +923,7 @@
     const workspaceEl = document.getElementById("assignmentWorkspace");
     const layoutEl = document.getElementById("assignmentsLayout");
     const navBadge = document.getElementById("assignmentsNavBadge");
-    if (!bannerEl || !listEl || !workspaceEl) return;
-    if (!assignment) return;
+    if (!bannerEl || !listEl || !workspaceEl || !assignment) return;
 
     const progress = loadProgress();
     const questions = assignment.questions || [];
@@ -722,15 +979,11 @@
     uiState.selectedNumber = activeQ.number;
 
     const qProg = progress[activeQ.number] || { selected: [], checked: false, isCorrect: false };
+    const spec = activeQ.solved ? SOLVED_SPECS[activeQ.number] : null;
 
-    if (activeQ.solved && activeQ.solution?.interactiveId === "q01-shapes-order") {
-      workspaceEl.innerHTML = renderQ01Workspace(activeQ, qProg);
-      const s1El = document.getElementById("sandboxM1");
-      const s2El = document.getElementById("sandboxM2");
-      const s3El = document.getElementById("sandboxM3");
-      if (s1El) s1El.value = uiState.q01.sandbox[0];
-      if (s2El) s2El.value = uiState.q01.sandbox[1];
-      if (s3El) s3El.value = uiState.q01.sandbox[2];
+    if (spec) {
+      workspaceEl.innerHTML = renderSolvedWorkspace(activeQ, qProg, spec);
+      spec.afterRender();
     } else {
       workspaceEl.innerHTML = renderQueuedWorkspace(activeQ);
     }
@@ -799,15 +1052,19 @@
         return;
       }
 
-      const expBtn = e.target.closest("[data-q01-exp]");
+      const expBtn = e.target.closest("[data-select-exp]");
       if (expBtn) {
-        uiState.q01.activeExp = Number(expBtn.dataset.q01Exp);
+        uiState.activeExpByQ[uiState.selectedNumber] = Number(expBtn.dataset.selectExp);
         render();
         return;
       }
 
       if (e.target.closest("#animateExpBtn")) {
-        runExpAnimation();
+        const spec = SOLVED_SPECS[uiState.selectedNumber];
+        const exp = uiState.activeExpByQ[uiState.selectedNumber] || 1;
+        if (spec && spec.animSequences[exp]) {
+          runExpAnimation(spec.animSequences[exp]);
+        }
         return;
       }
 
@@ -845,6 +1102,18 @@
         delete progress[uiState.selectedNumber];
         saveProgress(progress);
         render();
+        return;
+      }
+
+      if (e.target.closest("#q12PresetExampleBtn")) {
+        uiState.q12Null = { x2: 1, x4: -2 };
+        render();
+        return;
+      }
+
+      if (e.target.closest("#q12ResetNullBtn")) {
+        uiState.q12Null = { x2: 1, x4: -1 };
+        render();
       }
     });
 
@@ -866,9 +1135,23 @@
         const s1 = document.getElementById("sandboxM1")?.value || "A";
         const s2 = document.getElementById("sandboxM2")?.value || "B";
         const s3 = document.getElementById("sandboxM3")?.value || "C";
-        uiState.q01.sandbox = [s1, s2, s3];
+        uiState.q01Sandbox = [s1, s2, s3];
         const body = document.getElementById("sandboxBody");
         if (body) body.innerHTML = evaluateQ01SandboxHtml();
+      }
+    });
+
+    document.addEventListener("input", (e) => {
+      if (e.target.id === "q12SliderX2" || e.target.id === "q12SliderX4") {
+        const x2 = Number(document.getElementById("q12SliderX2")?.value ?? uiState.q12Null.x2);
+        const x4 = Number(document.getElementById("q12SliderX4")?.value ?? uiState.q12Null.x4);
+        uiState.q12Null = { x2, x4 };
+        const x2El = document.getElementById("q12X2Val");
+        const x4El = document.getElementById("q12X4Val");
+        if (x2El) x2El.textContent = String(x2);
+        if (x4El) x4El.textContent = String(x4);
+        const out = document.getElementById("q12NullOutMount");
+        if (out) out.innerHTML = evaluateQ12NullOutputHtml();
       }
     });
   }
