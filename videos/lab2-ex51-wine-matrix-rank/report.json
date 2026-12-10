@@ -1,0 +1,20 @@
+{
+  "file": "D:\\SST_CONTENT\\TERM 2\\TERM 2 SUBJECTS\\MATHS(DATA SCIENCE)\\videos\\lab2-ex51-wine-matrix-rank\\video_web.mp4",
+  "duration": 31.08,
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "speech": {
+    "matchRate": 1.0,
+    "transcript": "Real data science matrices often have dozens of features. Before training linear regression, we check whether the columns are linearly independent. If rank(X) equals the number of columns (13), no feature is an exact linear combination of the others \u2014 X has full column rank. Print X.shape alongside np.linalg.matrix_rank(X). X has shape (178, 13) and rank 13 \u2014 all 13 original wine measurements are linearly independent."
+  },
+  "issues": []
+}

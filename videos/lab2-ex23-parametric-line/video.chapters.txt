@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Test the Parametric Solution Line
+00:06 Concept: Concept: Infinite Line Shifted Off Origin
+00:16 Code: Python Implementation
+00:24 Result: Verified Output & Takeaway

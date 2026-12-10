@@ -1,0 +1,20 @@
+{
+  "file": "D:\\SST_CONTENT\\TERM 2\\TERM 2 SUBJECTS\\MATHS(DATA SCIENCE)\\videos\\lab2-ex01-solve-and-check\\video_web.mp4",
+  "duration": 32.28,
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "speech": {
+    "matchRate": 1.0,
+    "transcript": "In numerical linear algebra, solving A x equals b is only step one. We always substitute our solution back into A times x to verify accuracy. NumPy's linalg.solve uses LU elimination under the hood to compute x directly without forming A inverse. Call np.linalg.solve passing matrix A and right-hand side b, then check np.allclose of A at x against b. The solver returns x equals 1 and 3, and allclose confirms True. Always make solve-and-check a reflex in every lab."
+  },
+  "issues": []
+}

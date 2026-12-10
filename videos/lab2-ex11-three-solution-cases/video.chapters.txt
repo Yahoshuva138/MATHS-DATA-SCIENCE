@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Classify Linear Systems Using Rank
+00:08 Concept: Rank Classification Rules
+00:17 Code: Python Implementation
+00:27 Result: Verified Output & Takeaway

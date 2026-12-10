@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Find Suspect Columns Automatically
+00:07 Concept: Leave-One-Out Rank Diagnostic
+00:16 Code: Python Implementation
+00:26 Result: Verified Output & Takeaway

@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Test Basis & Find Coordinates c
+00:09 Concept: Concept: B c = v
+00:20 Code: Python Implementation
+00:30 Result: Verified Output & Takeaway

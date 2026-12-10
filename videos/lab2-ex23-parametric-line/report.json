@@ -1,0 +1,20 @@
+{
+  "file": "D:\\SST_CONTENT\\TERM 2\\TERM 2 SUBJECTS\\MATHS(DATA SCIENCE)\\videos\\lab2-ex23-parametric-line\\video_web.mp4",
+  "duration": 33.46,
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "speech": {
+    "matchRate": 1.0,
+    "transcript": "When a consistent system has one free variable, its solutions form an entire infinite line in 3D space. Every choice of real parameter t must produce the exact same right-hand side vector b = [4, 9, 5] when multiplied by A2. Loop over sample t values (0, 1, -2), construct sol as a NumPy array, and verify A2 at sol. For every t, A2 @ sol evaluates to [4, 9, 5] \u2014 confirming the entire parametric line solves Ax = b."
+  },
+  "issues": []
+}

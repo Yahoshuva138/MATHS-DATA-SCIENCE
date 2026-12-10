@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.720
+When a consistent system has one free variable, its solutions form an entire infinite line in 3D space.
+
+00:00:06.720 --> 00:00:16.224
+Every choice of real parameter t must produce the exact same right-hand side vector b = [4, 9, 5] when multiplied by A2.
+
+00:00:16.224 --> 00:00:24.720
+Loop over sample t values (0, 1, -2), construct sol as a NumPy array, and verify A2 at sol.
+
+00:00:24.720 --> 00:00:33.456
+For every t, A2 @ sol evaluates to [4, 9, 5] — confirming the entire parametric line solves Ax = b.

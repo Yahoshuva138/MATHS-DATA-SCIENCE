@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Benchmark lu_factor + lu_solve
+00:09 Concept: Complexity Comparison
+00:20 Code: Python Implementation
+00:29 Result: Verified Benchmark & Takeaway

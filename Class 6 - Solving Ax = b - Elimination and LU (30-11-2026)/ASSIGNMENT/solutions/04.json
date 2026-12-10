@@ -1,0 +1,64 @@
+{
+  "questionNumber": "04",
+  "title": "LU Factorisation",
+  "correctOptions": [
+    "A",
+    "D",
+    "E"
+  ],
+  "conceptTags": [
+    "Gaussian Elimination",
+    "LU Factorisation",
+    "Multipliers",
+    "Complexity O(n^3)"
+  ],
+  "interactiveId": "q04-lu-factorisation",
+  "keyTakeaway": "Eliminating without row swaps gives l21=2, l31=4, l32=3, unit diagonal in L, pivots (2,1,2) in U, det(A)=2*1*2=4, and O(n^3) factoring cost.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "det(A) = 4.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "det(A) = det(L)*det(U) = 1 * (2 * 1 * 2) = 4",
+      "explanation": "With no row swaps, det(A) equals the product of U's diagonal pivots: 2*1*2 = 4."
+    },
+    {
+      "id": "B",
+      "statement": "Computing the factorisation costs about n^2 operations.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Factorisation costs O(n^3) (~n^3/3 mults+adds); n^2 is back-substitution only",
+      "explanation": "LU factorisation takes O(n^3) operations; solving L and U afterward takes O(n^2)."
+    },
+    {
+      "id": "C",
+      "statement": "L has 2 as its first diagonal entry.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "L = [[1,0,0],[2,1,0],[4,3,1]] (unit diagonal = 1s)",
+      "explanation": "Standard LU puts 1s on L's diagonal and keeps the pivots in U."
+    },
+    {
+      "id": "D",
+      "statement": "U has diagonal entries 2, 1, 2.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "U = [[2,1,1],[0,1,1],[0,0,2]] -> pivots 2, 1, 2",
+      "explanation": "After elimination, U has diagonal pivots 2, 1, 2."
+    },
+    {
+      "id": "E",
+      "statement": "The multipliers are l21 = 2, l31 = 4 and l32 = 3.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "l21=4/2=2, l31=8/2=4, new R3=[0,3,5] -> l32=3/1=3",
+      "explanation": "Each multiplier l_ij = (eliminated entry)/(pivot) is stored directly in L."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.array([[2.,1.,1.],[4.,3.,3.],[8.,7.,9.]])\nL = np.eye(3); U = A.copy()\nL[1,0] = U[1,0]/U[0,0]; U[1] -= L[1,0]*U[0]\nL[2,0] = U[2,0]/U[0,0]; U[2] -= L[2,0]*U[0]\nL[2,1] = U[2,1]/U[1,1]; U[2] -= L[2,1]*U[1]\nprint('L =\\n', L, '\\nU =\\n', U)\nprint('L @ U == A:', np.allclose(L @ U, A), 'det:', round(np.linalg.det(A), 3))",
+    "expectedOutput": "L =\n [[1. 0. 0.]\n [2. 1. 0.]\n [4. 3. 1.]] \nU =\n [[2. 1. 1.]\n [0. 1. 1.]\n [0. 0. 2.]]\nL @ U == A: True det: 4.0"
+  },
+  "images": []
+}

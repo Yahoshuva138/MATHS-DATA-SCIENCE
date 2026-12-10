@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:10,848
+Gaussian elimination is secretly a matrix factorisation: A equals P times L times U, where P records row swaps, L holds multipliers, and U holds pivots.
+
+2
+00:00:10,848 --> 00:00:19,224
+SciPy's lu(A) applies partial pivoting for numerical stability, choosing the largest pivot in each column and storing row swaps in P.
+
+3
+00:00:19,224 --> 00:00:27,336
+Unpack P, L, U from scipy.linalg.lu(A), inspect L and U, and verify with np.allclose.
+
+4
+00:00:27,336 --> 00:00:34,752
+SciPy swaps rows via P, producing clean L and U factors whose product P @ L @ U rebuilds A identically.

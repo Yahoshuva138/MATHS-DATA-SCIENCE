@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:08,664
+Every linear dependency among data columns corresponds directly to a non-zero vector v in the null space where X_r times v equals zero!
+
+2
+00:00:08,664 --> 00:00:18,096
+Place the equation's coefficients directly into a length-15 vector v2 at indices 5, 6, and 14, with zeros everywhere else.
+
+3
+00:00:18,096 --> 00:00:31,416
+Initialize v2 = np.zeros(15), assign 1, 1, and -1 to positions 5, 6, and 14, and test np.allclose(Xr @ v2, 0).
+
+4
+00:00:31,416 --> 00:00:41,448
+np.allclose(Xr @ v2, 0) prints True across all 178 wines — tying data feature redundancy straight back to null spaces.

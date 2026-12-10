@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Find Non-Pivot Free Columns
+00:07 Concept: Concept: Filter Out Pivot Columns
+00:15 Code: Python Implementation
+00:22 Result: Verified Output & Takeaway

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.728
+Once RREF tells us which columns hold pivots, every remaining variable column is a free variable that can take any real value.
+
+00:00:07.728 --> 00:00:15.696
+Be careful not to include the augmented right-hand side column 3! Loop only over the 3 unknown columns 0, 1, and 2.
+
+00:00:15.696 --> 00:00:22.176
+Use a clean Python list comprehension over range(3), keeping j whenever j is not in pivots.
+
+00:00:22.176 --> 00:00:28.392
+The list evaluates to [1], meaning y is free while x and z are fixed by the pivot equations.

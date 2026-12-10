@@ -1,0 +1,20 @@
+{
+  "file": "D:\\SST_CONTENT\\TERM 2\\TERM 2 SUBJECTS\\MATHS(DATA SCIENCE)\\videos\\lab2-ex45-basis-and-coordinates\\video_web.mp4",
+  "duration": 45.07,
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "speech": {
+    "matchRate": 1.0,
+    "transcript": "Two vectors form a basis of the 2D plane if and only if they are linearly independent \u2014 meaning the matrix B holding them as columns has non-zero determinant. Coordinates c tell us how much of each basis vector builds v. Conversely, dependent columns like (1,2) and (2,4) have determinant zero and are not a basis. Compute det(B), solve B c = v with np.linalg.solve, verify B @ c reconstructs v, and check the dependent matrix determinant. det(B) is -2.0, coordinates c are [2, 1] because 2(1,1) + 1(1,-1) = (3,1), and the dependent matrix gives determinant 0.0."
+  },
+  "issues": []
+}

@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Column Space Basis & Rank-Nullity
+00:06 Concept: Rank-Nullity Theorem
+00:15 Code: Python Implementation
+00:23 Result: Verified Output & Takeaway

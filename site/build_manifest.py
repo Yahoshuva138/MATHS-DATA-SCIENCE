@@ -94,11 +94,18 @@ def parse_srt_text(srt_path: Path) -> str:
 
 
 def slug_to_title(slug: str) -> str:
+    if slug.startswith("lab2-ex"):
+        body = re.sub(r"^lab2-", "", slug)
+        m = re.match(r"^ex(\d+)-(.*)$", body)
+        if m:
+            ex_num = m.group(1)
+            label = f"Exercise {ex_num[0]}.{ex_num[1]}" if len(ex_num) == 2 else f"Exercise {ex_num}"
+            return f"{label}: {m.group(2).replace('-', ' ').title()}"
     body = re.sub(r"^la-", "", slug)
     m = re.match(r"^ex(\d+)-(.*)$", body)
     if m:
         ex_num = m.group(1)
-        if len(ex_num) == 2 and ex_num[0] in {"1", "2", "3", "4"}:
+        if len(ex_num) == 2 and ex_num[0] in {"0", "1", "2", "3", "4"}:
             label = f"Exercise {ex_num[0]}.{ex_num[1]}"
         else:
             label = f"Exercise {ex_num}"
@@ -529,12 +536,17 @@ def build_videos() -> list[dict]:
         sheet = d / "sheet.jpg"
         mp4 = d / "video.mp4"
         web_mp4 = d / "video_web.mp4"
-        is_exercise = d.name.startswith("la-ex")
+        if d.name.startswith("la-ex"):
+            cat = "Lab 1 Exercises"
+        elif d.name.startswith("lab2-ex"):
+            cat = "Lab 2 Exercises"
+        else:
+            cat = "Core Matrix Concepts"
         out.append(
             {
                 "slug": d.name,
                 "title": slug_to_title(d.name),
-                "category": "Lab 1 Exercises" if is_exercise else "Core Matrix Concepts",
+                "category": cat,
                 "durationSec": rep.get("duration"),
                 "resolution": res,
                 "videoPath": rel_url(web_mp4) if web_mp4.is_file() else (rel_url(mp4) if mp4.is_file() else f"videos/{d.name}/video_web.mp4"),

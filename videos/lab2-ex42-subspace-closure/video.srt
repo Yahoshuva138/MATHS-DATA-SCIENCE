@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:07,416
+Is the null space really a vector subspace? To be a subspace, it must stay closed under addition and scalar multiplication.
+
+2
+00:00:07,416 --> 00:00:20,256
+By linearity of matrix multiplication, A(u + w) = Au + Aw = 0 + 0 = 0, and A(5u) = 5(Au) = 0.
+
+3
+00:00:20,256 --> 00:00:27,696
+Unpack u and w from N, then compute A * (u + w) and A * (5 * u).
+
+4
+00:00:27,696 --> 00:00:36,528
+Both expressions evaluate to [0, 0, 0], confirming that every linear combination of null-space vectors stays in the null space.

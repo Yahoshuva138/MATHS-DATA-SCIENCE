@@ -1,0 +1,20 @@
+{
+  "file": "D:\\SST_CONTENT\\TERM 2\\TERM 2 SUBJECTS\\MATHS(DATA SCIENCE)\\videos\\lab2-ex11-three-solution-cases\\video_web.mp4",
+  "duration": 38.38,
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "speech": {
+    "matchRate": 1.0,
+    "transcript": "Any linear system A x equals b has either zero, one, or infinitely many solutions. Matrix rank tells us which case we are in. If adding b raises the rank, b lies outside the column space, meaning no solution. If ranks match and equal n, one unique solution exists. Build [A | b] using np.column_stack, compute matrix_rank for A and the augmented matrix, and compare against A.shape[1]. Matrix G gives one solution. Singular matrix S gives no solution for [6, 14, 21] and infinitely many for [6, 14, 20]."
+  },
+  "issues": []
+}

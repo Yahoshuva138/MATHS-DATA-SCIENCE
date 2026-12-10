@@ -1,0 +1,64 @@
+{
+  "questionNumber": "09",
+  "title": "Number of Solutions",
+  "correctOptions": [
+    "A",
+    "B",
+    "D"
+  ],
+  "conceptTags": [
+    "Consistent Systems",
+    "Rank Comparison",
+    "Null Space",
+    "Free Variables"
+  ],
+  "interactiveId": "q09-num-solutions",
+  "keyTakeaway": "Ax=b has 0 solutions if elimination gives 0 = c != 0 (S2), 1 solution if r = n, and infinitely many if consistent with r < n (S1, or any consistent 2x3 system). Ax=0 always has x=0.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "S1 has infinitely many solutions.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "R2 = 2*R1 (and 6 = 2*3) -> 0 = 0 -> 1 free variable",
+      "explanation": "Both equations describe the same line x1 + 2x2 = 3, yielding infinitely many solutions."
+    },
+    {
+      "id": "B",
+      "statement": "Ax = 0 always has the solution x = 0.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "A * 0 = 0 for every matrix A",
+      "explanation": "The zero vector always satisfies Ax = 0."
+    },
+    {
+      "id": "C",
+      "statement": "A 2 x 3 system Ax = b with two pivots has exactly one solution.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "n = 3 unknowns, r = 2 pivots -> 1 free variable -> infinitely many solutions",
+      "explanation": "With 2 pivots and 3 columns, 1 variable is free, so solutions form a line (never unique)."
+    },
+    {
+      "id": "D",
+      "statement": "S2 has no solution.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "R2 - 2*R1 gives [0, 0 | 7 - 6] -> 0 = 1 (Contradiction!)",
+      "explanation": "Parallel lines x1 + 2x2 = 3 and 2x1 + 4x2 = 7 never intersect."
+    },
+    {
+      "id": "E",
+      "statement": "If elimination produces a row 0 = 5, the system has infinitely many solutions.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "0 = 5 is inconsistent -> NO solution",
+      "explanation": "0 = 0 yields free variables; 0 = 5 means contradiction (no solution)."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.array([[1., 2.], [2., 4.]])\nfor name, b in [('S1', [3.,6.]), ('S2', [3.,7.])]:\n    rA = np.linalg.matrix_rank(A)\n    rAb = np.linalg.matrix_rank(np.column_stack([A, b]))\n    print(name, 'rank(A)=', rA, 'rank([A|b])=', rAb)",
+    "expectedOutput": "S1 rank(A)= 1 rank([A|b])= 1\nS2 rank(A)= 1 rank([A|b])= 2"
+  },
+  "images": []
+}

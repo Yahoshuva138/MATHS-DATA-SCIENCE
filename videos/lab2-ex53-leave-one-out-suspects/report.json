@@ -1,0 +1,20 @@
+{
+  "file": "D:\\SST_CONTENT\\TERM 2\\TERM 2 SUBJECTS\\MATHS(DATA SCIENCE)\\videos\\lab2-ex53-leave-one-out-suspects\\video_web.mp4",
+  "duration": 37.51,
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "speech": {
+    "matchRate": 1.0,
+    "transcript": "We know 2 columns in Xr are redundant \u2014 but how can code automatically pinpoint which columns are involved in linear dependencies? If deleting column j drops the rank to 12, column j was essential. If the rank stays 13, column j can be reconstructed from the others! Loop j over range(15), compute rank of np.delete(Xr, j, axis=1), and append j if rank equals 13. The loop flags [0, 5, 6, 13, 14] \u2014 exactly the alcohol pair (0, 13) and the phenol sum triple (5, 6, 14)!"
+  },
+  "issues": []
+}

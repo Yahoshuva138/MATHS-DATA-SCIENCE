@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Build Null-Space Dependency Vector v2
+00:08 Concept: Connecting Coefficients to Null(Xr)
+00:18 Code: Python Implementation
+00:31 Result: Verified Output & Takeaway

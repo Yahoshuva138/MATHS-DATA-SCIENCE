@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.072
+Suppose you need to solve A x equals b for 300 different right-hand sides sharing the same matrix A. Should you call solve 300 times? No!
+
+00:00:09.072 --> 00:00:20.688
+Elimination is the cubic O(n³) bottleneck. Triangular back-substitution is only quadratic O(n²). Reuse the LU factors outside the loop!
+
+00:00:20.688 --> 00:00:29.664
+Call lu_factor(Abig) once before the loop, then call lu_solve(factors, rhs[:, j]) inside the loop.
+
+00:00:29.664 --> 00:00:37.440
+Both methods match identically, while factoring once runs orders of magnitude faster — a huge win in real ML pipelines.

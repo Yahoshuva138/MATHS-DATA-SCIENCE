@@ -913,6 +913,10 @@
     `;
   }
 
+  function getSolvedSpec(qNum) {
+    return SOLVED_SPECS[qNum] || (window.ASSIGNMENT_EXTRA_SPECS && window.ASSIGNMENT_EXTRA_SPECS[qNum]) || null;
+  }
+
   function render() {
     if (!deps) return;
     stopExpAnimation();
@@ -979,7 +983,7 @@
     uiState.selectedNumber = activeQ.number;
 
     const qProg = progress[activeQ.number] || { selected: [], checked: false, isCorrect: false };
-    const spec = activeQ.solved ? SOLVED_SPECS[activeQ.number] : null;
+    const spec = activeQ.solved ? getSolvedSpec(activeQ.number) : null;
 
     if (spec) {
       workspaceEl.innerHTML = renderSolvedWorkspace(activeQ, qProg, spec);
@@ -1060,7 +1064,7 @@
       }
 
       if (e.target.closest("#animateExpBtn")) {
-        const spec = SOLVED_SPECS[uiState.selectedNumber];
+        const spec = getSolvedSpec(uiState.selectedNumber);
         const exp = uiState.activeExpByQ[uiState.selectedNumber] || 1;
         if (spec && spec.animSequences[exp]) {
           runExpAnimation(spec.animSequences[exp]);

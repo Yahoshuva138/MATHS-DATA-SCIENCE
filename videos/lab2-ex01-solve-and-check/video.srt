@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:09,480
+In numerical linear algebra, solving A x equals b is only step one. We always substitute our solution back into A times x to verify accuracy.
+
+2
+00:00:09,480 --> 00:00:16,296
+NumPy's linalg.solve uses LU elimination under the hood to compute x directly without forming A inverse.
+
+3
+00:00:16,296 --> 00:00:24,336
+Call np.linalg.solve passing matrix A and right-hand side b, then check np.allclose of A at x against b.
+
+4
+00:00:24,336 --> 00:00:32,280
+The solver returns x equals 1 and 3, and allclose confirms True. Always make solve-and-check a reflex in every lab.

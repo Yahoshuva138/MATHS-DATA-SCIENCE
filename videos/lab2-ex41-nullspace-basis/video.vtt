@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.880
+The null space of A contains every vector v that gets squashed to zero: A times v equals zero. SymPy finds its exact basis vectors.
+
+00:00:08.880 --> 00:00:17.064
+Set one free variable to 1 and the other to 0 to build each special solution. Every vector in the null space is a combination of these two.
+
+00:00:17.064 --> 00:00:26.040
+Call A.nullspace(), print each basis vector as a Python list, and verify A * v equals [0, 0, 0].
+
+00:00:26.040 --> 00:00:37.608
+Null space returns [[-2, 1, 0, 0], [-3, 0, -1, 1]], and multiplying either vector by A yields exact zeros.

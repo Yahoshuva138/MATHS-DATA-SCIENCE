@@ -1,0 +1,64 @@
+{
+  "questionNumber": "08",
+  "title": "Gram Matrix",
+  "correctOptions": [
+    "A",
+    "B",
+    "D"
+  ],
+  "conceptTags": [
+    "Gram Matrix",
+    "Symmetry",
+    "Covariance / Normal Equations",
+    "Full Column Rank"
+  ],
+  "interactiveId": "q08-gram-matrix",
+  "keyTakeaway": "For N x d matrix X (3x2), X^T X is always d x d (2x2) and symmetric, with diagonal entries equal to squared column norms; it is invertible iff X has independent columns.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "X^T X is symmetric.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "(X^T X)^T = X^T X; here [[35,44],[44,56]]",
+      "explanation": "Entry (i, j) is col_i . col_j = col_j . col_i, so X^T X is always symmetric."
+    },
+    {
+      "id": "B",
+      "statement": "X^T X is 2 x 2.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "X^T (2x3) * X (3x2) -> 2 x 2",
+      "explanation": "X^T X compares the 2 feature columns pairwise, yielding a 2 x 2 matrix."
+    },
+    {
+      "id": "C",
+      "statement": "X X^T is also 2 x 2.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "X (3x2) * X^T (2x3) -> 3 x 3",
+      "explanation": "X X^T compares the 3 sample rows, so its shape is 3 x 3, not 2 x 2."
+    },
+    {
+      "id": "D",
+      "statement": "The (1, 1) entry of X^T X is 35, the sum of squares of the first column.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "1^2 + 3^2 + 5^2 = 1 + 9 + 25 = 35",
+      "explanation": "Diagonal entry (1,1) equals col_1 . col_1 = 35."
+    },
+    {
+      "id": "E",
+      "statement": "X^T X is invertible for every data matrix X.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Invertible ONLY if columns of X are linearly independent",
+      "explanation": "If X has dependent columns (e.g. col_2 = 2*col_1), X^T X has det = 0 (singular)."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nX = np.array([[1,2],[3,4],[5,6]])\nprint('X.T @ X =\\n', X.T @ X, 'shape:', (X.T @ X).shape)\nprint('(X @ X.T).shape =', (X @ X.T).shape)\nprint('symmetric:', np.array_equal(X.T @ X, (X.T @ X).T))",
+    "expectedOutput": "X.T @ X =\n [[35 44]\n [44 56]] shape: (2, 2)\n(X @ X.T).shape = (3, 3)\nsymmetric: True"
+  },
+  "images": []
+}

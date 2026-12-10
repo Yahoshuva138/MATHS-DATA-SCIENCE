@@ -1,0 +1,20 @@
+{
+  "file": "D:\\SST_CONTENT\\TERM 2\\TERM 2 SUBJECTS\\MATHS(DATA SCIENCE)\\videos\\lab2-ex41-nullspace-basis\\video_web.mp4",
+  "duration": 37.61,
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "speech": {
+    "matchRate": 1.0,
+    "transcript": "The null space of A contains every vector v that gets squashed to zero: A times v equals zero. SymPy finds its exact basis vectors. Set one free variable to 1 and the other to 0 to build each special solution. Every vector in the null space is a combination of these two. Call A.nullspace(), print each basis vector as a Python list, and verify A * v equals [0, 0, 0]. Null space returns [[-2, 1, 0, 0], [-3, 0, -1, 1]], and multiplying either vector by A yields exact zeros."
+  },
+  "issues": []
+}

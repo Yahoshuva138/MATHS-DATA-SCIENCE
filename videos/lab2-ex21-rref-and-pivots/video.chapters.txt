@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Compute Exact RREF & Pivot Columns
+00:08 Concept: Concept: RREF Structure
+00:15 Code: Python Implementation
+00:21 Result: Verified Output & Takeaway

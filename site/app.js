@@ -567,6 +567,11 @@
         )
         .join("");
 
+      const labStudioBtn =
+        l.number === 1 || l.number === 2
+          ? `<button class="btn btn-sm btn-primary" data-open-lab="lab${l.number}">✨ Interactive Lab + Videos</button>`
+          : "";
+
       return `
         <article class="card ${l.status === "upcoming" ? "upcoming" : ""}">
           <div class="card-top">
@@ -577,6 +582,7 @@
             ${badge}
           </div>
           <div class="card-actions">
+            ${labStudioBtn}
             ${nbBtns}
             ${pdfBtns || `<span class="muted">Upcoming lab placeholder.</span>`}
           </div>
@@ -962,8 +968,12 @@
       .join("");
   }
 
-  // Render 30 Topic Explainers
+  // Render 47 Topic Explainers
   function renderVideos() {
+    const navBtn = document.getElementById("explainersNavBtn");
+    const headCount = document.getElementById("explainersHeadingCount");
+    if (navBtn) navBtn.textContent = `Explainers (${DATA.videos.length})`;
+    if (headCount) headCount.textContent = String(DATA.videos.length);
     const filtered = DATA.videos.filter(
       (v) => state.videoFilter === "all" || v.category === state.videoFilter
     );
@@ -1031,6 +1041,22 @@
             action: () => {
               switchTab("assignments");
               if (window.AssignmentLab) window.AssignmentLab.selectQuestion(aq.number);
+            },
+          });
+        }
+      });
+    });
+
+    Object.entries(window.LABS_CURRICULUM || {}).forEach(([labId, labObj]) => {
+      (labObj.exercises || []).forEach((ex) => {
+        const hay = `${labObj.title} ex ${ex.id} ${ex.title} ${ex.prompt} ${ex.part}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({
+            kind: `Lab ${labObj.number} Exercise`,
+            title: `Ex ${ex.id}: ${ex.title}`,
+            action: () => {
+              switchTab("labs");
+              if (window.LabsStudio) window.LabsStudio.selectExercise(labId, ex.id);
             },
           });
         }
@@ -1367,6 +1393,16 @@
       esc,
       toUrl,
       renderMarkdown,
+      openImageModal,
+      copyToClipboard,
+      switchTab,
+    });
+  }
+  if (window.LabsStudio) {
+    window.LabsStudio.init({
+      DATA,
+      esc,
+      toUrl,
       openImageModal,
       copyToClipboard,
       switchTab,

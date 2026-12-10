@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,216
+How do the column space and null space connect? Their dimensions always add up to the total number of columns in A!
+
+2
+00:00:06,216 --> 00:00:15,048
+Crucial rule: take the pivot columns from the ORIGINAL matrix A, not from RREF! Rank is len(C), nullity is len(N).
+
+3
+00:00:15,048 --> 00:00:23,040
+Call A.columnspace(), measure rank and nullity via len(), and verify rank + nullity == A.shape[1].
+
+4
+00:00:23,040 --> 00:00:32,880
+Column space has basis [[1, 2, 1], [0, 1, 1]], rank is 2, nullity is 2, and 2 + 2 == 4 prints True.

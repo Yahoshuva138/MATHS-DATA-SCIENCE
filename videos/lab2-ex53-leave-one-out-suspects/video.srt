@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:07,440
+We know 2 columns in Xr are redundant — but how can code automatically pinpoint which columns are involved in linear dependencies?
+
+2
+00:00:07,440 --> 00:00:16,704
+If deleting column j drops the rank to 12, column j was essential. If the rank stays 13, column j can be reconstructed from the others!
+
+3
+00:00:16,704 --> 00:00:26,136
+Loop j over range(15), compute rank of np.delete(Xr, j, axis=1), and append j if rank equals 13.
+
+4
+00:00:26,136 --> 00:00:37,512
+The loop flags [0, 5, 6, 13, 14] — exactly the alcohol pair (0, 13) and the phenol sum triple (5, 6, 14)!

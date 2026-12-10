@@ -1,0 +1,20 @@
+{
+  "file": "D:\\SST_CONTENT\\TERM 2\\TERM 2 SUBJECTS\\MATHS(DATA SCIENCE)\\videos\\lab2-ex21-rref-and-pivots\\video_web.mp4",
+  "duration": 33.31,
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "speech": {
+    "matchRate": 1.0,
+    "transcript": "Floating-point elimination can leave tiny rounding errors near zero. SymPy's exact rational rref keeps pivots and zeros crystal clear. Calling M.rref returns a tuple: the reduced matrix R, and the tuple of 0-indexed pivot column numbers. Unpack both return values from M.rref into R and pivots, then print them. R reduces to [[1, 2, 0, 3], [0, 0, 1, 1], [0, 0, 0, 0]], with pivots in columns 0 and 2."
+  },
+  "issues": []
+}

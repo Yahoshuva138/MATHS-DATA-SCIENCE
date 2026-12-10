@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:08,376
+Any linear system A x equals b has either zero, one, or infinitely many solutions. Matrix rank tells us which case we are in.
+
+2
+00:00:08,376 --> 00:00:17,472
+If adding b raises the rank, b lies outside the column space, meaning no solution. If ranks match and equal n, one unique solution exists.
+
+3
+00:00:17,472 --> 00:00:27,120
+Build [A | b] using np.column_stack, compute matrix_rank for A and the augmented matrix, and compare against A.shape[1].
+
+4
+00:00:27,120 --> 00:00:38,376
+Matrix G gives one solution. Singular matrix S gives no solution for [6, 14, 21] and infinitely many for [6, 14, 20].

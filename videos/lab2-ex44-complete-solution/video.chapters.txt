@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Build the Complete Solution Set
+00:07 Concept: Geometry: Shifted Plane in R⁴
+00:22 Code: Python Implementation
+00:37 Result: Verified Output & Takeaway

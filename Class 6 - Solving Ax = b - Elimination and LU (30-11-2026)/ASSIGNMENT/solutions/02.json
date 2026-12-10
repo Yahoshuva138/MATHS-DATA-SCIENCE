@@ -1,0 +1,64 @@
+{
+  "questionNumber": "02",
+  "title": "Matrix Product Basics",
+  "correctOptions": [
+    "A",
+    "C",
+    "D"
+  ],
+  "conceptTags": [
+    "Matrix Multiplication",
+    "Determinant Product",
+    "Non-Commutativity",
+    "Transpose Reversal"
+  ],
+  "interactiveId": "q02-matrix-product",
+  "keyTakeaway": "For A=[[1,2],[0,1]] and B=[[1,0],[3,1]], AB=[[7,2],[3,1]] while BA=[[1,2],[3,7]] (AB != BA). Also det(AB)=det(A)det(B)=1 and (AB)^T = B^T A^T.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "det(AB) = 1.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "det(A)=1, det(B)=1 -> det(AB)=1*1=1 (and 7*1 - 2*3 = 1)",
+      "explanation": "Both triangular matrices have det=1, and det(AB)=det(A)det(B)=1."
+    },
+    {
+      "id": "B",
+      "statement": "(AB)^T = A^T B^T.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "(AB)^T = [[7,3],[2,1]] != A^T B^T = [[1,3],[2,7]]",
+      "explanation": "Transpose reverses product order: (AB)^T = B^T A^T, not A^T B^T."
+    },
+    {
+      "id": "C",
+      "statement": "AB = [[7, 2], [3, 1]].",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Row1*B=[1+6, 0+2]=[7,2], Row2*B=[0+3, 0+1]=[3,1]",
+      "explanation": "Multiplying A on the left by B yields [[7, 2], [3, 1]]."
+    },
+    {
+      "id": "D",
+      "statement": "BA = [[1, 2], [3, 7]].",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Row1*A=[1,2], Row2*A=[3+0, 6+1]=[3,7]",
+      "explanation": "Multiplying B on the left by A yields [[1, 2], [3, 7]]."
+    },
+    {
+      "id": "E",
+      "statement": "AB = BA, so A and B commute.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "AB=[[7,2],[3,1]] != BA=[[1,2],[3,7]]",
+      "explanation": "Matrices generally do not commute; AB and BA differ on the main diagonal."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.array([[1, 2], [0, 1]])\nB = np.array([[1, 0], [3, 1]])\nprint('AB =\\n', A @ B)\nprint('BA =\\n', B @ A)\nprint('det(AB) =', round(np.linalg.det(A @ B), 3))\nprint('(AB).T == B.T @ A.T:', np.array_equal((A @ B).T, B.T @ A.T))\nprint('AB == BA:', np.array_equal(A @ B, B @ A))",
+    "expectedOutput": "AB =\n [[7 2]\n [3 1]]\nBA =\n [[1 2]\n [3 7]]\ndet(AB) = 1.0\n(AB).T == B.T @ A.T: True\nAB == BA: False"
+  },
+  "images": []
+}

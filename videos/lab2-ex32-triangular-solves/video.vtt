@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.720
+Once A is factored into P L U, solving A x equals b splits into two super fast triangular solves: forward substitution then backward substitution.
+
+00:00:09.720 --> 00:00:19.272
+Step one solves lower triangular L y = P^T b from top to bottom. Step two solves upper triangular U x = y from bottom to top.
+
+00:00:19.272 --> 00:00:28.200
+Solve L y equals P.T @ b first, then pass y into solve(U, y), and compare x against np.linalg.solve(A, b).
+
+00:00:28.200 --> 00:00:39.768
+Forward solve gives y = [11, 0.5, 9], backward solve gives exact x = [1, 2, 3], matching np.linalg.solve.

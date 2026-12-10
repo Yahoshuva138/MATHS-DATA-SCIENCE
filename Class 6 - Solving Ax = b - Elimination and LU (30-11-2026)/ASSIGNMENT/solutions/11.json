@@ -1,0 +1,64 @@
+{
+  "questionNumber": "11",
+  "title": "Four Views of a Product",
+  "correctOptions": [
+    "A",
+    "D",
+    "E"
+  ],
+  "conceptTags": [
+    "Column Picture",
+    "Row Picture",
+    "Matrix Product Views",
+    "Linear Combination"
+  ],
+  "interactiveId": "q11-four-views",
+  "keyTakeaway": "Ax is a linear combination of A's columns (x1*col1 + x2*col2). Column j of AB equals A*col_j(B), whereas row j of AB equals row_j(A)*B (order matters!).",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "Ax is the combination 1(1, 3) - 1(2, 4) of the columns of A.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "1*col1 + (-1)*col2 = (-1, -1)",
+      "explanation": "The column view weights each column of A by the matching entry of x."
+    },
+    {
+      "id": "B",
+      "statement": "Ax = (3, 7).",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "(3, 7) is A*(1, 1), not A*(1, -1)",
+      "explanation": "With x=(1,-1), Ax equals (-1, -1)."
+    },
+    {
+      "id": "C",
+      "statement": "Row j of AB equals (row j of B) times A.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Row j of AB = (row j of A) * B",
+      "explanation": "Rows of AB combine rows of B using coefficients from row j of A: row_j(A) * B."
+    },
+    {
+      "id": "D",
+      "statement": "Column j of AB equals A times column j of B.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "(AB)[:, j] = A @ B[:, j]",
+      "explanation": "Each column of AB is A applied to the j-th column of B."
+    },
+    {
+      "id": "E",
+      "statement": "Ax = (-1, -1).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "[1*1 + 2*(-1), 3*1 + 4*(-1)] = (-1, -1)",
+      "explanation": "Both row dot-product and column combination give (-1, -1)."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.array([[1,2],[3,4]]); x = np.array([1,-1])\nprint('Ax =', A @ x)\nprint('col combo =', 1*A[:,0] + (-1)*A[:,1])",
+    "expectedOutput": "Ax = [-1 -1]\ncol combo = [-1 -1]"
+  },
+  "images": []
+}

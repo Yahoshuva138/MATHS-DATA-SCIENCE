@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Verify Subspace Closure Rules
+00:07 Concept: Concept: Linearity Guarantees Closure
+00:20 Code: Python Implementation
+00:27 Result: Verified Output & Takeaway

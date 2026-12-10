@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.952
+What happens when a dataset accidentally includes a unit-converted duplicate or a sum of two features? Column count grows, but rank refuses to budge!
+
+00:00:08.952 --> 00:00:17.760
+Adding columns that lie in the existing column space adds zero new independent information, leaving rank unchanged at 13 despite 15 columns.
+
+00:00:17.760 --> 00:00:25.512
+Call np.linalg.matrix_rank(Xr) on the 178-by-15 stacked matrix.
+
+00:00:25.512 --> 00:00:37.296
+Xr has shape (178, 15) and matrix_rank returns 13 — proving 2 columns are linearly redundant and X^T X would be singular!

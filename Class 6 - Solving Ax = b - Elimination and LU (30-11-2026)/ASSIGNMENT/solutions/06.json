@@ -1,0 +1,64 @@
+{
+  "questionNumber": "06",
+  "title": "Determinant as Area",
+  "correctOptions": [
+    "A",
+    "C",
+    "E"
+  ],
+  "conceptTags": [
+    "Signed Area",
+    "Orientation",
+    "Invertibility",
+    "Rank-1 Collapse"
+  ],
+  "interactiveId": "q06-det-area",
+  "keyTakeaway": "|det(M)| is the area-scaling factor of the unit square; the sign encodes orientation (+ preserved, - flipped); det=0 collapses the plane onto a line or point.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "[[3, 1], [1, 2]] preserves orientation, because its determinant is positive.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "det = 3*2 - 1*1 = +5 > 0",
+      "explanation": "Positive determinant keeps orientation counter-clockwise (no mirror flip)."
+    },
+    {
+      "id": "B",
+      "statement": "A square matrix is invertible exactly when its determinant is 0.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Invertible iff det(M) != 0",
+      "explanation": "det = 0 means collapse (not invertible); invertibility requires det != 0."
+    },
+    {
+      "id": "C",
+      "statement": "[[3, 1], [1, 2]] sends the unit square to a parallelogram of area 5.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Area = |det| * 1 = 5",
+      "explanation": "Columns (3,1) and (1,2) span a parallelogram of area 3*2 - 1*1 = 5."
+    },
+    {
+      "id": "D",
+      "statement": "A matrix with determinant -3 scales areas by -3.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Area scale = |-3| = 3 (negative sign = reflection flip)",
+      "explanation": "Area scales by |det| = 3; the minus sign indicates orientation reversal."
+    },
+    {
+      "id": "E",
+      "statement": "[[1, 2], [2, 4]] squashes the whole plane onto a line.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "det = 1*4 - 2*2 = 0; Col 2 = 2 * Col 1",
+      "explanation": "Both columns lie along (1, 2), so every output falls on that single line."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nM1 = np.array([[3.,1.],[1.,2.]]); M2 = np.array([[1.,2.],[2.,4.]])\nprint('det([[3,1],[1,2]]) =', round(np.linalg.det(M1), 3))\nprint('det([[1,2],[2,4]]) =', round(np.linalg.det(M2), 3))",
+    "expectedOutput": "det([[3,1],[1,2]]) = 5.0\ndet([[1,2],[2,4]]) = 0.0"
+  },
+  "images": []
+}

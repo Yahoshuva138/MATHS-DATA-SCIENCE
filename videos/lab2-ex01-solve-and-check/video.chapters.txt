@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Solve A x = b and verify A @ x == b
+00:09 Concept: Concept: Direct Elimination vs Explicit Inverse
+00:16 Code: Python Implementation
+00:24 Result: Verified Output & Key Takeaway

@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Compute Null Space Basis of A
+00:08 Concept: Concept: Special Solutions
+00:17 Code: Python Implementation
+00:26 Result: Verified Output & Takeaway

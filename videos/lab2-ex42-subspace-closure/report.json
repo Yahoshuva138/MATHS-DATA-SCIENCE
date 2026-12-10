@@ -1,0 +1,20 @@
+{
+  "file": "D:\\SST_CONTENT\\TERM 2\\TERM 2 SUBJECTS\\MATHS(DATA SCIENCE)\\videos\\lab2-ex42-subspace-closure\\video_web.mp4",
+  "duration": 36.53,
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "speech": {
+    "matchRate": 1.0,
+    "transcript": "Is the null space really a vector subspace? To be a subspace, it must stay closed under addition and scalar multiplication. By linearity of matrix multiplication, A(u + w) = Au + Aw = 0 + 0 = 0, and A(5u) = 5(Au) = 0. Unpack u and w from N, then compute A * (u + w) and A * (5 * u). Both expressions evaluate to [0, 0, 0], confirming that every linear combination of null-space vectors stays in the null space."
+  },
+  "issues": []
+}

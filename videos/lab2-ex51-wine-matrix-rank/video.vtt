@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.328
+Real data science matrices often have dozens of features. Before training linear regression, we check whether the columns are linearly independent.
+
+00:00:08.328 --> 00:00:17.232
+If rank(X) equals the number of columns (13), no feature is an exact linear combination of the others — X has full column rank.
+
+00:00:17.232 --> 00:00:22.656
+Print X.shape alongside np.linalg.matrix_rank(X).
+
+00:00:22.656 --> 00:00:31.080
+X has shape (178, 13) and rank 13 — all 13 original wine measurements are linearly independent.

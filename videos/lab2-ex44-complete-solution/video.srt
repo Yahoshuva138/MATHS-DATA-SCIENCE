@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:07,824
+How do we write ALL solutions to a non-homogeneous system A x equals b? Combine one particular solution with the entire null space!
+
+2
+00:00:07,824 --> 00:00:22,056
+Since A x_p = b and A n = 0 for any null vector n, A(x_p + s n1 + t n2) = b + 0 + 0 = b for EVERY pair of scalars s and t.
+
+3
+00:00:22,056 --> 00:00:37,392
+Define x_p = Matrix([3, 0, 1, 0]) and test A * (x_p + s*N[0] + t*N[1]) across arbitrary (s, t) pairs.
+
+4
+00:00:37,392 --> 00:00:49,032
+Every tested combination (0,0), (1,2), and (-1,5) maps right back to [3, 7, 4] — confirming the complete 2D solution plane.

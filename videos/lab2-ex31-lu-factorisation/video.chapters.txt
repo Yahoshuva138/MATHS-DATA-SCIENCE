@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Factor A = P @ L @ U with SciPy
+00:10 Concept: Concept: Partial Pivoting P L U
+00:19 Code: Python Implementation
+00:27 Result: Verified Output & Takeaway

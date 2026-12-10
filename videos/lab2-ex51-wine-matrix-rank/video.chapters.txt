@@ -1,0 +1,4 @@
+00:00 Hook: Goal: Inspect Wine Data Shape & Rank
+00:08 Concept: Concept: Full Column Rank
+00:17 Code: Python Implementation
+00:22 Result: Verified Output & Takeaway

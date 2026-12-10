@@ -1,0 +1,64 @@
+{
+  "questionNumber": "10",
+  "title": "Determinant Rules",
+  "correctOptions": [
+    "A",
+    "D",
+    "E"
+  ],
+  "conceptTags": [
+    "3x3 Determinant",
+    "Transpose",
+    "Row Swap",
+    "Scalar Scaling k^n"
+  ],
+  "interactiveId": "q10-det-rules",
+  "keyTakeaway": "For 3x3 A with det(A)=22: det(A^T)=22, det(kA)=k^3*det(A) so det(2A)=8*22=176, row swap flips sign to -22, and det(A^-1)=1/22.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "det(A^T) = 22.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "det(A^T) = det(A) = 22",
+      "explanation": "Transposing a square matrix leaves its determinant unchanged."
+    },
+    {
+      "id": "B",
+      "statement": "Swapping two rows of A leaves the determinant at 22.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Swapping 2 rows flips sign -> -22",
+      "explanation": "Every row swap multiplies the determinant by -1."
+    },
+    {
+      "id": "C",
+      "statement": "det(A^-1) = -22.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "det(A^-1) = 1 / det(A) = 1/22",
+      "explanation": "Inverse determinant is the reciprocal 1/22, not -22."
+    },
+    {
+      "id": "D",
+      "statement": "det(2A) = 176.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "det(2A) = 2^3 * det(A) = 8 * 22 = 176",
+      "explanation": "Each of the 3 rows is scaled by 2, scaling the 3D volume by 2^3 = 8."
+    },
+    {
+      "id": "E",
+      "statement": "det(A) = 22.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "1(24 - 0) - 2(0 - 5) + 3(0 - 4) = 24 + 10 - 12 = 22",
+      "explanation": "Cofactor expansion along Row 1 gives 22."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.array([[1.,2.,3.],[0.,4.,5.],[1.,0.,6.]])\nprint('det(A) =', round(np.linalg.det(A), 3))\nprint('det(A.T) =', round(np.linalg.det(A.T), 3))\nprint('det(2A) =', round(np.linalg.det(2*A), 3))\nprint('det(A^-1) =', round(np.linalg.det(np.linalg.inv(A)), 6))",
+    "expectedOutput": "det(A) = 22.0\ndet(A.T) = 22.0\ndet(2A) = 176.0\ndet(A^-1) = 0.045455"
+  },
+  "images": []
+}

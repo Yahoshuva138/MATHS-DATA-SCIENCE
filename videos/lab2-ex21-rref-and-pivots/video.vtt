@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.832
+Floating-point elimination can leave tiny rounding errors near zero. SymPy's exact rational rref keeps pivots and zeros crystal clear.
+
+00:00:08.832 --> 00:00:15.864
+Calling M.rref returns a tuple: the reduced matrix R, and the tuple of 0-indexed pivot column numbers.
+
+00:00:15.864 --> 00:00:21.000
+Unpack both return values from M.rref into R and pivots, then print them.
+
+00:00:21.000 --> 00:00:33.312
+R reduces to [[1, 2, 0, 3], [0, 0, 1, 1], [0, 0, 0, 0]], with pivots in columns 0 and 2.

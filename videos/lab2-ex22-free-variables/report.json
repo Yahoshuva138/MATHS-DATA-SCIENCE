@@ -1,0 +1,20 @@
+{
+  "file": "D:\\SST_CONTENT\\TERM 2\\TERM 2 SUBJECTS\\MATHS(DATA SCIENCE)\\videos\\lab2-ex22-free-variables\\video_web.mp4",
+  "duration": 28.39,
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "speech": {
+    "matchRate": 1.0,
+    "transcript": "Once RREF tells us which columns hold pivots, every remaining variable column is a free variable that can take any real value. Be careful not to include the augmented right-hand side column 3! Loop only over the 3 unknown columns 0, 1, and 2. Use a clean Python list comprehension over range(3), keeping j whenever j is not in pivots. The list evaluates to [1], meaning y is free while x and z are fixed by the pivot equations."
+  },
+  "issues": []
+}

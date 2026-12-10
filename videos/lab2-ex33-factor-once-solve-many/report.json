@@ -1,0 +1,20 @@
+{
+  "file": "D:\\SST_CONTENT\\TERM 2\\TERM 2 SUBJECTS\\MATHS(DATA SCIENCE)\\videos\\lab2-ex33-factor-once-solve-many\\video_web.mp4",
+  "duration": 37.44,
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "speech": {
+    "matchRate": 1.0,
+    "transcript": "Suppose you need to solve A x equals b for 300 different right-hand sides sharing the same matrix A. Should you call solve 300 times? No! Elimination is the cubic O(n\u00b3) bottleneck. Triangular back-substitution is only quadratic O(n\u00b2). Reuse the LU factors outside the loop! Call lu_factor(Abig) once before the loop, then call lu_solve(factors, rhs[:, j]) inside the loop. Both methods match identically, while factoring once runs orders of magnitude faster \u2014 a huge win in real ML pipelines."
+  },
+  "issues": []
+}

@@ -1,0 +1,20 @@
+{
+  "file": "D:\\SST_CONTENT\\TERM 2\\TERM 2 SUBJECTS\\MATHS(DATA SCIENCE)\\videos\\lab2-ex32-triangular-solves\\video_web.mp4",
+  "duration": 39.77,
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264"
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "speech": {
+    "matchRate": 1.0,
+    "transcript": "Once A is factored into P L U, solving A x equals b splits into two super fast triangular solves: forward substitution then backward substitution. Step one solves lower triangular L y = P^T b from top to bottom. Step two solves upper triangular U x = y from bottom to top. Solve L y equals P.T @ b first, then pass y into solve(U, y), and compare x against np.linalg.solve(A, b). Forward solve gives y = [11, 0.5, 9], backward solve gives exact x = [1, 2, 3], matching np.linalg.solve."
+  },
+  "issues": []
+}
