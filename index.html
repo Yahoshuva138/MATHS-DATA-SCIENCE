@@ -39,7 +39,7 @@
 
     <nav class="nav-tabs" aria-label="Primary Sections">
       <button class="tab-btn active" data-tab="overview">Overview</button>
-      <button class="tab-btn" data-tab="assignments">Assignments <span id="assignmentsNavBadge" class="tab-badge">12/12</span></button>
+      <button class="tab-btn" data-tab="assignments">Assignments <span id="assignmentsNavBadge" class="tab-badge">12+14</span></button>
       <button class="tab-btn" data-tab="labs">Labs Studio <span id="labsNavBadge" class="tab-badge">36</span></button>
       <button class="tab-btn" data-tab="notes">Notes &amp; Docs</button>
       <button class="tab-btn" data-tab="notebooks">Notebooks</button>
@@ -65,7 +65,7 @@
             and 30 visual topic explainers with chapter breakdowns and full speech transcripts.
           </p>
           <div class="hero-cta">
-            <button class="btn btn-primary" data-jump-tab="assignments">Assignments (12/12)</button>
+            <button class="btn btn-primary" data-jump-tab="assignments">Assignments (Class 6 &amp; Graded 1)</button>
             <button class="btn btn-primary" data-jump-tab="labs">Labs Studio (Lab 1 &amp; 2)</button>
             <button class="btn btn-secondary" data-jump-tab="notes">Notes Reader</button>
             <button class="btn btn-secondary" data-jump-tab="animator">Vector Animator</button>
@@ -173,6 +173,11 @@
       <div id="assignmentsLayout" class="reader-layout assign-layout">
         <aside id="assignSidebar" class="sidebar">
           <div class="sidebar-group">
+            <div class="sidebar-label">Assignment Pack</div>
+            <div class="filter-pills" id="assignPackPills" style="margin:0 0 12px 2px">
+              <button class="pill active" data-assign-pack="class6">Class 6 (12)</button>
+              <button class="pill" data-assign-pack="graded1">Graded 1 (14)</button>
+            </div>
             <div class="sidebar-label" id="assignmentsSidebarTitle">Assignment Questions (12)</div>
             <div class="filter-pills" id="assignFilterPills" style="margin:0 0 10px 2px">
               <button class="pill active" data-assign-filter="all">All</button>
@@ -356,6 +361,7 @@
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
   <script src="site/data.js"></script>
   <script src="site/assignment_q2_11.js"></script>
+  <script src="site/graded_assign1.js"></script>
   <script src="site/assignment_lab.js"></script>
   <script src="site/labs_data.js"></script>
   <script src="site/labs_studio.js"></script>

@@ -352,9 +352,15 @@ def build_assignments() -> list[dict]:
     if not adir.is_dir():
         return []
     out = []
-    for p in sorted(adir.iterdir()):
+    for p in sorted(adir.rglob("*")):
         if p.is_file() and p.name != ".gitkeep":
-            item = {"name": p.name, "path": rel_url(p), "sizeBytes": p.stat().st_size}
+            item = {
+                "name": p.name,
+                "path": rel_url(p),
+                "folder": p.parent.name,
+                "isGraded": "graded" in p.relative_to(adir).parts,
+                "sizeBytes": p.stat().st_size,
+            }
             if p.suffix == ".ipynb":
                 item["notebook"] = read_ipynb_summary(p)
             out.append(item)

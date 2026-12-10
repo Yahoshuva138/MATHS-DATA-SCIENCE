@@ -3,6 +3,7 @@
 
   let deps = null;
   const uiState = {
+    activePack: "class6", // class6 | graded1
     assignmentIndex: 0,
     filter: "all", // all | solved | pending
     selectedNumber: "01",
@@ -920,6 +921,7 @@
   function render() {
     if (!deps) return;
     stopExpAnimation();
+    if (window.GradedAssign1) window.GradedAssign1.stopAnim();
     const assignment = getActiveAssignment();
     const { esc } = deps;
     const bannerEl = document.getElementById("assignmentsBanner");
@@ -927,16 +929,54 @@
     const workspaceEl = document.getElementById("assignmentWorkspace");
     const layoutEl = document.getElementById("assignmentsLayout");
     const navBadge = document.getElementById("assignmentsNavBadge");
+    const sidebarTitleEl = document.getElementById("assignmentsSidebarTitle");
+    const filterPillsEl = document.getElementById("assignFilterPills");
     if (!bannerEl || !listEl || !workspaceEl || !assignment) return;
 
-    const progress = loadProgress();
-    const questions = assignment.questions || [];
-    const solvedCount = questions.filter((q) => q.solved).length;
-    if (navBadge) navBadge.textContent = `${solvedCount}/${questions.length}`;
+    document.querySelectorAll("[data-assign-pack]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.assignPack === uiState.activePack);
+    });
+    if (filterPillsEl) {
+      filterPillsEl.classList.toggle("hidden", uiState.activePack === "graded1");
+    }
 
     if (layoutEl) {
       layoutEl.classList.toggle("presentation-mode", uiState.presentationMode);
     }
+
+    const questions = assignment.questions || [];
+    const solvedCount = questions.filter((q) => q.solved).length;
+    if (navBadge) {
+      navBadge.textContent = window.GradedAssign1 ? `${solvedCount}+14` : `${solvedCount}/${questions.length}`;
+    }
+
+    if (uiState.activePack === "graded1" && window.GradedAssign1) {
+      if (sidebarTitleEl) sidebarTitleEl.textContent = "Graded Assignment 1 (14)";
+      bannerEl.innerHTML = `
+        <div class="assign-topbar-left">
+          <span class="panel-eyebrow">TERM 2 • GRADED ASSIGNMENT 1 • SESSIONS 1–3</span>
+          <h2>Linear Algebra Graded Assignment 1 (Part A Common + Parts B &amp; C By Roll No)</h2>
+        </div>
+        <div class="assign-topbar-right">
+          <div class="assign-progress-pill">
+            <span class="assign-dot-live"></span>
+            <span>8 Common MCQs · 6 Roll-Dynamic Problems</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary" id="togglePresentationBtn">
+            ${uiState.presentationMode ? "Exit Presentation" : "🖥 Presentation Mode"}
+          </button>
+        </div>
+      `;
+      listEl.innerHTML = window.GradedAssign1.renderSidebar();
+      workspaceEl.innerHTML = window.GradedAssign1.renderWorkspace();
+      if (window.hljs) {
+        workspaceEl.querySelectorAll("pre code.language-python").forEach((b) => window.hljs.highlightElement(b));
+      }
+      return;
+    }
+
+    if (sidebarTitleEl) sidebarTitleEl.textContent = `Assignment Questions (${questions.length})`;
+    const progress = loadProgress();
 
     bannerEl.innerHTML = `
       <div class="assign-topbar-left">
@@ -1003,6 +1043,13 @@
 
   function bindEvents() {
     document.addEventListener("click", (e) => {
+      const packBtn = e.target.closest("[data-assign-pack]");
+      if (packBtn) {
+        uiState.activePack = packBtn.dataset.assignPack === "graded1" ? "graded1" : "class6";
+        render();
+        return;
+      }
+
       const filterBtn = e.target.closest("[data-assign-filter]");
       if (filterBtn) {
         uiState.filter = filterBtn.dataset.assignFilter;
@@ -1020,7 +1067,19 @@
 
       const openAssignBtn = e.target.closest("[data-open-assignment-q]");
       if (openAssignBtn) {
+        uiState.activePack = "class6";
         uiState.selectedNumber = openAssignBtn.dataset.openAssignmentQ || "01";
+        deps.switchTab("assignments");
+        render();
+        return;
+      }
+
+      const openGradedBtn = e.target.closest("[data-open-graded-assign]");
+      if (openGradedBtn) {
+        uiState.activePack = "graded1";
+        if (window.GradedAssign1 && openGradedBtn.dataset.openGradedAssign) {
+          window.GradedAssign1.selectQuestion(openGradedBtn.dataset.openGradedAssign);
+        }
         deps.switchTab("assignments");
         render();
         return;
@@ -1163,12 +1222,21 @@
   window.AssignmentLab = {
     init(injectedDeps) {
       deps = injectedDeps;
+      if (window.GradedAssign1) {
+        window.GradedAssign1.init(deps, render);
+      }
       bindEvents();
       render();
     },
     render,
     selectQuestion(qNum) {
+      uiState.activePack = "class6";
       uiState.selectedNumber = qNum;
+      render();
+    },
+    selectGradedQuestion(id) {
+      uiState.activePack = "graded1";
+      if (window.GradedAssign1) window.GradedAssign1.selectQuestion(id);
       render();
     },
   };

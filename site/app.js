@@ -608,25 +608,51 @@
       `
     );
 
-    const assignCards = DATA.assignments.map(
-      (a) => `
+    const gradedAssignCard = window.GradedAssign1
+      ? `
         <article class="card">
           <div class="card-top">
             <div>
-              <div class="card-meta">Assignment · Term 2</div>
+              <div class="card-meta">Graded Assignment 1 · Sessions 1–3</div>
+              <h4 class="card-title">Graded Assignment 1 (Part A + Roll-Dynamic Parts B &amp; C)</h4>
+            </div>
+            <span class="badge badge-available">14/14 Live</span>
+          </div>
+          <p class="muted">Part A (A1–A8) is common for all students; Parts B &amp; C dynamically compute your Roll Number dataset, LaTeX working, SVG visuals &amp; NumPy code.</p>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-primary" data-open-graded-assign="A1">✨ Open Graded Assign 1</button>
+            <button class="btn btn-sm btn-secondary" data-open-pdf="ASSIGNMENTS/graded/LA PART 1.pdf" data-pdf-title="LA PART 1.pdf">📄 Part 1 PDF</button>
+            <button class="btn btn-sm btn-outline" data-open-notebook-path="ASSIGNMENTS/graded/LA_ASSIGN1_student_template (1).ipynb">📓 Template .ipynb</button>
+          </div>
+        </article>
+      `
+      : "";
+
+    const assignCards = DATA.assignments.map((a) => {
+      const isPdf = a.name.toLowerCase().endsWith(".pdf");
+      const metaLabel = a.isGraded ? "Graded Assignment File · Term 2" : "Assignment · Term 2";
+      const primaryBtn = isPdf
+        ? `<button class="btn btn-sm btn-primary" data-open-pdf="${esc(a.path)}" data-pdf-title="${esc(a.name)}">📄 View PDF</button>`
+        : `<button class="btn btn-sm btn-primary" data-open-notebook-path="${esc(a.path)}">📓 View Notebook</button>`;
+      const downloadLbl = isPdf ? "⬇ Download .pdf" : "⬇ Download .ipynb";
+      return `
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <div class="card-meta">${metaLabel}</div>
               <h4 class="card-title">${esc(a.name)}</h4>
             </div>
             <span class="badge badge-info">${fmtBytes(a.sizeBytes)}</span>
           </div>
           <div class="card-actions">
-            <button class="btn btn-sm btn-primary" data-open-notebook-path="${esc(a.path)}">📓 View Notebook</button>
-            <a class="btn btn-sm btn-outline" href="${toUrl(a.path)}" download>⬇ Download .ipynb</a>
+            ${primaryBtn}
+            <a class="btn btn-sm btn-outline" href="${toUrl(a.path)}" download>${downloadLbl}</a>
           </div>
         </article>
-      `
-    );
+      `;
+    });
 
-    labsGrid.innerHTML = classAssignCards.join("") + labCards.join("") + assignCards.join("");
+    labsGrid.innerHTML = classAssignCards.join("") + gradedAssignCard + labCards.join("") + assignCards.join("");
   }
 
   // Render Notes & Study Docs
@@ -1046,6 +1072,41 @@
         }
       });
     });
+
+    if (window.GradedAssign1) {
+      (window.GradedAssign1.PART_A || []).forEach((gq) => {
+        const hay = `graded assignment 1 part a ${gq.id} ${gq.title} ${gq.prompt} ${gq.options.map((o) => o.text).join(" ")}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({
+            kind: "Graded Assign 1 (Part A)",
+            title: `${gq.id}: ${gq.title}`,
+            action: () => {
+              switchTab("assignments");
+              if (window.AssignmentLab) window.AssignmentLab.selectGradedQuestion(gq.id);
+            },
+          });
+        }
+      });
+      [
+        { id: "B1", title: "Angle, Orthogonal Projection & Distance", keys: "b1 part b roll projection cos theta dot" },
+        { id: "B2", title: "Hyperplane, Signed Distance & Half-Space", keys: "b2 part b roll hyperplane distance half-space w c" },
+        { id: "B3", title: "Linear Transformation, Columns & Determinant", keys: "b3 part b roll determinant matrix transform column view" },
+        { id: "C1", title: "Cosine Similarity Recommender (NumPy)", keys: "c1 part c roll cosine recommender argmax ratings" },
+        { id: "C2", title: "2D Rotation, Shear & Triangle Area (NumPy)", keys: "c2 part c roll triangle rotation det area" },
+        { id: "C3", title: "Two-Layer ReLU Network Forward Pass (NumPy)", keys: "c3 part c roll relu neural network W1 W2 b1 b2" },
+      ].forEach((bq) => {
+        if (`graded assignment 1 ${bq.id} ${bq.title} ${bq.keys}`.toLowerCase().includes(q)) {
+          hits.push({
+            kind: `Graded Assign 1 (Part ${bq.id[0]})`,
+            title: `${bq.id}: ${bq.title}`,
+            action: () => {
+              switchTab("assignments");
+              if (window.AssignmentLab) window.AssignmentLab.selectGradedQuestion(bq.id);
+            },
+          });
+        }
+      });
+    }
 
     Object.entries(window.LABS_CURRICULUM || {}).forEach(([labId, labObj]) => {
       (labObj.exercises || []).forEach((ex) => {
