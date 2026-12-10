@@ -3,8 +3,9 @@
 __pycache__/
 *.py[cod]
 
-# Exclude large generated topic MP4s in videos/ and any big class recordings
-videos/**/*.mp4
+# Exclude original 1080p topic MP4s & drafts (web-optimized video_web.mp4 is tracked for GitHub Pages)
+videos/**/video.mp4
+videos/**/draft.mp4
 *_Class_Scaler_Academy.mp4
 *.mkv
 *.avi
