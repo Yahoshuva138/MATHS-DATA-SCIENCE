@@ -166,7 +166,8 @@
     if (panel && !panel.classList.contains("active")) return;
 
     if (!mermaidInitialized) {
-      window.mermaid.initialize({ startOnLoad: false, theme: "dark" });
+      const isDark = document.documentElement.classList.contains("dark");
+      window.mermaid.initialize({ startOnLoad: false, theme: isDark ? "dark" : "default" });
       mermaidInitialized = true;
     }
 
@@ -522,6 +523,10 @@
             ? `<a class="btn btn-sm btn-outline" href="https://vector-ops-simulator.higgsfield.app/" target="_blank" rel="noopener noreferrer">Vector Ops Simulator ↗</a>`
             : "";
 
+        const assignBtn = c.assignment
+          ? `<button class="btn btn-sm btn-primary" data-open-assignment-q="01">✨ Assignment Lab (${c.assignment.solvedCount}/${c.assignment.totalQuestions})</button>`
+          : "";
+
         return `
           <article class="card ${c.status === "upcoming" ? "upcoming" : ""}">
             <div class="card-top">
@@ -532,6 +537,7 @@
               ${badge}
             </div>
             <div class="card-actions">
+              ${assignBtn}
               ${notesBtn}
               ${animBtns}
               ${simBtn}
@@ -578,6 +584,24 @@
       `;
     });
 
+    const classAssignCards = (DATA.classAssignments || []).map(
+      (ca) => `
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <div class="card-meta">Class ${ca.classNumber} Interactive Assignment · ${esc(ca.date)}</div>
+              <h4 class="card-title">${esc(ca.classTitle)} (${ca.totalQuestions} Questions)</h4>
+            </div>
+            <span class="badge badge-available">${ca.solvedCount}/${ca.totalQuestions} Solved</span>
+          </div>
+          <p class="muted">Step-by-step interactive concept labs, self-check MCQs, visual proofs, and reference images.</p>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-primary" data-open-assignment-q="01">✨ Open Assignments Lab</button>
+          </div>
+        </article>
+      `
+    );
+
     const assignCards = DATA.assignments.map(
       (a) => `
         <article class="card">
@@ -596,7 +620,7 @@
       `
     );
 
-    labsGrid.innerHTML = labCards.join("") + assignCards.join("");
+    labsGrid.innerHTML = classAssignCards.join("") + labCards.join("") + assignCards.join("");
   }
 
   // Render Notes & Study Docs
@@ -997,6 +1021,22 @@
       }
     });
 
+    (DATA.classAssignments || []).forEach((ca) => {
+      (ca.questions || []).forEach((aq) => {
+        const hay = `q${aq.number} ${aq.title} ${aq.problemStatement} ${aq.options.map((o) => o.text).join(" ")}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({
+            kind: `Class ${ca.classNumber} Assignment`,
+            title: `Q${aq.number}: ${aq.title}`,
+            action: () => {
+              switchTab("assignments");
+              if (window.AssignmentLab) window.AssignmentLab.selectQuestion(aq.number);
+            },
+          });
+        }
+      });
+    });
+
     DATA.programs.forEach((p, idx) => {
       if (`${p.title} ${p.slug} ${p.readmeContent}`.toLowerCase().includes(q)) {
         hits.push({
@@ -1280,8 +1320,58 @@
     }
   }
 
+  const THEME_STORAGE_KEY = "maths_ds_theme_v1";
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    const root = document.documentElement;
+    root.classList.toggle("dark", isDark);
+    root.classList.toggle("light", !isDark);
+    const icon = document.getElementById("themeToggleIcon");
+    const lbl = document.getElementById("themeToggleLabel");
+    if (icon) icon.textContent = isDark ? "☀️" : "🌙";
+    if (lbl) lbl.textContent = isDark ? "Light" : "Dark";
+    const hljsLink = document.getElementById("hljsThemeLink");
+    if (hljsLink) {
+      hljsLink.href = isDark
+        ? "https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github-dark.min.css"
+        : "https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css";
+    }
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+    } catch (_) {}
+  }
+
+  function initTheme() {
+    let saved = "light";
+    try {
+      saved = localStorage.getItem(THEME_STORAGE_KEY) || "light";
+    } catch (_) {}
+    applyTheme(saved);
+    const btn = document.getElementById("themeToggleBtn");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+        applyTheme(next);
+      });
+    }
+  }
+
+  initTheme();
+
   // Initial render
   renderOverview();
+  if (window.AssignmentLab) {
+    window.AssignmentLab.init({
+      DATA,
+      esc,
+      toUrl,
+      renderMarkdown,
+      openImageModal,
+      copyToClipboard,
+      switchTab,
+    });
+  }
   renderNotes();
   renderNotebooks();
   renderCodeLab();

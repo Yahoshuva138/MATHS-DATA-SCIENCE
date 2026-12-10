@@ -115,6 +115,128 @@ def read_html_title(html_path: Path) -> str:
     return html_path.stem.replace("_", " ").title()
 
 
+def parse_assignment_question(md_path: Path, sol_dir: Path, img_dir: Path) -> dict:
+    raw = md_path.read_text(encoding="utf-8")
+    lines = raw.splitlines()
+    title = md_path.stem
+    m_num = re.match(r"^(\d+)\s*-\s*(.+)$", md_path.stem)
+    qnum = m_num.group(1).zfill(2) if m_num else md_path.stem
+    if m_num:
+        title = m_num.group(2).strip()
+
+    for line in lines:
+        if line.startswith("# "):
+            title = line[2:].strip()
+            break
+
+    def extract_meta(label: str) -> str:
+        pat = re.compile(rf"\*\*{re.escape(label)}:\*\*\s*\r?\n([^\r\n]+)")
+        m = pat.search(raw)
+        return m.group(1).strip() if m else ""
+
+    session = extract_meta("Session")
+    qnum_meta = extract_meta("Question Number")
+    if qnum_meta:
+        qnum = qnum_meta.zfill(2) if qnum_meta.isdigit() else qnum_meta
+    qtype = extract_meta("Question Type")
+    export_date = extract_meta("Export Date")
+
+    prob_match = re.search(r"## Problem Statement\s*\r?\n([\s\S]*?)(?=\r?\n## Options|\Z)", raw)
+    prob_raw = prob_match.group(1).strip() if prob_match else ""
+    answer_type = ""
+    prob_lines = []
+    for ln in prob_raw.splitlines():
+        if ln.strip().startswith("Answer Type:"):
+            answer_type = ln.strip().split("Answer Type:", 1)[1].strip()
+        else:
+            prob_lines.append(ln)
+    problem_statement = "\n".join(prob_lines).strip()
+
+    options = []
+    opts_match = re.search(r"## Options\s*\r?\n([\s\S]*)$", raw)
+    if opts_match:
+        for ln in opts_match.group(1).splitlines():
+            om = re.match(r"^\s*-\s*\[[ xX]?\]\s*\*\*([A-Z])\)\*\*\s*(.+)$", ln)
+            if om:
+                options.append({"id": om.group(1), "text": om.group(2).strip()})
+
+    sol_path = sol_dir / f"{qnum}.json"
+    sol = json.loads(sol_path.read_text(encoding="utf-8")) if sol_path.is_file() else None
+
+    images = []
+    seen_paths = set()
+    if sol and isinstance(sol.get("images"), list):
+        for img in sol["images"]:
+            src = img.get("path") or img.get("src") or ""
+            if src and src not in seen_paths:
+                seen_paths.add(src)
+                images.append(
+                    {
+                        "title": img.get("title", f"Question {qnum} Visual"),
+                        "caption": img.get("caption", ""),
+                        "role": img.get("role", "Reference Image"),
+                        "path": src,
+                    }
+                )
+
+    if img_dir.is_dir():
+        img_exts = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
+        prefix_re = re.compile(rf"^(?:q?{re.escape(qnum)}|q{int(qnum) if qnum.isdigit() else qnum})(?:[_-]|$)", re.I)
+        for p in sorted(img_dir.iterdir()):
+            if p.is_file() and p.suffix.lower() in img_exts and prefix_re.match(p.stem):
+                rpath = rel_url(p)
+                if rpath not in seen_paths:
+                    seen_paths.add(rpath)
+                    images.append(
+                        {
+                            "title": p.stem.replace("_", " ").replace("-", " ").title(),
+                            "caption": f"Attached image for Question {qnum}",
+                            "role": "Attached Image",
+                            "path": rpath,
+                        }
+                    )
+
+    return {
+        "number": qnum,
+        "title": title,
+        "session": session,
+        "questionType": qtype or "Multiple Correct MCQ",
+        "answerType": answer_type or "Select ALL that apply.",
+        "exportDate": export_date,
+        "mdPath": rel_url(md_path),
+        "problemStatement": problem_statement,
+        "options": options,
+        "rawMarkdown": raw,
+        "images": images,
+        "solved": sol is not None,
+        "solution": sol,
+    }
+
+
+def build_class_assignment(class_dir: Path, num: int, title: str, date_str: str) -> dict | None:
+    adir = class_dir / "ASSIGNMENT"
+    if not adir.is_dir():
+        return None
+    md_files = sorted(adir.glob("*.md"))
+    if not md_files:
+        return None
+    sol_dir = adir / "solutions"
+    img_dir = adir / "images"
+    questions = [parse_assignment_question(p, sol_dir, img_dir) for p in md_files]
+    solved_count = sum(1 for q in questions if q["solved"])
+    return {
+        "id": f"class-{num}-assignment",
+        "classId": f"class-{num}",
+        "classNumber": num,
+        "classTitle": title,
+        "date": date_str,
+        "folderPath": rel_url(adir),
+        "totalQuestions": len(questions),
+        "solvedCount": solved_count,
+        "questions": questions,
+    }
+
+
 def build_classes() -> list[dict]:
     dirs = [d for d in ROOT.iterdir() if d.is_dir() and d.name.startswith("Class ")]
     items = []
@@ -158,7 +280,8 @@ def build_classes() -> list[dict]:
             if mp4s
             else None
         )
-        has_content = bool(pdfs or html_demos or docs or summary_video)
+        assignment = build_class_assignment(d, num, title, date_str)
+        has_content = bool(pdfs or html_demos or docs or summary_video or assignment)
         items.append(
             {
                 "id": f"class-{num}",
@@ -172,6 +295,7 @@ def build_classes() -> list[dict]:
                 "htmlDemos": html_demos,
                 "docs": docs,
                 "summaryVideo": summary_video,
+                "assignment": assignment,
             }
         )
     return sorted(items, key=lambda x: x["number"])
@@ -441,6 +565,8 @@ def main() -> None:
             }
         )
 
+    class_assignments = [cls["assignment"] for cls in classes if cls.get("assignment")]
+
     payload = {
         "repo": {
             "name": "MATHS-DATA-SCIENCE",
@@ -451,6 +577,7 @@ def main() -> None:
         },
         "animations": animations,
         "classes": classes,
+        "classAssignments": class_assignments,
         "labs": build_labs(),
         "assignments": build_assignments(),
         "notebooks": build_notebooks(),

@@ -1,0 +1,74 @@
+{
+  "questionNumber": "01",
+  "title": "Shapes and Order",
+  "correctOptions": ["A", "C", "E"],
+  "conceptTags": [
+    "Matrix Dimensions",
+    "Domino Rule",
+    "Associativity",
+    "Non-Commutativity",
+    "Transpose Reversal"
+  ],
+  "images": [],
+  "interactiveId": "q01-shapes-order",
+  "keyTakeaway": "Matrix product $X_{m \\times k} Y_{k \\times n}$ is defined **iff** the inner dimensions match ($k = k$), yielding outer shape $m \\times n$. Multiplication is associative ($(AB)C = A(BC)$), NOT commutative ($AB \\ne BA$), and reverses order under transpose ($(AB)^T = B^T A^T$).",
+  "coreRule": {
+    "title": "The Domino & Transpose Rules",
+    "formula": "$$A_{m \\times k} \\cdot B_{k \\times n} = (AB)_{m \\times n}, \\qquad (AB)^T = B^T A^T$$",
+    "summary": "Write shapes side by side: if the two touching inner numbers are equal, they cancel out and the outer numbers give the output shape. Under transpose, both dimensions swap ($m \\times n \\to n \\times m$) and the product order flips like putting on and taking off socks and shoes."
+  },
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "ABC is 3 x 3.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "(3 × 2) · (2 × 4) · (4 × 3) → (3 × 4) · (4 × 3) → 3 × 3",
+      "explanation": "Join $A_{3 \\times 2}$ and $B_{2 \\times 4}$: inner dimensions match ($2 = 2$), producing $AB$ of shape $3 \\times 4$. Then join $(AB)_{3 \\times 4}$ with $C_{4 \\times 3}$: inner dimensions match ($4 = 4$), leaving outer dimensions **$3 \\times 3$**. (Associatively, $A(BC) = (3 \\times 2)(2 \\times 3) = 3 \\times 3$ as well!)"
+    },
+    {
+      "id": "B",
+      "statement": "CB is defined and is 4 x 4.",
+      "isCorrect": false,
+      "verdict": "False (Dimension Clash)",
+      "shapeTrace": "C (4 × 3) · B (2 × 4) → inner 3 ≠ 2 → UNDEFINED",
+      "explanation": "Although the outer numbers are $4$ and $4$, the inner dimensions are $\\text{cols}(C) = 3$ and $\\text{rows}(B) = 2$. Because $3 \\ne 2$, rows of $C$ (length 3) cannot form dot products with columns of $B$ (length 2). **$CB$ does not exist.**"
+    },
+    {
+      "id": "C",
+      "statement": "AB is 3 x 4.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "A (3 × 2) · B (2 × 4) → inner 2 = 2 → 3 × 4",
+      "explanation": "Matrix $A$ has $2$ columns and matrix $B$ has $2$ rows. The inner $2$s match and collapse, leaving outer dimensions **$3 \\times 4$**."
+    },
+    {
+      "id": "D",
+      "statement": "BA is defined.",
+      "isCorrect": false,
+      "verdict": "False (Order Matters!)",
+      "shapeTrace": "B (2 × 4) · A (3 × 2) → inner 4 ≠ 3 → UNDEFINED",
+      "explanation": "$AB$ is defined ($3 \\times 4$), yet reversing the order gives $B_{2 \\times 4} A_{3 \\times 2}$ where inner dimensions $4 \\ne 3$ clash! Matrix multiplication is **not commutative** — even existence depends on order."
+    },
+    {
+      "id": "E",
+      "statement": "(AB)^T = B^T A^T, and it is 4 x 3.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "(3 × 4)^T = 4 × 3  and  B^T (4 × 2) · A^T (2 × 3) = 4 × 3",
+      "explanation": "By the **socks-and-shoes transpose rule**, $(AB)^T = B^T A^T$. Here $B^T$ is $4 \\times 2$ and $A^T$ is $2 \\times 3$, so their inner $2$s match and $B^T A^T$ has shape **$4 \\times 3$**, matching $(AB)^T$ ($3 \\times 4$ transposed). Contrast this with $A^T B^T = (2 \\times 3)(4 \\times 2)$, which is undefined."
+    }
+  ],
+  "dataScienceConnection": {
+    "title": "Why Shapes & Order Matter in ML / Data Science",
+    "points": [
+      "**Neural Network Layers:** A batch of $N$ samples with $d$ features ($X_{N \\times d}$) multiplied by weights $W_{d \\times h}$ outputs $Z_{N \\times h}$. Reversing to $W X$ immediately raises a shape mismatch unless dimensions align.",
+      "**Matrix Chain Optimization:** $(AB)C$ costs $3\\cdot 2\\cdot 4 + 3\\cdot 4\\cdot 3 = 60$ multiplications, while $A(BC)$ costs $2\\cdot 4\\cdot 3 + 3\\cdot 2\\cdot 3 = 42$ multiplications — same $3 \\times 3$ matrix, **30% fewer FLOPs** (`np.linalg.multi_dot` optimizes this automatically!).",
+      "**Backpropagation & Covariance:** Gradients and Gram matrices ($X^T X$ vs $X X^T$) rely on $(AB)^T = B^T A^T$ to keep feature and sample axes aligned."
+    ]
+  },
+  "pythonCheck": {
+    "code": "import numpy as np\n\nA = np.arange(6).reshape(3, 2)\nB = np.arange(8).reshape(2, 4)\nC = np.arange(12).reshape(4, 3)\n\nprint('A:', A.shape, 'B:', B.shape, 'C:', C.shape)\nprint('(A @ B).shape =', (A @ B).shape)\nprint('(A @ B @ C).shape =', (A @ B @ C).shape)\nprint('((A @ B).T).shape =', (A @ B).T.shape)\nprint('(B.T @ A.T).shape =', (B.T @ A.T).shape)\nprint('(AB).T == B.T @ A.T exact:', np.array_equal((A @ B).T, B.T @ A.T))\n\nfor name, fn in [('C @ B', lambda: C @ B), ('B @ A', lambda: B @ A), ('A.T @ B.T', lambda: A.T @ B.T)]:\n    try:\n        print(name, fn().shape)\n    except ValueError as e:\n        print(name, '-> ValueError:', e)",
+    "expectedOutput": "A: (3, 2) B: (2, 4) C: (4, 3)\n(A @ B).shape = (3, 4)\n(A @ B @ C).shape = (3, 3)\n((A @ B).T).shape = (4, 3)\n(B.T @ A.T).shape = (4, 3)\n(AB).T == B.T @ A.T exact: True\nC @ B -> ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 2 is different from 3)\nB @ A -> ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 3 is different from 4)\nA.T @ B.T -> ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 4 is different from 3)"
+  }
+}

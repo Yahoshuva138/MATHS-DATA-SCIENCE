@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github-dark.min.css" />
+  <link id="hljsThemeLink" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css" />
   <link rel="stylesheet" href="site/styles.css" />
 </head>
 <body>
@@ -27,14 +27,19 @@
           <span class="search-icon" aria-hidden="true">⌕</span>
           <input id="globalSearch" type="search" placeholder="Search classes, topics, code, transcripts... (/)" autocomplete="off" />
         </label>
+        <button id="themeToggleBtn" type="button" class="btn btn-outline theme-toggle-btn" title="Switch Light / Dark Mode" aria-label="Toggle Light and Dark Mode">
+          <span id="themeToggleIcon">🌙</span>
+          <span id="themeToggleLabel">Dark</span>
+        </button>
         <a id="githubLink" class="btn btn-outline" href="https://github.com/Yahoshuva138/MATHS-DATA-SCIENCE" target="_blank" rel="noopener">
-          GitHub Repo ↗
+          GitHub ↗
         </a>
       </div>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary Sections">
       <button class="tab-btn active" data-tab="overview">Overview &amp; Syllabus</button>
+      <button class="tab-btn" data-tab="assignments">Assignments Lab <span id="assignmentsNavBadge" class="tab-badge">1/12</span></button>
       <button class="tab-btn" data-tab="notes">Notes &amp; Study Docs</button>
       <button class="tab-btn" data-tab="notebooks">Notebooks &amp; Labs</button>
       <button class="tab-btn" data-tab="codelab">Python Code Lab</button>
@@ -59,7 +64,8 @@
             and 30 visual topic explainers with chapter breakdowns and full speech transcripts.
           </p>
           <div class="hero-cta">
-            <button class="btn btn-primary" data-jump-tab="notes">Open Notes Reader</button>
+            <button class="btn btn-primary" data-jump-tab="assignments">✨ Interactive Assignments Lab</button>
+            <button class="btn btn-secondary" data-jump-tab="notes">Open Notes Reader</button>
             <button class="btn btn-secondary" data-jump-tab="notebooks">Browse Labs &amp; Notebooks</button>
             <button class="btn btn-secondary" data-jump-tab="animator">Vector Animator</button>
             <button class="btn btn-secondary" data-jump-tab="explainers">Explore 30 Topic Explainers</button>
@@ -157,6 +163,26 @@
             <a class="btn btn-sm btn-outline" href="https://github.com/Yahoshuva138/MATHS-DATA-SCIENCE" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- TAB 1B: INTERACTIVE ASSIGNMENTS LAB -->
+    <section id="tab-assignments" class="tab-panel">
+      <div id="assignmentsBanner" class="assign-topbar-bar"></div>
+      <div id="assignmentsLayout" class="reader-layout assign-layout">
+        <aside id="assignSidebar" class="sidebar">
+          <div class="sidebar-group">
+            <div class="sidebar-label" id="assignmentsSidebarTitle">Assignment Questions (12)</div>
+            <div class="filter-pills" id="assignFilterPills" style="margin:0 0 10px 2px">
+              <button class="pill active" data-assign-filter="all">All</button>
+              <button class="pill" data-assign-filter="solved">Solved</button>
+              <button class="pill" data-assign-filter="pending">Queued</button>
+            </div>
+            <div id="assignmentQuestionList" class="sidebar-list"></div>
+          </div>
+        </aside>
+
+        <div class="assign-main-col" id="assignmentWorkspace"></div>
       </div>
     </section>
 
@@ -308,6 +334,7 @@
   <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
   <script src="site/data.js"></script>
+  <script src="site/assignment_lab.js"></script>
   <script src="site/app.js"></script>
 </body>
 </html>
