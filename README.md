@@ -39,7 +39,7 @@ Coursework, lecture decks, study notes, Jupyter notebooks, lab materials, Python
 - [`programs/`](./programs) — Annotated program folders with execution flow diagrams (`01_vectors_and_combinations` through `07_hyperplane_linear_classifier`).
 - [`images/`](./images) — High-resolution analytical plots for vector combinations, NumPy vs Python benchmarks, cosine similarity, projections, and hyperplanes.
 - [`frames/`](./frames) & [`vector/`](./vector) — Step-by-step diagrams and classroom scratch scripts.
-- [`videos/`](./videos) — 30 topic explainer bundles with stills, contact sheets, `.srt`/`.vtt` transcripts, chapter markers, cover images, and `report.json` metadata (large `.mp4` binaries in `videos/` and full class recordings are excluded via `.gitignore`).
+- [`videos/`](./videos) — 30 topic explainer bundles with web-optimized `video_web.mp4` videos (deployed to GitHub Pages), stills, contact sheets, `.srt`/`.vtt` transcripts, chapter markers, cover images, and `report.json` metadata (original full-res `video.mp4` binaries and large class recordings stay local via `.gitignore`).
 
 ---
 

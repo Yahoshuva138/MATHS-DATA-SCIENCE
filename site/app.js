@@ -256,7 +256,11 @@
     if (customBase) {
       return `${customBase}/${encodeURIComponent(v.slug)}/video.mp4`;
     }
-    return toUrl(v.videoPath || `videos/${v.slug}/video.mp4`);
+    const isLocalHost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.protocol === "file:";
+    if (isLocalHost && v.localVideoPath) {
+      return toUrl(v.localVideoPath);
+    }
+    return toUrl(v.videoPath || `videos/${v.slug}/video_web.mp4`);
   }
 
   function openVideoExplainerModal(slug, opts = {}) {
@@ -375,14 +379,23 @@
         } else {
           fallbackEl.innerHTML = `
             <strong>Video file unavailable on this host:</strong>
-            <code>${esc(v.videoPath || `videos/${v.slug}/video.mp4`)}</code>.
-            Large MP4 files are excluded from GitHub Pages to stay within repository limits—run locally via
-            <code>python site/serve.py</code> or set an external video host URL via <strong>⚙ Video Source</strong> above.
+            <code>${esc(v.videoPath || `videos/${v.slug}/video_web.mp4`)}</code>.
+            Run locally via <code>python site/serve.py</code> or set an external video host URL via <strong>⚙ Video Source</strong> above.
           `;
         }
       };
 
+      const webFallbackUrl = toUrl(v.videoPath || `videos/${v.slug}/video_web.mp4`);
+      let triedWebFallback = false;
+
       videoEl.addEventListener("error", () => {
+        if (!triedWebFallback && videoEl.getAttribute("src") !== webFallbackUrl) {
+          triedWebFallback = true;
+          videoEl.src = webFallbackUrl;
+          videoEl.load();
+          if (seekSec === null && shouldAutoplay) videoEl.play().catch(() => {});
+          return;
+        }
         showPlaybackNotice(videoEl.error ? videoEl.error.code : 0);
       });
 
