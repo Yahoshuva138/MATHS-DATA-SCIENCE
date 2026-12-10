@@ -9,7 +9,43 @@
     "Non-Commutativity",
     "Transpose Reversal"
   ],
-  "images": [],
+  "images": [
+    {
+      "exp": 1,
+      "title": "Q1 OP1 — Step-by-Step Dimensions of ABC",
+      "caption": "(3×2) × (2×4) → (3×4), then (3×4) × (4×3) → 3×3",
+      "role": "Self-Made Visual",
+      "path": "Class 6 - Solving Ax = b - Elimination and LU (30-11-2026)/ASSIGNMENT/SELF MADE/Q1 OP1.jpeg"
+    },
+    {
+      "exp": 2,
+      "title": "Q1 OP2 — Why CB is Undefined",
+      "caption": "C (4×3) × B (2×4) fails inner dimension check (3 ≠ 2)",
+      "role": "Self-Made Visual",
+      "path": "Class 6 - Solving Ax = b - Elimination and LU (30-11-2026)/ASSIGNMENT/SELF MADE/Q1 OP2.jpeg"
+    },
+    {
+      "exp": 3,
+      "title": "Q1 OP3 — Dimensions of AB",
+      "caption": "A (3×2) × B (2×4) → AB (3×4)",
+      "role": "Self-Made Visual",
+      "path": "Class 6 - Solving Ax = b - Elimination and LU (30-11-2026)/ASSIGNMENT/SELF MADE/Q1 OP3.jpeg"
+    },
+    {
+      "exp": 4,
+      "title": "Q1 OP4 — Why BA is Undefined",
+      "caption": "B (2×4) × A (3×2) fails inner dimension check (4 ≠ 3)",
+      "role": "Self-Made Visual",
+      "path": "Class 6 - Solving Ax = b - Elimination and LU (30-11-2026)/ASSIGNMENT/SELF MADE/Q1 OP4.jpeg"
+    },
+    {
+      "exp": 5,
+      "title": "Q1 OP5 — Transpose Reversal (AB)ᵀ = BᵀAᵀ",
+      "caption": "Both (AB)ᵀ and BᵀAᵀ yield 4×3",
+      "role": "Self-Made Visual",
+      "path": "Class 6 - Solving Ax = b - Elimination and LU (30-11-2026)/ASSIGNMENT/SELF MADE/Q1 OP5.jpeg"
+    }
+  ],
   "interactiveId": "q01-shapes-order",
   "keyTakeaway": "Matrix product $X_{m \\times k} Y_{k \\times n}$ is defined **iff** the inner dimensions match ($k = k$), yielding outer shape $m \\times n$. Multiplication is associative ($(AB)C = A(BC)$), NOT commutative ($AB \\ne BA$), and reverses order under transpose ($(AB)^T = B^T A^T$).",
   "coreRule": {

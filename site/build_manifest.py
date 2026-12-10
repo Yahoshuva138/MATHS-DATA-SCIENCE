@@ -175,26 +175,29 @@ def parse_assignment_question(md_path: Path, sol_dir: Path, img_dir: Path) -> di
                         "title": img.get("title", f"Question {qnum} Visual"),
                         "caption": img.get("caption", ""),
                         "role": img.get("role", "Reference Image"),
+                        "exp": img.get("exp"),
                         "path": src,
                     }
                 )
 
-    if img_dir.is_dir():
-        img_exts = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
-        prefix_re = re.compile(rf"^(?:q?{re.escape(qnum)}|q{int(qnum) if qnum.isdigit() else qnum})(?:[_-]|$)", re.I)
-        for p in sorted(img_dir.iterdir()):
-            if p.is_file() and p.suffix.lower() in img_exts and prefix_re.match(p.stem):
-                rpath = rel_url(p)
-                if rpath not in seen_paths:
-                    seen_paths.add(rpath)
-                    images.append(
-                        {
-                            "title": p.stem.replace("_", " ").replace("-", " ").title(),
-                            "caption": f"Attached image for Question {qnum}",
-                            "role": "Attached Image",
-                            "path": rpath,
-                        }
-                    )
+    scan_dirs = [img_dir, md_path.parent / "SELF MADE"]
+    img_exts = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
+    prefix_re = re.compile(rf"^(?:q?{re.escape(qnum)}|q{int(qnum) if qnum.isdigit() else qnum})(?:[\s_-]|$)", re.I)
+    for sdir in scan_dirs:
+        if sdir.is_dir():
+            for p in sorted(sdir.iterdir()):
+                if p.is_file() and p.suffix.lower() in img_exts and prefix_re.match(p.stem):
+                    rpath = rel_url(p)
+                    if rpath not in seen_paths:
+                        seen_paths.add(rpath)
+                        images.append(
+                            {
+                                "title": p.stem.replace("_", " ").replace("-", " ").strip(),
+                                "caption": f"Attached visual for Question {qnum}",
+                                "role": "Self-Made Visual" if sdir.name == "SELF MADE" else "Attached Image",
+                                "path": rpath,
+                            }
+                        )
 
     return {
         "number": qnum,

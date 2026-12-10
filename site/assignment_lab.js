@@ -415,8 +415,9 @@
     const sol = activeQ.solution;
     const activeExp = uiState.q01.activeExp;
     const hasImages = activeQ.images && activeQ.images.length > 0;
-    const imgDrawerOpen = uiState.showImagesDrawer[activeQ.number] ?? hasImages;
+    const imgDrawerOpen = Boolean(uiState.showImagesDrawer[activeQ.number]);
     const codeDrawerOpen = Boolean(uiState.showCodeDrawer[activeQ.number]);
+    const expImg = (activeQ.images || []).find((im) => im.exp === activeExp);
 
     const optionsHtml = activeQ.options
       .map((opt, idx) => {
@@ -572,7 +573,14 @@
                 )
                 .join("")}
             </div>
-            <button type="button" class="btn btn-animate" id="animateExpBtn">▶ <span id="animateExpLabel">Animate Step-by-Step</span></button>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              ${
+                expImg
+                  ? `<button type="button" class="btn btn-sm btn-outline" data-lightbox-src="${esc(expImg.path)}" data-lightbox-title="${esc(expImg.title)}" data-lightbox-caption="${esc(expImg.caption)}">🖼 Diagram</button>`
+                  : ""
+              }
+              <button type="button" class="btn btn-animate" id="animateExpBtn">▶ <span id="animateExpLabel">Animate Step-by-Step</span></button>
+            </div>
           </div>
           <div id="expSlideCanvas" class="exp-canvas">
             ${renderQ01ExpCanvas(activeExp)}
@@ -768,11 +776,7 @@
       }
 
       if (e.target.closest("#toggleImgDrawerBtn")) {
-        const cur = uiState.showImagesDrawer[uiState.selectedNumber];
-        const assignment = getActiveAssignment();
-        const activeQ = assignment?.questions.find((q) => q.number === uiState.selectedNumber);
-        const fallback = Boolean(activeQ?.images?.length);
-        uiState.showImagesDrawer[uiState.selectedNumber] = !(cur ?? fallback);
+        uiState.showImagesDrawer[uiState.selectedNumber] = !uiState.showImagesDrawer[uiState.selectedNumber];
         render();
         return;
       }
