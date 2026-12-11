@@ -1,0 +1,65 @@
+{
+  "questionNumber": "03",
+  "title": "Distance Between Data Vectors",
+  "session": "Session 1",
+  "group": "vectors",
+  "correctOptions": [
+    "A",
+    "C",
+    "D"
+  ],
+  "conceptTags": [
+    "Euclidean Distance",
+    "L1 Distance",
+    "Metric Symmetry"
+  ],
+  "interactiveId": "practice-q03",
+  "keyTakeaway": "Distance is symmetric; d_2(p,q)=sqrt(200)~14.14 < d_2(p,r)=sqrt(1200)~34.64 < d_2(q,r)=sqrt(1400)~37.42; L1(p,q)=20.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "The distance from p to q equals the distance from q to p.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "||p - q|| = ||q - p|| (symmetry)",
+      "explanation": "Distance is symmetric: ||p - q|| = ||q - p||."
+    },
+    {
+      "id": "B",
+      "statement": "The distance from q to r is smaller than the distance from p to r.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "d(q, r) = sqrt(1400) ~ 37.42 > d(p, r) = sqrt(1200) ~ 34.64",
+      "explanation": "d(q, r) = sqrt(1400), about 37.42, which is larger than 34.64."
+    },
+    {
+      "id": "C",
+      "statement": "The Euclidean distance between p and q is about 14.14.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "||p - q||_2 = sqrt(10^2 + 0^2 + (-10)^2) = sqrt(200) ~ 14.142",
+      "explanation": "sqrt(10^2 + 0^2 + 10^2) = sqrt(200)."
+    },
+    {
+      "id": "D",
+      "statement": "p is closer to q than it is to r.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "d(p, q) ~ 14.14 < d(p, r) ~ 34.64",
+      "explanation": "d(p, r) = sqrt(1200), about 34.64, which is much larger than 14.14."
+    },
+    {
+      "id": "E",
+      "statement": "The L1 distance between p and q is also 14.14.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "||p - q||_1 = |10| + |0| + |-10| = 20",
+      "explanation": "The L1 distance is |10| + |0| + |10| = 20."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\np, q, r = np.array([80,70,90]), np.array([70,70,100]), np.array([60,50,70])\nprint('d2(p,q) =', round(np.linalg.norm(p - q), 4))\nprint('d2(p,r) =', round(np.linalg.norm(p - r), 4))\nprint('d2(q,r) =', round(np.linalg.norm(q - r), 4))\nprint('d1(p,q) =', np.linalg.norm(p - q, 1))",
+    "expectedOutput": "d2(p,q) = 14.1421\nd2(p,r) = 34.641\nd2(q,r) = 37.4166\nd1(p,q) = 20.0"
+  },
+  "images": []
+}

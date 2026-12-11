@@ -1,0 +1,66 @@
+{
+  "questionNumber": "01",
+  "title": "Norms and Unit Vectors",
+  "session": "Session 1",
+  "group": "vectors",
+  "correctOptions": [
+    "B",
+    "D",
+    "E"
+  ],
+  "conceptTags": [
+    "L1 Norm",
+    "L2 Norm",
+    "Scaling",
+    "Unit Vector"
+  ],
+  "interactiveId": "practice-q01",
+  "keyTakeaway": "For v = (6, -8): ||v||_2 = 10, ||v||_1 = 14 (>= ||v||_2), ||2v|| = 20, and unit vector v_hat = (0.6, -0.8).",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "The L1 norm of a vector is always smaller than its L2 norm.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "||x||_1 >= ||x||_2 always (here 14 > 10)",
+      "explanation": "It is the other way round: the L1 norm is at least the L2 norm."
+    },
+    {
+      "id": "B",
+      "statement": "||v|| (the L2 length) is 10.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "sqrt(6^2 + (-8)^2) = sqrt(36 + 64) = 10",
+      "explanation": "36 + 64 = 100, and the square root is 10."
+    },
+    {
+      "id": "C",
+      "statement": "||2v|| = 40.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "||2v|| = |2| * ||v|| = 2 * 10 = 20 != 40",
+      "explanation": "Doubling v doubles the length: ||2v|| = 20."
+    },
+    {
+      "id": "D",
+      "statement": "The L1 norm of v is 14.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "||v||_1 = |6| + |-8| = 6 + 8 = 14",
+      "explanation": "|6| + |-8| = 14."
+    },
+    {
+      "id": "E",
+      "statement": "The unit vector in the direction of v is (0.6, -0.8).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "v / ||v|| = (6, -8) / 10 = (0.6, -0.8)",
+      "explanation": "Divide v by its length 10."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nv = np.array([6.0, -8.0])\nprint('||v||_2 =', np.linalg.norm(v))\nprint('||v||_1 =', np.linalg.norm(v, 1))\nprint('||2v||_2 =', np.linalg.norm(2 * v))\nprint('unit(v) =', v / np.linalg.norm(v))",
+    "expectedOutput": "||v||_2 = 10.0\n||v||_1 = 14.0\n||2v||_2 = 20.0\nunit(v) = [ 0.6 -0.8]"
+  },
+  "images": []
+}

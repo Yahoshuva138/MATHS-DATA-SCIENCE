@@ -1,0 +1,65 @@
+{
+  "questionNumber": "27",
+  "title": "Column Space and Null Space",
+  "session": "Session 7",
+  "group": "subspaces",
+  "correctOptions": [
+    "C",
+    "D",
+    "E"
+  ],
+  "conceptTags": [
+    "Column Space",
+    "Null Space",
+    "Rank-Nullity"
+  ],
+  "interactiveId": "practice-q27",
+  "keyTakeaway": "A has rank 1 (C(A) = line through (1,2,3)) and nullity 2 - 1 = 1 (N(A) = line through (2,-1)).",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "N(A) has dimension 2.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "nullity = n - rank = 2 - 1 = 1",
+      "explanation": "Nullity = columns - rank = 2 - 1 = 1."
+    },
+    {
+      "id": "B",
+      "statement": "Ax = (1, 1, 1) has a solution.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "(1,1,1) is not a multiple of (1,2,3)",
+      "explanation": "(1, 1, 1) is not a multiple of (1, 2, 3)."
+    },
+    {
+      "id": "C",
+      "statement": "The rank of A is 1.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "col 2 = 2 * col 1 => only 1 independent column",
+      "explanation": "Column 2 = 2 x column 1."
+    },
+    {
+      "id": "D",
+      "statement": "(2, -1) is in the null space N(A).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "2*(1,2,3) - 1*(2,4,6) = (0,0,0)",
+      "explanation": "A(2, -1) = 2 (1, 2, 3) - (2, 4, 6) = 0."
+    },
+    {
+      "id": "E",
+      "statement": "The column space C(A) is the line through (1, 2, 3) in R3.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Every column is a multiple of (1, 2, 3)",
+      "explanation": "Every column is a multiple of (1, 2, 3)."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.array([[1, 2], [2, 4], [3, 6]])\nprint('rank(A) =', np.linalg.matrix_rank(A))\nprint('A @ [2, -1] =', A @ np.array([2, -1]))",
+    "expectedOutput": "rank(A) = 1\nA @ [2, -1] = [0 0 0]"
+  },
+  "images": []
+}

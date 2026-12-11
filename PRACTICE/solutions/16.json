@@ -1,0 +1,64 @@
+{
+  "questionNumber": "16",
+  "title": "Order of Transformations",
+  "session": "Session 5",
+  "group": "matrices",
+  "correctOptions": [
+    "A",
+    "D"
+  ],
+  "conceptTags": [
+    "Matrix Composition",
+    "Non-Commutativity",
+    "Order of Operations"
+  ],
+  "interactiveId": "practice-q16",
+  "keyTakeaway": "Applying F then S equals SF=[[1,-1],[0,-1]], while S then F equals FS=[[1,1],[0,-1]]: SF != FS.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "SF = [[1, -1], [0, -1]].",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "[[1,1],[0,1]] @ [[1,0],[0,-1]] = [[1,-1],[0,-1]]",
+      "explanation": "Multiply rows of S into columns of F."
+    },
+    {
+      "id": "B",
+      "statement": "The matrix for 'flip first, then shear' is FS.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "'flip first, then shear' is S(Fx) = (SF)x => SF",
+      "explanation": "'Flip first, then shear' is S(F x), so the matrix is SF."
+    },
+    {
+      "id": "C",
+      "statement": "FS = [[1, -1], [0, -1]].",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "FS = [[1, 1], [0, -1]] != SF",
+      "explanation": "FS = [[1, 1], [0, -1]]. The order matters, and SF is not equal to FS."
+    },
+    {
+      "id": "D",
+      "statement": "Applying the shear first and then the flip to (1, 2) gives (3, -2).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "S(1,2)=(3,2), then F(3,2)=(3,-2)",
+      "explanation": "S(1, 2) = (3, 2), and then F gives (3, -2)."
+    },
+    {
+      "id": "E",
+      "statement": "SF and FS always give the same transformation.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "SF != FS (matrix multiplication is non-commutative)",
+      "explanation": "Matrix multiplication is not commutative."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nS = np.array([[1, 1], [0, 1]])\nF = np.array([[1, 0], [0, -1]])\nprint('SF =\\n', S @ F)\nprint('FS =\\n', F @ S)\nprint('F(S(1,2)) =', F @ (S @ np.array([1, 2])))",
+    "expectedOutput": "SF =\n [[ 1 -1]\n [ 0 -1]]\nFS =\n [[ 1  1]\n [ 0 -1]]\nF(S(1,2)) = [ 3 -2]"
+  },
+  "images": []
+}

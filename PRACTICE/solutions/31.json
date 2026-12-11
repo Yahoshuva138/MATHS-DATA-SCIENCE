@@ -1,0 +1,64 @@
+{
+  "questionNumber": "31",
+  "title": "The Four Subspaces",
+  "session": "Session 7",
+  "group": "subspaces",
+  "correctOptions": [
+    "A",
+    "B"
+  ],
+  "conceptTags": [
+    "Four Fundamental Subspaces",
+    "Rank-Nullity",
+    "Dimensions"
+  ],
+  "interactiveId": "practice-q31",
+  "keyTakeaway": "For 3x4 rank-2 A: C(A) dim 2 in R3, C(A^T) dim 2 in R4, N(A) dim 4-2=2 in R4, N(A^T) dim 3-2=1 in R3.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "C(A) has dimension 2 and lives in R3.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "dim C(A) = r = 2; columns have m = 3 entries",
+      "explanation": "The column space has dimension equal to the rank, and columns have 3 entries."
+    },
+    {
+      "id": "B",
+      "statement": "N(A) has dimension 2 and lives in R4.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "dim N(A) = n - r = 4 - 2 = 2 in R4",
+      "explanation": "nullity = 4 - 2 = 2, and x has 4 entries."
+    },
+    {
+      "id": "C",
+      "statement": "N(A) has dimension 1.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "dim N(A) = 4 - 2 = 2, not 1",
+      "explanation": "nullity = 4 - 2 = 2."
+    },
+    {
+      "id": "D",
+      "statement": "The row space has dimension 4.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "dim C(A^T) = r = 2 (lives in R4)",
+      "explanation": "The row space has dimension equal to the rank, 2."
+    },
+    {
+      "id": "E",
+      "statement": "The left null space has dimension 2.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "dim N(A^T) = m - r = 3 - 2 = 1 (lives in R3)",
+      "explanation": "It has dimension 3 - 2 = 1."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.array([[1.,0.,2.,1.], [0.,1.,-1.,3.], [1.,1.,1.,4.]])\nm, n = A.shape; r = np.linalg.matrix_rank(A)\nprint(f'dim C(A)={r} in R^{m}, dim N(A)={n-r} in R^{n}')\nprint(f'dim C(A.T)={r} in R^{n}, dim N(A.T)={m-r} in R^{m}')",
+    "expectedOutput": "dim C(A)=2 in R^3, dim N(A)=2 in R^4\ndim C(A.T)=2 in R^4, dim N(A.T)=1 in R^3"
+  },
+  "images": []
+}

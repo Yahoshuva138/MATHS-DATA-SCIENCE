@@ -1,0 +1,65 @@
+{
+  "questionNumber": "04",
+  "title": "Adding and Scaling Vectors",
+  "session": "Session 1",
+  "group": "vectors",
+  "correctOptions": [
+    "A",
+    "C",
+    "E"
+  ],
+  "conceptTags": [
+    "Vector Addition",
+    "Scalar Multiplication",
+    "Norm"
+  ],
+  "interactiveId": "practice-q04",
+  "keyTakeaway": "Component-wise arithmetic gives 2v-w=(5,10), v+w=(4,2), ||v||=5, and -v preserves length while reversing direction.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "2v - w = (5, 10).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "(6, 8) - (1, -2) = (5, 10)",
+      "explanation": "(6, 8) - (1, -2) = (5, 10)."
+    },
+    {
+      "id": "B",
+      "statement": "||v|| = 7.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "||v|| = sqrt(3^2 + 4^2) = 5 != 7",
+      "explanation": "||v|| = sqrt(9 + 16) = 5."
+    },
+    {
+      "id": "C",
+      "statement": "v + w = (4, 2).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "(3+1, 4+(-2)) = (4, 2)",
+      "explanation": "Add entry by entry."
+    },
+    {
+      "id": "D",
+      "statement": "v and w point in the same direction.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "w is not c*v with c > 0",
+      "explanation": "w is not a positive multiple of v."
+    },
+    {
+      "id": "E",
+      "statement": "-v has the same length as v and points in the opposite direction.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "||-v|| = ||v|| = 5, direction flipped 180 deg",
+      "explanation": "Multiplying by -1 flips the arrow and keeps its length."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nv, w = np.array([3, 4]), np.array([1, -2])\nprint('2v - w =', 2*v - w)\nprint('||v|| =', np.linalg.norm(v))\nprint('v + w =', v + w)\nprint('||-v|| =', np.linalg.norm(-v))",
+    "expectedOutput": "2v - w = [ 5 10]\n||v|| = 5.0\nv + w = [4 2]\n||-v|| = 5.0"
+  },
+  "images": []
+}

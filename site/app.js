@@ -652,7 +652,25 @@
       `;
     });
 
-    labsGrid.innerHTML = classAssignCards.join("") + gradedAssignCard + labCards.join("") + assignCards.join("");
+    const practiceCard = DATA.practiceSet
+      ? `
+        <article class="card">
+          <div class="card-meta">PRACTICE SET · SESSIONS 1–7 · ${DATA.practiceSet.solvedCount}/${DATA.practiceSet.totalQuestions} VERIFIED</div>
+          <h3>${esc(DATA.practiceSet.title)}</h3>
+          <p>${esc(DATA.practiceSet.subtitle)}</p>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-primary" data-jump-tab="practice">Open Practice (33 Qs)</button>
+            ${
+              DATA.practiceSet.pdfPath
+                ? `<button class="btn btn-sm btn-secondary" data-open-practice-pdf="1">Preview PDF</button>`
+                : ""
+            }
+          </div>
+        </article>
+      `
+      : "";
+
+    labsGrid.innerHTML = classAssignCards.join("") + gradedAssignCard + practiceCard + labCards.join("") + assignCards.join("");
   }
 
   // Render Notes & Study Docs
@@ -1073,6 +1091,22 @@
       });
     });
 
+    if (DATA.practiceSet && Array.isArray(DATA.practiceSet.questions)) {
+      DATA.practiceSet.questions.forEach((pq) => {
+        const hay = `practice q${pq.number} ${pq.title} ${pq.session} ${pq.group} ${pq.problemStatement} ${pq.options.map((o) => o.text).join(" ")}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({
+            kind: `Practice (${pq.session || "S1–7"})`,
+            title: `Q${pq.number}: ${pq.title.replace(/^Q\d+:\s*/, "")}`,
+            action: () => {
+              switchTab("practice");
+              if (window.PracticeLab) window.PracticeLab.selectQuestion(pq.number);
+            },
+          });
+        }
+      });
+    }
+
     if (window.GradedAssign1) {
       (window.GradedAssign1.PART_A || []).forEach((gq) => {
         const hay = `graded assignment 1 part a ${gq.id} ${gq.title} ${gq.prompt} ${gq.options.map((o) => o.text).join(" ")}`.toLowerCase();
@@ -1465,6 +1499,18 @@
       esc,
       toUrl,
       openImageModal,
+      copyToClipboard,
+      switchTab,
+    });
+  }
+  if (window.PracticeLab) {
+    window.PracticeLab.init({
+      DATA,
+      esc,
+      toUrl,
+      renderMarkdown,
+      openImageModal,
+      openPdfModal,
       copyToClipboard,
       switchTab,
     });

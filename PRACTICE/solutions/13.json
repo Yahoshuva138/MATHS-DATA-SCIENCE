@@ -1,0 +1,64 @@
+{
+  "questionNumber": "13",
+  "title": "Which Matrices Can Be Undone?",
+  "session": "Session 3",
+  "group": "matrices",
+  "correctOptions": [
+    "B",
+    "D"
+  ],
+  "conceptTags": [
+    "Invertibility",
+    "Determinant",
+    "Singular Matrix"
+  ],
+  "interactiveId": "practice-q13",
+  "keyTakeaway": "A 2x2 matrix is invertible iff ad - bc != 0: B (det=-1) and D (det=1) are invertible; A, C, E have det=0.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "[[1, 2], [2, 4]]",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "det = 1*4 - 2*2 = 0 (singular)",
+      "explanation": "det = 4 - 4 = 0: it squashes the plane onto a line."
+    },
+    {
+      "id": "B",
+      "statement": "[[0, 1], [1, 0]]",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "det = 0*0 - 1*1 = -1 != 0 (self-inverse swap)",
+      "explanation": "det = -1: it swaps the coordinates, which can be undone."
+    },
+    {
+      "id": "C",
+      "statement": "[[1, 1], [1, 1]]",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "det = 1 - 1 = 0 (identical rows)",
+      "explanation": "det = 0: the rows are equal."
+    },
+    {
+      "id": "D",
+      "statement": "[[2, 1], [1, 1]]",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "det = 2*1 - 1*1 = 1 != 0 (invertible)",
+      "explanation": "det = 2 - 1 = 1."
+    },
+    {
+      "id": "E",
+      "statement": "[[3, 0], [0, 0]]",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "det = 3*0 - 0*0 = 0 (zero row)",
+      "explanation": "det = 0: everything lands on the x-axis."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nmats = {'A': [[1,2],[2,4]], 'B': [[0,1],[1,0]], 'C': [[1,1],[1,1]], 'D': [[2,1],[1,1]], 'E': [[3,0],[0,0]]}\nfor k, m in mats.items():\n    print(k, 'det =', round(np.linalg.det(m), 3))",
+    "expectedOutput": "A det = 0.0\nB det = -1.0\nC det = 0.0\nD det = 1.0\nE det = 0.0"
+  },
+  "images": []
+}

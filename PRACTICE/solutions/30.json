@@ -1,0 +1,65 @@
+{
+  "questionNumber": "30",
+  "title": "Rank Facts",
+  "session": "Session 7",
+  "group": "subspaces",
+  "correctOptions": [
+    "A",
+    "C",
+    "E"
+  ],
+  "conceptTags": [
+    "Rank Bounds",
+    "Row vs Column Rank",
+    "Rank-Nullity"
+  ],
+  "interactiveId": "practice-q30",
+  "keyTakeaway": "For any 4x6 matrix: rank(A) = rank(A^T) <= 4, N(A) lives in R6, and dim N(A) = 6 - rank >= 2.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "rank(A) is at most 4.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "rank(A) <= min(m, n) = min(4, 6) = 4",
+      "explanation": "The rank cannot exceed the number of rows or columns."
+    },
+    {
+      "id": "B",
+      "statement": "Ax = b has at most one solution for every b.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "nullity = 6 - rank >= 2 > 0 => never unique",
+      "explanation": "With 6 unknowns and rank at most 4, there is always a free variable."
+    },
+    {
+      "id": "C",
+      "statement": "rank(A) = rank(A^T).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Row rank always equals column rank",
+      "explanation": "Row rank equals column rank."
+    },
+    {
+      "id": "D",
+      "statement": "N(A) is a subspace of R4.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Ax uses x in R6, so N(A) lives in R6",
+      "explanation": "N(A) consists of vectors x with 6 entries, so it lives in R6."
+    },
+    {
+      "id": "E",
+      "statement": "dim N(A) is at least 2.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "dim N(A) = 6 - rank(A) >= 6 - 4 = 2",
+      "explanation": "nullity = 6 - rank >= 6 - 4 = 2."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.random.default_rng(7).integers(-2, 3, (4, 6))\nr = np.linalg.matrix_rank(A)\nprint('rank(A) =', r, '== rank(A.T):', r == np.linalg.matrix_rank(A.T))\nprint('dim N(A) = 6 - rank =', 6 - r)",
+    "expectedOutput": "rank(A) = 4 == rank(A.T): True\ndim N(A) = 6 - rank = 2"
+  },
+  "images": []
+}

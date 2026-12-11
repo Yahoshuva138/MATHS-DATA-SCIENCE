@@ -1,0 +1,64 @@
+{
+  "questionNumber": "02",
+  "title": "Affine and Convex Combinations",
+  "session": "Session 1",
+  "group": "vectors",
+  "correctOptions": [
+    "A",
+    "C"
+  ],
+  "conceptTags": [
+    "Affine Combination",
+    "Convex Combination",
+    "Midpoint"
+  ],
+  "interactiveId": "practice-q02",
+  "keyTakeaway": "Affine requires weights summing to 1; convex additionally requires all weights >= 0. Midpoint of (1,1) and (5,9) is (3,5).",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "2a - b = (-3, -7) is an affine combination of a and b, but not a convex combination.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "coeffs (2, -1): sum = 1 (affine), -1 < 0 (not convex)",
+      "explanation": "The coefficients 2 and -1 add up to 1 (affine), but -1 is negative (not convex)."
+    },
+    {
+      "id": "B",
+      "statement": "a + b = (6, 10) is an affine combination of a and b.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "coeffs (1, 1): sum = 2 != 1",
+      "explanation": "The coefficients 1 and 1 add up to 2, not 1."
+    },
+    {
+      "id": "C",
+      "statement": "0.25a + 0.75b = (4, 7).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "(0.25 + 3.75, 0.25 + 6.75) = (4, 7)",
+      "explanation": "0.25(1,1) + 0.75(5,9) = (0.25+3.75, 0.25+6.75)."
+    },
+    {
+      "id": "D",
+      "statement": "A convex combination of a and b may use a negative coefficient.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Convex requires c_i >= 0 and sum c_i = 1",
+      "explanation": "Convex means non-negative coefficients that add up to 1."
+    },
+    {
+      "id": "E",
+      "statement": "The midpoint of a and b is (2.5, 4.5).",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "0.5*(1,1) + 0.5*(5,9) = (3, 5) != (2.5, 4.5)",
+      "explanation": "The midpoint is 0.5a + 0.5b = (3, 5)."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\na, b = np.array([1.0, 1.0]), np.array([5.0, 9.0])\nprint('2a - b =', 2*a - b, '| sum coeffs =', 2 + (-1))\nprint('0.25a + 0.75b =', 0.25*a + 0.75*b)\nprint('midpoint =', 0.5*a + 0.5*b)",
+    "expectedOutput": "2a - b = [-3. -7.] | sum coeffs = 1\n0.25a + 0.75b = [4. 7.]\nmidpoint = [3. 5.]"
+  },
+  "images": []
+}

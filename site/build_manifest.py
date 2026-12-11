@@ -122,6 +122,51 @@ def read_html_title(html_path: Path) -> str:
     return html_path.stem.replace("_", " ").title()
 
 
+def build_practice_set() -> dict | None:
+    pdir = ROOT / "PRACTICE"
+    if not pdir.is_dir():
+        return None
+    sol_dir = pdir / "solutions"
+    img_dir = pdir / "images"
+    md_files = sorted(
+        p for p in pdir.iterdir()
+        if p.is_file() and p.suffix == ".md" and re.match(r"^\d+\s*-", p.name)
+    )
+    questions = []
+    group_counts = {"vectors": 0, "matrices": 0, "systems": 0, "subspaces": 0}
+    for p in md_files:
+        q = parse_assignment_question(p, sol_dir, img_dir)
+        sol = q.get("solution") or {}
+        grp = sol.get("group") or "vectors"
+        q["group"] = grp
+        if grp in group_counts:
+            group_counts[grp] += 1
+        questions.append(q)
+
+    pdfs = sorted(pdir.glob("*.pdf"))
+    pdf_rel = rel_url(pdfs[0]) if pdfs else ""
+    solved_count = sum(1 for q in questions if q.get("solution"))
+
+    return {
+        "id": "practice-s1-s7",
+        "title": "Practice Problems (Sessions 1–7)",
+        "subtitle": "33 Multi-Select Mastery Problems · Vectors, Linear Maps, Elimination, RREF & Subspaces",
+        "dirPath": "PRACTICE",
+        "pdfPath": pdf_rel,
+        "pdfName": pdfs[0].name if pdfs else "",
+        "totalQuestions": len(questions),
+        "solvedCount": solved_count,
+        "groups": [
+            {"id": "all", "label": f"All ({len(questions)})", "range": "Q1–Q33"},
+            {"id": "vectors", "label": f"S1–2 Vectors ({group_counts['vectors']})", "range": "Q1–Q9"},
+            {"id": "matrices", "label": f"S3–5 Matrices ({group_counts['matrices']})", "range": "Q10–Q19"},
+            {"id": "systems", "label": f"S6 Systems ({group_counts['systems']})", "range": "Q20–Q25"},
+            {"id": "subspaces", "label": f"S7 Subspaces ({group_counts['subspaces']})", "range": "Q26–Q33"},
+        ],
+        "questions": questions,
+    }
+
+
 def parse_assignment_question(md_path: Path, sol_dir: Path, img_dir: Path) -> dict:
     raw = md_path.read_text(encoding="utf-8")
     lines = raw.splitlines()
@@ -137,6 +182,10 @@ def parse_assignment_question(md_path: Path, sol_dir: Path, img_dir: Path) -> di
             break
 
     def extract_meta(label: str) -> str:
+        pat_same = re.compile(rf"(?:^|\n)\s*(?:-\s*)?\*\*{re.escape(label)}:\*\*[ \t]+([^\r\n]+)")
+        m = pat_same.search(raw)
+        if m:
+            return m.group(1).strip()
         pat = re.compile(rf"\*\*{re.escape(label)}:\*\*\s*\r?\n([^\r\n]+)")
         m = pat.search(raw)
         return m.group(1).strip() if m else ""
@@ -158,12 +207,14 @@ def parse_assignment_question(md_path: Path, sol_dir: Path, img_dir: Path) -> di
         else:
             prob_lines.append(ln)
     problem_statement = "\n".join(prob_lines).strip()
+    if not answer_type:
+        answer_type = extract_meta("Answer Type")
 
     options = []
     opts_match = re.search(r"## Options\s*\r?\n([\s\S]*)$", raw)
     if opts_match:
         for ln in opts_match.group(1).splitlines():
-            om = re.match(r"^\s*-\s*\[[ xX]?\]\s*\*\*([A-Z])\)\*\*\s*(.+)$", ln)
+            om = re.match(r"^\s*-\s*(?:\[[ xX]?\]\s*)?\*\*\(?([A-Z])\)?\*\*\s*(.+)$", ln)
             if om:
                 options.append({"id": om.group(1), "text": om.group(2).strip()})
 
@@ -599,6 +650,7 @@ def main() -> None:
         "animations": animations,
         "classes": classes,
         "classAssignments": class_assignments,
+        "practiceSet": build_practice_set(),
         "labs": build_labs(),
         "assignments": build_assignments(),
         "notebooks": build_notebooks(),

@@ -1,0 +1,64 @@
+{
+  "questionNumber": "11",
+  "title": "Which Maps Are Linear?",
+  "session": "Session 3",
+  "group": "matrices",
+  "correctOptions": [
+    "C",
+    "D"
+  ],
+  "conceptTags": [
+    "Linearity",
+    "Additivity",
+    "Homogeneity"
+  ],
+  "interactiveId": "practice-q11",
+  "keyTakeaway": "A map R2->R2 is linear iff it is Ax (homogeneous degree-1 combinations with zero constant term): C and D are linear.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "T(x, y) = (x + 1, y)",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "T(0, 0) = (1, 0) != (0, 0) (affine shift)",
+      "explanation": "T(0, 0) = (1, 0), but a linear map sends 0 to 0."
+    },
+    {
+      "id": "B",
+      "statement": "T(x, y) = (xy, y)",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "T(2x, 2y) = (4xy, 2y) != 2*T(x, y)",
+      "explanation": "The product xy is not linear: doubling the input does not double it."
+    },
+    {
+      "id": "C",
+      "statement": "T(x, y) = (2y, -x)",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "T(x,y) = [[0, 2], [-1, 0]] (x,y)^T",
+      "explanation": "Each output is a multiple of one input: matrix [[0, 2], [-1, 0]]."
+    },
+    {
+      "id": "D",
+      "statement": "T(x, y) = (x + y, 2x)",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "T(x,y) = [[1, 1], [2, 0]] (x,y)^T",
+      "explanation": "Each output is a combination of x and y with no constant."
+    },
+    {
+      "id": "E",
+      "statement": "T(x, y) = (|x|, y)",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "T(-1, 0) = (1, 0) != -T(1, 0) = (-1, 0)",
+      "explanation": "|x| breaks scaling by a negative number."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nC = lambda v: np.array([2*v[1], -v[0]])\nD = lambda v: np.array([v[0]+v[1], 2*v[0]])\nu, w = np.array([2., 3.]), np.array([-1., 5.])\nprint('C linear:', np.allclose(C(3*u - 2*w), 3*C(u) - 2*C(w)))\nprint('D linear:', np.allclose(D(3*u - 2*w), 3*D(u) - 2*D(w)))",
+    "expectedOutput": "C linear: True\nD linear: True"
+  },
+  "images": []
+}

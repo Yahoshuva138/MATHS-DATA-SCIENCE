@@ -1,0 +1,65 @@
+{
+  "questionNumber": "25",
+  "title": "Solve, Don't Invert",
+  "session": "Session 6",
+  "group": "systems",
+  "correctOptions": [
+    "A",
+    "C",
+    "D"
+  ],
+  "conceptTags": [
+    "LU Reuse",
+    "Numerical Linear Algebra",
+    "np.linalg.solve"
+  ],
+  "interactiveId": "practice-q25",
+  "keyTakeaway": "Factor PA=LU once in O(n^3) and reuse triangular substitutions in O(n^2) per b; prefer solve over matrix inversion.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "np.linalg.solve(A, b) factorises A internally and never forms the inverse.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Uses LAPACK PA=LU without forming A^-1",
+      "explanation": "It uses an LU-type factorisation."
+    },
+    {
+      "id": "B",
+      "statement": "The LU factors can be reused even if A changes.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "L and U depend strictly on A",
+      "explanation": "The factors belong to one particular A."
+    },
+    {
+      "id": "C",
+      "statement": "Because L and U are triangular, each of the two solves is just substitution, with no new elimination.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Forward sub Ly=b then backward sub Ux=y in O(n^2)",
+      "explanation": "Triangular systems are solved one unknown at a time."
+    },
+    {
+      "id": "D",
+      "statement": "Factor A = LU once, then each new b needs only a forward and a back substitution.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "O(n^3) once + O(n^2) per RHS b",
+      "explanation": "That is factor once, solve many times."
+    },
+    {
+      "id": "E",
+      "statement": "Computing the inverse of A and multiplying is the recommended way to solve Ax = b.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Inverting is ~3x slower & less numerically stable",
+      "explanation": "Inverting is unnecessary work and is usually less accurate than solving directly."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.array([[2., 1.], [5., 3.]])\nB = np.array([[1., 4.], [2., 7.]])\nprint('Batch solve A X = B:\\n', np.linalg.solve(A, B))",
+    "expectedOutput": "Batch solve A X = B:\n [[ 1.  5.]\n [-1. -6.]]"
+  },
+  "images": []
+}

@@ -1,0 +1,65 @@
+{
+  "questionNumber": "28",
+  "title": "Independence and Basis in R3",
+  "session": "Session 7",
+  "group": "subspaces",
+  "correctOptions": [
+    "A",
+    "B",
+    "E"
+  ],
+  "conceptTags": [
+    "Linear Independence",
+    "Basis",
+    "Dimension"
+  ],
+  "interactiveId": "practice-q28",
+  "keyTakeaway": "In R3 (dimension 3), every basis has 3 vectors, >= 4 vectors are dependent, <= 2 cannot span R3, and any set with 0 is dependent.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "A set that contains the zero vector is linearly dependent.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "1 * 0 + 0 * others = 0 with non-zero scalar 1",
+      "explanation": "1 x (zero vector) + 0 x (the others) = 0 is a non-trivial combination."
+    },
+    {
+      "id": "B",
+      "statement": "Any 4 vectors in R3 are linearly dependent.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "At most 3 independent vectors can exist in dim 3",
+      "explanation": "R3 has dimension 3, so at most 3 vectors can be independent."
+    },
+    {
+      "id": "C",
+      "statement": "Two vectors can span all of R3.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "2 vectors span at most a 2D plane",
+      "explanation": "Two vectors span at most a plane."
+    },
+    {
+      "id": "D",
+      "statement": "(1, 0, 1), (0, 1, 1), (1, 1, 2) are linearly independent.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "v3 = v1 + v2 => dependent (rank 2)",
+      "explanation": "The third equals the sum of the first two."
+    },
+    {
+      "id": "E",
+      "statement": "Every basis of R3 has exactly 3 vectors.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Basis size = dim(R3) = 3",
+      "explanation": "The number of vectors in a basis is the dimension."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nM = np.array([[1, 0, 1], [0, 1, 1], [1, 1, 2]])\nprint('rank of 3 vectors =', np.linalg.matrix_rank(M), '(dependent since < 3)')",
+    "expectedOutput": "rank of 3 vectors = 2 (dependent since < 3)"
+  },
+  "images": []
+}

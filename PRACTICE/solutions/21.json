@@ -1,0 +1,65 @@
+{
+  "questionNumber": "21",
+  "title": "Elimination Meets a Zero",
+  "session": "Session 6",
+  "group": "systems",
+  "correctOptions": [
+    "A",
+    "B",
+    "D"
+  ],
+  "conceptTags": [
+    "Elimination",
+    "Pivoting",
+    "Determinant Sign"
+  ],
+  "interactiveId": "practice-q21",
+  "keyTakeaway": "Zero in position (2,2) is NOT failure—a row exchange with R3 uncovers pivot -1, yielding 3 pivots (1,-1,1) and det A = +1.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "After R2 - 2 R1 and R3 - R1, the entry in the second pivot position is 0.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "R2 -> (0, 0, 1), R3 -> (0, -1, 0)",
+      "explanation": "Row 2 becomes (0, 0, 1) and row 3 becomes (0, -1, 0)."
+    },
+    {
+      "id": "B",
+      "statement": "Exchanging rows 2 and 3 lets elimination continue.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Swapping R2 & R3 puts -1 into pivot 2 position",
+      "explanation": "Then the second pivot is -1."
+    },
+    {
+      "id": "C",
+      "statement": "A is singular.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "3 non-zero pivots (1, -1, 1) => invertible",
+      "explanation": "There are three pivots, 1, -1 and 1, so A is invertible."
+    },
+    {
+      "id": "D",
+      "statement": "Ax = b has exactly one solution for every b.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Invertible 3x3 => unique solution x = A^-1 b",
+      "explanation": "Three pivots means A is invertible."
+    },
+    {
+      "id": "E",
+      "statement": "det A = -1.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "det(A) = -(1 * (-1) * 1) = +1 due to 1 row swap",
+      "explanation": "The pivots multiply to -1 and the row swap flips the sign, so det A = 1."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.array([[1., 2., 1.], [2., 4., 3.], [1., 1., 1.]])\nB = A.copy(); B[1] -= 2*B[0]; B[2] -= B[0]\nprint('After col 1 elim:\\n', B)\nprint('Swapped R2<->R3:\\n', B[[0, 2, 1]])\nprint('det(A) =', round(np.linalg.det(A), 3))",
+    "expectedOutput": "After col 1 elim:\n [[ 1.  2.  1.]\n [ 0.  0.  1.]\n [ 0. -1.  0.]]\nSwapped R2<->R3:\n [[ 1.  2.  1.]\n [ 0. -1.  0.]\n [ 0.  0.  1.]]\ndet(A) = 1.0"
+  },
+  "images": []
+}

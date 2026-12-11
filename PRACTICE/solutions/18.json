@@ -1,0 +1,65 @@
+{
+  "questionNumber": "18",
+  "title": "Determinants of Products",
+  "session": "Session 5",
+  "group": "matrices",
+  "correctOptions": [
+    "A",
+    "C",
+    "E"
+  ],
+  "conceptTags": [
+    "Determinants",
+    "Multiplicativity",
+    "Inverse Determinant"
+  ],
+  "interactiveId": "practice-q18",
+  "keyTakeaway": "Determinant is multiplicative (det(AB)=det(A)det(B), det(A^-1)=1/det(A), det(A^T)=det(A)) but NOT additive.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "det(A^T) = 2.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "det(A^T) = det(A) = 2",
+      "explanation": "Transposing does not change the determinant."
+    },
+    {
+      "id": "B",
+      "statement": "det(A^2) = 2.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "det(A^2) = (det A)^2 = 4 != 2",
+      "explanation": "det(A^2) = (det A)^2 = 4."
+    },
+    {
+      "id": "C",
+      "statement": "det(AB) = 10.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "det(AB) = det(A) * det(B) = 2 * 5 = 10",
+      "explanation": "det(AB) = det A x det B."
+    },
+    {
+      "id": "D",
+      "statement": "det(A + B) = 7.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Determinant is NOT additive: det(A+B) != det A + det B",
+      "explanation": "The determinant of a sum is not the sum of determinants."
+    },
+    {
+      "id": "E",
+      "statement": "det(A^-1 B) = 2.5.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "(1/2) * 5 = 2.5",
+      "explanation": "det(A^-1) = 1/2, so (1/2)(5) = 2.5."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.diag([2.0, 1.0, 1.0])\nB = np.diag([5.0, 1.0, 1.0])\nprint('det(A.T) =', round(np.linalg.det(A.T), 3))\nprint('det(A^2) =', round(np.linalg.det(A @ A), 3))\nprint('det(AB) =', round(np.linalg.det(A @ B), 3))\nprint('det(A+B) =', round(np.linalg.det(A + B), 3))\nprint('det(inv(A)@B) =', round(np.linalg.det(np.linalg.inv(A) @ B), 3))",
+    "expectedOutput": "det(A.T) = 2.0\ndet(A^2) = 4.0\ndet(AB) = 10.0\ndet(A+B) = 28.0\ndet(inv(A)@B) = 2.5"
+  },
+  "images": []
+}

@@ -1,0 +1,64 @@
+{
+  "questionNumber": "26",
+  "title": "Span",
+  "session": "Session 7",
+  "group": "subspaces",
+  "correctOptions": [
+    "C",
+    "D"
+  ],
+  "conceptTags": [
+    "Span",
+    "Subspace",
+    "Linear Combinations"
+  ],
+  "interactiveId": "practice-q26",
+  "keyTakeaway": "Combinations au+bv = (a, a+b, b) satisfy x2 = x1 + x3, forming a 2D plane through the origin. Only (1, 2, 1) matches.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "(1, 0, 1) is in span{u, v}.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "au + bv = (a, a+b, b) = (1,0,1) needs a=1, b=1 => middle=2 != 0",
+      "explanation": "a = 1 and b = 1 would give middle entry 2, not 0."
+    },
+    {
+      "id": "B",
+      "statement": "(1, 1, 1) is in span{u, v}.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Needs a=1, b=1 => middle=2 != 1",
+      "explanation": "a = 1, b = 1 gives (1, 2, 1), not (1, 1, 1)."
+    },
+    {
+      "id": "C",
+      "statement": "span{u, v} is a plane through the origin in R3.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "2 independent vectors in R3 span a 2D plane through 0",
+      "explanation": "Two independent vectors span a 2-D subspace."
+    },
+    {
+      "id": "D",
+      "statement": "(1, 2, 1) is in span{u, v}.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "1*u + 1*v = (1, 2, 1)",
+      "explanation": "(1, 2, 1) = 1 u + 1 v."
+    },
+    {
+      "id": "E",
+      "statement": "(2, 3, 2) is in span{u, v}.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Needs a=2, b=2 => middle=4 != 3",
+      "explanation": "a u + b v = (a, a + b, b) would need a = 2, b = 2 and a + b = 3, which fails."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.array([[1., 0.], [1., 1.], [0., 1.]])\nfor name, t in [('(1,0,1)', [1,0,1]), ('(1,1,1)', [1,1,1]), ('(1,2,1)', [1,2,1]), ('(2,3,2)', [2,3,2])]:\n    in_span = np.linalg.matrix_rank(np.column_stack([A, t])) == 2\n    print(name, 'in span:', in_span)",
+    "expectedOutput": "(1,0,1) in span: False\n(1,1,1) in span: False\n(1,2,1) in span: True\n(2,3,2) in span: False"
+  },
+  "images": []
+}

@@ -1,0 +1,64 @@
+{
+  "questionNumber": "06",
+  "title": "Orthogonality and Pythagoras",
+  "session": "Session 2",
+  "group": "vectors",
+  "correctOptions": [
+    "D",
+    "E"
+  ],
+  "conceptTags": [
+    "Orthogonality",
+    "Pythagoras",
+    "Cauchy-Schwarz"
+  ],
+  "interactiveId": "practice-q06",
+  "keyTakeaway": "u and v are nonzero yet u.v = 0 (orthogonal), so Pythagoras holds: ||u+v||^2 = 9 = ||u||^2 + ||v||^2 = 6 + 3.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "u . w = ||u|| ||w||, so u and w point in the same direction.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "u.w = 4 != sqrt(6)*sqrt(5) ~ 5.48",
+      "explanation": "||u|| ||w|| = sqrt(6) sqrt(5), about 5.48, not 4. In general |u . w| <= ||u|| ||w||."
+    },
+    {
+      "id": "B",
+      "statement": "If a . b = 0, then a or b must be the zero vector.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "u != 0 and v != 0 yet u . v = 0",
+      "explanation": "Non-zero vectors can be orthogonal, like u and v above."
+    },
+    {
+      "id": "C",
+      "statement": "u . w = 0.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "u . w = 2*1 + 1*2 + (-1)*0 = 4",
+      "explanation": "u . w = 2 + 2 + 0 = 4."
+    },
+    {
+      "id": "D",
+      "statement": "u and v are orthogonal.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "u . v = 2*1 + 1*(-1) + (-1)*1 = 0",
+      "explanation": "u . v = 2 - 1 - 1 = 0."
+    },
+    {
+      "id": "E",
+      "statement": "||u + v||^2 = ||u||^2 + ||v||^2.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "||u+v||^2 = ||(3,0,0)||^2 = 9 = 6 + 3",
+      "explanation": "This (Pythagoras) holds because u and v are orthogonal: 9 = 6 + 3."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nu, v, w = np.array([2,1,-1]), np.array([1,-1,1]), np.array([1,2,0])\nprint('u . v =', u @ v, '| u . w =', u @ w)\nprint('||u+v||^2 =', round(np.linalg.norm(u+v)**2, 4))\nprint('||u||^2 + ||v||^2 =', round(np.linalg.norm(u)**2 + np.linalg.norm(v)**2, 4))",
+    "expectedOutput": "u . v = 0 | u . w = 4\n||u+v||^2 = 9.0\n||u||^2 + ||v||^2 = 9.0"
+  },
+  "images": []
+}

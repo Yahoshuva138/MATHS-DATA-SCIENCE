@@ -1,0 +1,64 @@
+{
+  "questionNumber": "07",
+  "title": "Projection onto a Vector",
+  "session": "Session 2",
+  "group": "vectors",
+  "correctOptions": [
+    "B",
+    "E"
+  ],
+  "conceptTags": [
+    "Orthogonal Projection",
+    "Residual",
+    "Norm Inequality"
+  ],
+  "interactiveId": "practice-q07",
+  "keyTakeaway": "proj_y(x) = ((x.y)/(y.y))y = 1.2(3,1) = (3.6, 1.2), residual (-1.6, 4.8) is orthogonal to y, and ||p|| <= ||x||.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "The projection of x onto y is (x . y)/(x . x) times x.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Projection onto y scales y: ((x.y)/(y.y)) * y",
+      "explanation": "The projection onto y scales y, not x: (x . y)/(y . y) times y."
+    },
+    {
+      "id": "B",
+      "statement": "The residual x - (projection) is orthogonal to y.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "r = (2,6)-(3.6,1.2) = (-1.6, 4.8); r . y = 0",
+      "explanation": "(-1.6, 4.8) . (3, 1) = 0."
+    },
+    {
+      "id": "C",
+      "statement": "The projection is longer than x itself.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "||p|| ~ 3.79 <= ||x|| = sqrt(40) ~ 6.32",
+      "explanation": "A projection is never longer than x: about 3.79 against ||x|| of about 6.32."
+    },
+    {
+      "id": "D",
+      "statement": "The length of the projection is 3.60.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "||p|| = sqrt(3.6^2 + 1.2^2) = 1.2*sqrt(10) ~ 3.795",
+      "explanation": "Its length is 1.2 sqrt(10), about 3.79."
+    },
+    {
+      "id": "E",
+      "statement": "The projection is (3.6, 1.2).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "(x.y)/(y.y) = 12/10 = 1.2 => 1.2*(3, 1) = (3.6, 1.2)",
+      "explanation": "(x . y)/(y . y) = 12/10 = 1.2, and 1.2 (3, 1) = (3.6, 1.2)."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nx, y = np.array([2.0, 6.0]), np.array([3.0, 1.0])\np = ((x @ y) / (y @ y)) * y\nr = x - p\nprint('p =', p, '| ||p|| =', round(np.linalg.norm(p), 4))\nprint('r =', r, '| r . y =', round(r @ y, 6))",
+    "expectedOutput": "p = [3.6 1.2] | ||p|| = 3.7947\nr = [-1.6  4.8] | r . y = 0.0"
+  },
+  "images": []
+}

@@ -1,0 +1,65 @@
+{
+  "questionNumber": "24",
+  "title": "Reading a System from the RREF",
+  "session": "Session 6",
+  "group": "systems",
+  "correctOptions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "conceptTags": [
+    "RREF",
+    "Free Variables",
+    "Complete Solution"
+  ],
+  "interactiveId": "practice-q24",
+  "keyTakeaway": "Pivots in cols 1 & 2 leave x3=t free, giving complete solution x = (3,1,0) + t(-2,1,1) = (3-2t, 1+t, t).",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "x3 is the free variable.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Pivots in cols 1 & 2; col 3 has no pivot",
+      "explanation": "Column 3 has no pivot."
+    },
+    {
+      "id": "B",
+      "statement": "t = 1 gives the solution (1, 2, 1).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "x1 = 3 - 2(1) = 1, x2 = 1 + 1 = 2, x3 = 1",
+      "explanation": "(3 - 2, 1 + 1, 1) = (1, 2, 1)."
+    },
+    {
+      "id": "C",
+      "statement": "Every solution has the form (3 - 2t, 1 + t, t).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "x = (3, 1, 0) + t(-2, 1, 1)",
+      "explanation": "x1 = 3 - 2 x3 and x2 = 1 + x3."
+    },
+    {
+      "id": "D",
+      "statement": "The system has a unique solution.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "1 free variable => infinitely many solutions",
+      "explanation": "There is a free variable, so there are infinitely many solutions."
+    },
+    {
+      "id": "E",
+      "statement": "x3 = 0 is impossible.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "t = 0 gives particular solution (3, 1, 0)",
+      "explanation": "x3 = 0 gives the solution (3, 1, 0)."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.array([[1., 0., 2.], [0., 1., -1.]])\nb = np.array([3., 1.])\nfor t in [0, 1, -2]:\n    x = np.array([3 - 2*t, 1 + t, float(t)])\n    print(f't={t}: x={x}, Ax={A @ x}')",
+    "expectedOutput": "t=0: x=[3. 1. 0.], Ax=[3. 1.]\nt=1: x=[1. 2. 1.], Ax=[3. 1.]\nt=-2: x=[ 7. -1. -2.], Ax=[3. 1.]"
+  },
+  "images": []
+}

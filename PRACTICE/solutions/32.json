@@ -1,0 +1,65 @@
+{
+  "questionNumber": "32",
+  "title": "Coordinates in a Basis",
+  "session": "Session 7",
+  "group": "subspaces",
+  "correctOptions": [
+    "A",
+    "C",
+    "E"
+  ],
+  "conceptTags": [
+    "Change of Basis",
+    "Coordinates",
+    "Basis Matrix"
+  ],
+  "interactiveId": "practice-q32",
+  "keyTakeaway": "With basis matrix B=[b1 b2], v = B c = (1, 3) and c = B^-1 v = (2, -1). Coordinates depend on the chosen basis.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "The same vector can have different coordinates in different bases.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "v = (1,3) in standard basis vs c = (2,-1) in B-basis",
+      "explanation": "Coordinates depend on the basis; the vector does not."
+    },
+    {
+      "id": "B",
+      "statement": "The coordinates of v in the standard basis are (2, -1).",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Standard coords are v itself: (1, 3)",
+      "explanation": "In the standard basis the coordinates are v itself, (1, 3)."
+    },
+    {
+      "id": "C",
+      "statement": "v = (1, 3).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "v = 2*b1 - 1*b2 = 2(1,1) - (1,-1) = (1, 3)",
+      "explanation": "v = 2 b1 - 1 b2 = (2, 2) - (1, -1) = (1, 3)."
+    },
+    {
+      "id": "D",
+      "statement": "If B has b1 and b2 as columns, then c = B v.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "v = B c, so c = B^-1 v (not B v)",
+      "explanation": "v = B c, so c = B^-1 v."
+    },
+    {
+      "id": "E",
+      "statement": "The coordinates of b2 in this basis are (0, 1).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "b2 = 0*b1 + 1*b2 => c = (0, 1)",
+      "explanation": "b2 = 0 b1 + 1 b2."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nB = np.array([[1., 1.], [1., -1.]])\nc = np.array([2., -1.])\nv = B @ c\nprint('v = B @ c =', v)\nprint('recover c = inv(B) @ v =', np.linalg.solve(B, v))\nprint('coords of b2 =', np.linalg.solve(B, B[:, 1]))",
+    "expectedOutput": "v = B @ c = [1. 3.]\nrecover c = inv(B) @ v = [ 2. -1.]\ncoords of b2 = [0. 1.]"
+  },
+  "images": []
+}

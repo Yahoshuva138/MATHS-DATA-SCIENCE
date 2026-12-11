@@ -1,0 +1,65 @@
+{
+  "questionNumber": "15",
+  "title": "NumPy for Vectors",
+  "session": "Session 4",
+  "group": "matrices",
+  "correctOptions": [
+    "A",
+    "C",
+    "D"
+  ],
+  "conceptTags": [
+    "NumPy",
+    "Dot Product vs *",
+    "Normalization"
+  ],
+  "interactiveId": "practice-q15",
+  "keyTakeaway": "In NumPy, @ and np.dot compute the scalar dot product (11), whereas * computes element-wise multiplication ([3, 8]).",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "a / np.linalg.norm(a) is a vector of length 1.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "a / 5.0 = [0.6, 0.8] with norm 1.0",
+      "explanation": "Dividing by the length gives a unit vector."
+    },
+    {
+      "id": "B",
+      "statement": "np.dot(a, b) returns the array [3, 8].",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "np.dot(a, b) returns scalar 11, not [3, 8]",
+      "explanation": "np.dot(a, b) is the dot product, the number 11."
+    },
+    {
+      "id": "C",
+      "statement": "np.linalg.norm(a) returns 5.0.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "sqrt(3^2 + 4^2) = 5.0",
+      "explanation": "sqrt(9 + 16) = 5."
+    },
+    {
+      "id": "D",
+      "statement": "a @ b returns the single number 11.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "3*1 + 4*2 = 11",
+      "explanation": "3 x 1 + 4 x 2 = 11."
+    },
+    {
+      "id": "E",
+      "statement": "a * b returns the single number 11.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "a * b is element-wise Hadamard product [3, 8]",
+      "explanation": "a * b multiplies entry by entry and returns the array [3, 8]."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\na, b = np.array([3, 4]), np.array([1, 2])\nprint('norm(a) =', np.linalg.norm(a))\nprint('unit(a) =', a / np.linalg.norm(a), '| norm =', np.linalg.norm(a / np.linalg.norm(a)))\nprint('np.dot(a,b) =', np.dot(a, b), '| a @ b =', a @ b)\nprint('a * b =', a * b)",
+    "expectedOutput": "norm(a) = 5.0\nunit(a) = [0.6 0.8] | norm = 1.0\nnp.dot(a,b) = 11 | a @ b = 11\na * b = [3 8]"
+  },
+  "images": []
+}

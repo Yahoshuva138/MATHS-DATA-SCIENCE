@@ -1,0 +1,65 @@
+{
+  "questionNumber": "05",
+  "title": "Dot Product and Angle",
+  "session": "Session 2",
+  "group": "vectors",
+  "correctOptions": [
+    "B",
+    "D",
+    "E"
+  ],
+  "conceptTags": [
+    "Dot Product",
+    "Angle",
+    "Cosine"
+  ],
+  "interactiveId": "practice-q05",
+  "keyTakeaway": "||a||=||b||=3, a.b = -4 < 0 (obtuse angle), so cos(theta) = -4/9 ~ -0.44.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "The angle between a and b is acute.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "a . b = -4 < 0 => obtuse (> 90 deg)",
+      "explanation": "The dot product is negative, so the angle is obtuse."
+    },
+    {
+      "id": "B",
+      "statement": "||a|| = ||b|| = 3.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "sqrt(4+1+4)=3 and sqrt(1+4+4)=3",
+      "explanation": "sqrt(4 + 1 + 4) = 3 and sqrt(1 + 4 + 4) = 3."
+    },
+    {
+      "id": "C",
+      "statement": "a and b are orthogonal.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "a . b = -4 != 0",
+      "explanation": "They are orthogonal only if a . b = 0."
+    },
+    {
+      "id": "D",
+      "statement": "cos(angle) = -0.44 (to 2 decimal places).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "-4 / (3 * 3) = -4/9 ~ -0.4444",
+      "explanation": "-4 / (3 x 3) = -0.444."
+    },
+    {
+      "id": "E",
+      "statement": "a . b = -4.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "2*1 + (-1)*2 + 2*(-2) = 2 - 2 - 4 = -4",
+      "explanation": "2 - 2 - 4 = -4."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\na, b = np.array([2, -1, 2]), np.array([1, 2, -2])\nprint('||a||, ||b|| =', np.linalg.norm(a), np.linalg.norm(b))\nprint('a . b =', a @ b)\nprint('cos(theta) =', round((a @ b) / (np.linalg.norm(a) * np.linalg.norm(b)), 4))",
+    "expectedOutput": "||a||, ||b|| = 3.0 3.0\na . b = -4\ncos(theta) = -0.4444"
+  },
+  "images": []
+}

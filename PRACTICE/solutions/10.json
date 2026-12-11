@@ -1,0 +1,64 @@
+{
+  "questionNumber": "10",
+  "title": "Matrix of a Linear Map",
+  "session": "Session 3",
+  "group": "matrices",
+  "correctOptions": [
+    "A",
+    "E"
+  ],
+  "conceptTags": [
+    "Linear Map",
+    "Standard Matrix",
+    "Determinant & Area"
+  ],
+  "interactiveId": "practice-q10",
+  "keyTakeaway": "T has columns T(e1)=(0,2) and T(e2)=(-1,0), so A=[[0,-1],[2,0]], det(A)=+2 (doubles area, keeps orientation).",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "T doubles every area.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "det(T) = 0*0 - (-1)*2 = +2 => |det| = 2",
+      "explanation": "det = 0 x 0 - (-1)(2) = 2."
+    },
+    {
+      "id": "B",
+      "statement": "T(3, 0) = (0, 3).",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "T(3, 0) = 3*T(e1) = 3*(0, 2) = (0, 6)",
+      "explanation": "T(3, 0) = 3 x (0, 2) = (0, 6)."
+    },
+    {
+      "id": "C",
+      "statement": "T reverses orientation.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "det(T) = +2 > 0 => orientation preserved",
+      "explanation": "The determinant is positive, so orientation is kept."
+    },
+    {
+      "id": "D",
+      "statement": "T(1, 1) = (1, 2).",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "T(1,1) = T(e1) + T(e2) = (0,2) + (-1,0) = (-1, 2)",
+      "explanation": "T(1, 1) = (0, 2) + (-1, 0) = (-1, 2)."
+    },
+    {
+      "id": "E",
+      "statement": "The matrix of T is [[0, -1], [2, 0]] (rows listed).",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Columns are T(e1)=(0,2)^T and T(e2)=(-1,0)^T",
+      "explanation": "The columns are the images of e1 and e2."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.array([[0, -1], [2, 0]])\nprint('det(A) =', round(np.linalg.det(A), 4))\nprint('T(3,0) =', A @ np.array([3, 0]))\nprint('T(1,1) =', A @ np.array([1, 1]))",
+    "expectedOutput": "det(A) = 2.0\nT(3,0) = [0 6]\nT(1,1) = [-1  2]"
+  },
+  "images": []
+}

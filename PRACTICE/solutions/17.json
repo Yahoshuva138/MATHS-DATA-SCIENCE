@@ -1,0 +1,65 @@
+{
+  "questionNumber": "17",
+  "title": "Transpose Rules",
+  "session": "Session 5",
+  "group": "matrices",
+  "correctOptions": [
+    "A",
+    "B",
+    "D"
+  ],
+  "conceptTags": [
+    "Transpose",
+    "Gram Matrix",
+    "Inverse Transpose"
+  ],
+  "interactiveId": "practice-q17",
+  "keyTakeaway": "(AB)^T = B^T A^T, (A^-1)^T = (A^T)^-1, A^T A is n x n symmetric, and A A^T is m x m symmetric.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "For an invertible A, (A^-1)^T = (A^T)^-1.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "A^T (A^-1)^T = (A^-1 A)^T = I",
+      "explanation": "Both undo A^T."
+    },
+    {
+      "id": "B",
+      "statement": "A^T A is n x n and symmetric.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "(n x m)(m x n) = n x n, and (A^T A)^T = A^T A",
+      "explanation": "(A^T A)^T = A^T A, and the shape is (n x m)(m x n)."
+    },
+    {
+      "id": "C",
+      "statement": "(AB)^T = A^T B^T.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Order must reverse: (AB)^T = B^T A^T",
+      "explanation": "The order must reverse; A^T B^T is usually not even defined."
+    },
+    {
+      "id": "D",
+      "statement": "(AB)^T = B^T A^T.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "(p x n)(n x m) = p x m = shape of (AB)^T",
+      "explanation": "The transpose reverses the order."
+    },
+    {
+      "id": "E",
+      "statement": "A A^T is n x n.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "(m x n)(n x m) is m x m, not n x n",
+      "explanation": "A A^T is m x m."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nrng = np.random.default_rng(0)\nA = rng.integers(-3, 4, (3, 4))\nB = rng.integers(-3, 4, (4, 2))\nprint('(AB).T == B.T @ A.T:', np.array_equal((A @ B).T, B.T @ A.T))\nprint('(A.T @ A).shape =', (A.T @ A).shape, '| (A @ A.T).shape =', (A @ A.T).shape)\nQ = np.array([[2., 1.], [5., 3.]])\nprint('inv(Q).T == inv(Q.T):', np.allclose(np.linalg.inv(Q).T, np.linalg.inv(Q.T)))",
+    "expectedOutput": "(AB).T == B.T @ A.T: True\n(A.T @ A).shape = (4, 4) | (A @ A.T).shape = (3, 3)\ninv(Q).T == inv(Q.T): True"
+  },
+  "images": []
+}

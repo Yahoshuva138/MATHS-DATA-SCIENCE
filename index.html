@@ -41,6 +41,7 @@
       <button class="tab-btn active" data-tab="overview">Overview</button>
       <button class="tab-btn" data-tab="assignments">Assignments <span id="assignmentsNavBadge" class="tab-badge">12+14</span></button>
       <button class="tab-btn" data-tab="labs">Labs Studio <span id="labsNavBadge" class="tab-badge">36</span></button>
+      <button class="tab-btn" data-tab="practice">Practice <span id="practiceNavBadge" class="tab-badge">33</span></button>
       <button class="tab-btn" data-tab="notes">Notes &amp; Docs</button>
       <button class="tab-btn" data-tab="notebooks">Notebooks</button>
       <button class="tab-btn" data-tab="codelab">Code Lab</button>
@@ -67,6 +68,7 @@
           <div class="hero-cta">
             <button class="btn btn-primary" data-jump-tab="assignments">Assignments (Class 6 &amp; Graded 1)</button>
             <button class="btn btn-primary" data-jump-tab="labs">Labs Studio (Lab 1 &amp; 2)</button>
+            <button class="btn btn-primary" data-jump-tab="practice">Practice (33 Qs)</button>
             <button class="btn btn-secondary" data-jump-tab="notes">Notes Reader</button>
             <button class="btn btn-secondary" data-jump-tab="animator">Vector Animator</button>
             <button class="btn btn-secondary" data-jump-tab="explainers">Explainer Videos</button>
@@ -208,6 +210,24 @@
         </aside>
 
         <div class="assign-main-col" id="labsWorkspace"></div>
+      </div>
+    </section>
+
+    <!-- TAB 1D: INTERACTIVE PRACTICE STUDIO (SESSIONS 1-7) -->
+    <section id="tab-practice" class="tab-panel">
+      <div id="practiceBanner" class="assign-topbar-bar"></div>
+      <div id="practiceLayout" class="reader-layout assign-layout">
+        <aside id="practiceSidebar" class="sidebar">
+          <div class="sidebar-group">
+            <div class="sidebar-label">Session Topics</div>
+            <div class="filter-pills" id="practiceGroupPills" style="margin:0 0 10px 2px"></div>
+            <div class="sidebar-label" style="margin-top:8px">Status Filter</div>
+            <div class="filter-pills" id="practiceFilterPills" style="margin:0 0 10px 2px"></div>
+            <div id="practiceQuestionList" class="sidebar-list"></div>
+          </div>
+        </aside>
+
+        <div class="assign-main-col" id="practiceWorkspace"></div>
       </div>
     </section>
 
@@ -365,6 +385,7 @@
   <script src="site/assignment_lab.js"></script>
   <script src="site/labs_data.js"></script>
   <script src="site/labs_studio.js"></script>
+  <script src="site/practice_lab.js"></script>
   <script src="site/app.js"></script>
 </body>
 </html>

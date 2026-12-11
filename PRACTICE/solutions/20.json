@@ -1,0 +1,65 @@
+{
+  "questionNumber": "20",
+  "title": "Row Exchanges",
+  "session": "Session 6",
+  "group": "systems",
+  "correctOptions": [
+    "A",
+    "C",
+    "D"
+  ],
+  "conceptTags": [
+    "Permutation Matrix",
+    "Row Swap",
+    "PA = LU"
+  ],
+  "interactiveId": "practice-q20",
+  "keyTakeaway": "Zero in pivot (1,1) requires permutation P=[[0,1],[1,0]] giving PA=[[2,3],[0,1]], det(A)=-2, so A is invertible.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "Elimination cannot start without a row exchange.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Pivot (1,1) is 0; must swap with row 2",
+      "explanation": "The first pivot position holds 0."
+    },
+    {
+      "id": "B",
+      "statement": "A is singular.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "det(A) = 0*3 - 1*2 = -2 != 0 (invertible)",
+      "explanation": "det A = -2, so A is invertible."
+    },
+    {
+      "id": "C",
+      "statement": "After exchanging the rows, U = [[2, 3], [0, 1]].",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Swapping gives [[2,3],[0,1]] (already upper triangular)",
+      "explanation": "The rows are already in upper-triangular form after the swap."
+    },
+    {
+      "id": "D",
+      "statement": "The permutation matrix is P = [[0, 1], [1, 0]].",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "PA = U = [[2,3],[0,1]] with L = I",
+      "explanation": "P records the row swap, and PA = LU."
+    },
+    {
+      "id": "E",
+      "statement": "det A = 2.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "det(A) = 0*3 - 1*2 = -2 (row swap flips sign of +2)",
+      "explanation": "det A = 0 x 3 - 1 x 2 = -2."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.array([[0., 1.], [2., 3.]])\nP = np.array([[0., 1.], [1., 0.]])\nprint('PA =\\n', P @ A)\nprint('det(A) =', round(np.linalg.det(A), 3))",
+    "expectedOutput": "PA =\n [[2. 3.]\n [0. 1.]]\ndet(A) = -2.0"
+  },
+  "images": []
+}

@@ -2148,3 +2148,8 @@ button.chapter-pill.active {
     transform: rotate(90deg);
   }
 }
+
+/* Practice Presentation Mode */
+.assign-layout.presentation-mode #practiceSidebar {
+  display: none;
+}

@@ -1,0 +1,64 @@
+{
+  "questionNumber": "09",
+  "title": "Cosine Similarity vs Distance",
+  "session": "Session 2",
+  "group": "vectors",
+  "correctOptions": [
+    "B",
+    "C"
+  ],
+  "conceptTags": [
+    "Cosine Similarity",
+    "Scale Invariance",
+    "Euclidean Distance"
+  ],
+  "interactiveId": "practice-q09",
+  "keyTakeaway": "Cosine similarity lies in [-1, 1] and is invariant to positive scaling (cos(a, 10b) = cos(a, b) = 1), whereas Euclidean distance scales with length.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "The cosine similarity of a and c is 0.5.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "a . c = 1*2 + 2*(-1) = 0 => cos = 0",
+      "explanation": "a . c = 2 - 2 = 0, so the cosine is 0."
+    },
+    {
+      "id": "B",
+      "statement": "The cosine similarity of a and b is 1.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "b = 2a (positive multiple) => angle 0 => cos = 1",
+      "explanation": "b = 2a, so they point in the same direction."
+    },
+    {
+      "id": "C",
+      "statement": "Replacing b by 10b changes the Euclidean distance between a and b.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "||(1,2)-(2,4)|| = sqrt(5) vs ||(1,2)-(20,40)|| = 19*sqrt(5)",
+      "explanation": "The distance grows with the length of the arrow."
+    },
+    {
+      "id": "D",
+      "statement": "Replacing b by 10b changes the cosine similarity of a and b.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Cosine normalizes lengths => scale-invariant for c > 0",
+      "explanation": "Cosine depends only on direction, and scaling does not change direction."
+    },
+    {
+      "id": "E",
+      "statement": "Cosine similarity can be larger than 1.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "-1 <= cos(theta) <= 1 always",
+      "explanation": "It always lies between -1 and 1."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\ncos = lambda u, v: (u @ v) / (np.linalg.norm(u) * np.linalg.norm(v))\na, b, c = np.array([1., 2.]), np.array([2., 4.]), np.array([2., -1.])\nprint('cos(a,b) =', round(cos(a,b), 4), '| cos(a,10b) =', round(cos(a, 10*b), 4))\nprint('cos(a,c) =', round(cos(a,c), 4))\nprint('dist(a,b) =', round(np.linalg.norm(a-b), 4), '| dist(a,10b) =', round(np.linalg.norm(a-10*b), 4))",
+    "expectedOutput": "cos(a,b) = 1.0 | cos(a,10b) = 1.0\ncos(a,c) = 0.0\ndist(a,b) = 2.2361 | dist(a,10b) = 42.4853"
+  },
+  "images": []
+}

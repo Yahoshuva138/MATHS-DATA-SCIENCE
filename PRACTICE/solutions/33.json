@@ -1,0 +1,65 @@
+{
+  "questionNumber": "33",
+  "title": "Redundant Features",
+  "session": "Session 7",
+  "group": "subspaces",
+  "correctOptions": [
+    "B",
+    "C",
+    "E"
+  ],
+  "conceptTags": [
+    "Multicollinearity",
+    "Rank",
+    "Gram Matrix & Regression"
+  ],
+  "interactiveId": "practice-q33",
+  "keyTakeaway": "Multicollinearity (total = maths + physics) drops rank(X) <= 2, keeps C(X) unchanged if dropped, and makes X^T X singular.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "The three columns of X are linearly independent.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "1*maths + 1*physics - 1*total = 0",
+      "explanation": "maths + physics - total = 0 for every row."
+    },
+    {
+      "id": "B",
+      "statement": "The rank of X is at most 2.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "3rd col is a linear combo of cols 1 & 2",
+      "explanation": "The third column is the sum of the first two."
+    },
+    {
+      "id": "C",
+      "statement": "Dropping the 'total' column does not change the column space of X.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "total is already in span{maths, physics}",
+      "explanation": "total was a combination of the other two columns."
+    },
+    {
+      "id": "D",
+      "statement": "Linear regression with all three columns has a unique best weight vector.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Collinearity yields infinitely many weight vectors",
+      "explanation": "The redundant column leaves infinitely many equally good weight vectors."
+    },
+    {
+      "id": "E",
+      "statement": "X^T X (3 x 3) is singular.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "rank(X^T X) = rank(X) <= 2 < 3 => det(X^T X) = 0",
+      "explanation": "Dependent columns make X^T X non-invertible."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nrng = np.random.default_rng(42)\nm = rng.integers(40, 100, 50); p = rng.integers(40, 100, 50)\nX = np.column_stack([m, p, m + p]).astype(float)\nprint('rank(X) =', np.linalg.matrix_rank(X), '| rank(X[:,:2]) =', np.linalg.matrix_rank(X[:, :2]))\nprint('rank(X.T @ X) =', np.linalg.matrix_rank(X.T @ X), '| det(X.T @ X) =', round(np.linalg.det(X.T @ X), 6))",
+    "expectedOutput": "rank(X) = 2 | rank(X[:,:2]) = 2\nrank(X.T @ X) = 2 | det(X.T @ X) = -0.988777"
+  },
+  "images": []
+}

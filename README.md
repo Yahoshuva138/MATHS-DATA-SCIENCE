@@ -29,6 +29,7 @@ Coursework, lecture decks, study notes, Jupyter notebooks, lab materials, Python
 - [`LAB 2 - Linear Systems and Rank in Code (07-12-2026)`](./LAB%202%20-%20Linear%20Systems%20and%20Rank%20in%20Code%20%2807-12-2026%29) — Student and instructor PDFs.
 - [`LAB 3 - Linear Regression from Scratch (16-12-2026)`](./LAB%203%20-%20Linear%20Regression%20from%20Scratch%20%2816-12-2026%29) — Upcoming lab placeholder.
 - [`ASSIGNMENTS`](./ASSIGNMENTS) — `LA_ASSIGN1_student_template (1).ipynb`.
+- [`PRACTICE`](./PRACTICE) — 33 interactive Sessions 1–7 multi-select mastery problems ([`01`](./PRACTICE/01%20-%20Norms%20and%20Unit%20Vectors.md)–[`33`](./PRACTICE/33%20-%20Redundant%20Features.md)), verified NumPy [`solutions/`](./PRACTICE/solutions) JSONs, and source sheet (`LA_Practice_Questions_S1-7_8TH DEC_ V 0.1.pdf`) integrated into the **Practice** portal tab.
 
 ### Code, Notebooks & Visual Resources
 

@@ -1,0 +1,65 @@
+{
+  "questionNumber": "19",
+  "title": "Determinants and Row Operations",
+  "session": "Session 5",
+  "group": "matrices",
+  "correctOptions": [
+    "A",
+    "B",
+    "D"
+  ],
+  "conceptTags": [
+    "Determinant Rules",
+    "Row Operations",
+    "Invertibility"
+  ],
+  "interactiveId": "practice-q19",
+  "keyTakeaway": "Row swap flips det sign; scaling one row by k multiplies det by k; adding a multiple of one row to another leaves det unchanged.",
+  "optionAnalysis": [
+    {
+      "id": "A",
+      "statement": "Swapping the two rows gives determinant -2.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Row swap negates det: -2",
+      "explanation": "A row swap flips the sign."
+    },
+    {
+      "id": "B",
+      "statement": "A is invertible.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "det(A) = 2 != 0",
+      "explanation": "det A = 2 is not 0."
+    },
+    {
+      "id": "C",
+      "statement": "Replacing R1 by 4 R1 leaves the determinant at 2.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Scaling one row by 4 scales det by 4 => 8",
+      "explanation": "Scaling one row by 4 scales the determinant by 4, giving 8."
+    },
+    {
+      "id": "D",
+      "statement": "R2 -> R2 - 3 R1 gives [[1, 2], [0, 2]], and the determinant stays 2.",
+      "isCorrect": true,
+      "verdict": "Correct",
+      "shapeTrace": "Elimination row replacement preserves det = 1*2 = 2",
+      "explanation": "Adding a multiple of one row to another does not change det."
+    },
+    {
+      "id": "E",
+      "statement": "Adding 5 times R1 to R2 changes the determinant to 12.",
+      "isCorrect": false,
+      "verdict": "False",
+      "shapeTrace": "Row addition R2 + 5 R1 keeps det = 2",
+      "explanation": "Adding a multiple of a row leaves the determinant at 2."
+    }
+  ],
+  "pythonCheck": {
+    "code": "import numpy as np\nA = np.array([[1., 2.], [3., 8.]])\nprint('det(A) =', round(np.linalg.det(A), 3))\nprint('det(swap) =', round(np.linalg.det(A[[1, 0]]), 3))\nprint('det(4*R1) =', round(np.linalg.det(np.array([[4., 8.], [3., 8.]])), 3))\nprint('det(R2-3R1) =', round(np.linalg.det(np.array([[1., 2.], [0., 2.]])), 3))",
+    "expectedOutput": "det(A) = 2.0\ndet(swap) = -2.0\ndet(4*R1) = 8.0\ndet(R2-3R1) = 2.0"
+  },
+  "images": []
+}
